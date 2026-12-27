@@ -1,6 +1,6 @@
 # 正多面体的全等分割
 
-[按立体和份数查询](https://platonic-dissections.zhangyingqi-150.chatgpt.site/) · [三维演示](https://platonic-dissections.zhangyingqi-150.chatgpt.site/octahedron.html) · [41 种完整实例](CATALOG.md) · [在先工作与原创性核查](PRIOR-ART.md) · [复核指南](REPRODUCE.md) · [English](ENGLISH.md)
+[按立体和份数查询](https://platonic-dissections.zhangyingqi-150.chatgpt.site/) · [三维演示](https://platonic-dissections.zhangyingqi-150.chatgpt.site/octahedron.html) · [41 种完整实例](CATALOG.md) · [在先工作与原创性核查](PRIOR-ART.md) · [复核指南](REPRODUCE.md) · [离线下载](https://github.com/yingqi-z20/platonic-dissections/releases) · [English](ENGLISH.md)
 
 **正四面体可以分成 7 个全等的路径连通部分。正八面体可以分成 5 个全等部分，每份的内部都路径连通，而且只需旋转和平移。** 两套构造都有小型数据表，分别见[正四面体七等分](tetra7/README.md)和[正八面体五等分](five/README.md)。正四面体的五等分仍未解决。
 
@@ -21,7 +21,7 @@ $$
 
 ## 可以从数据完整还原的实例
 
-[按母体和份数去重](CATALOG.md)后共有 **41 种**。每行均有数据和一套生成规则。下表仅列若干入口，同一份数可以有不同构造。
+[按母体和份数去重](CATALOG.md)后共有 **41 种**，其中 20 种有保向且内部路径连通的有限构造。每行均有数据和一套生成规则。下表仅列若干入口，同一份数可以有不同构造。
 
 | 母体 | 份数 | 这套构造保证什么 | 如何核对 |
 |---|---:|---|---|
@@ -52,8 +52,8 @@ $$
 
 ## 尚未解决什么
 
-- **正四面体五等分。** 稿件给出[顶点独占](tetra5/shared.md)和[有限方向群排除](arcs/README.md)。若有解，相对运动生成的群的闭包须包含整个 $\mathrm{SE}(3)$，见[稠密性证明](arcs/dense.md)。五个位置仍然只有五个。稠密性讨论的是反复复合与取逆。另见[同原像](tetra5/INDEX.md)、[双原像](pairs/README.md)及[三角部循环](triple/cyclic.md)。
-- **正四面体七等分能否只用保向放置或做到内部连通。** 现有证书使用反向等距。[保持四条无向面法线的取向](tetra7/oriented.md)以及[含母体旋转群的二十面体旋转群](tetra7/icosa_one.md)都有限制。[四顶点同源](tetra7/finite_one.md)有更强的必要条件。
+- **正四面体五等分。** 稿件给出[顶点独占](tetra5/shared.md)和[有限方向群排除](arcs/README.md)。若有解，相对运动生成的群的闭包须包含整个 $\mathrm{SE}(3)$，见[稠密性证明](arcs/dense.md)。五个位置仍然只有五个。稠密性讨论的是反复复合与取逆。另见[同原像](tetra5/INDEX.md)、[双原像](pairs/README.md)、[三角部循环](triple/cyclic.md)及[同向两对顶点时的直径上界](pairs/aligned-gap.md)。
+- **正四面体七等分能否只用保向放置或做到内部连通。** 现有证书使用反向等距。[保持四条无向面法线的取向](tetra7/oriented.md)以及[含母体旋转群的二十面体旋转群](tetra7/icosa_one.md)都有限制。稿件还排除了[转过 45° 的立方体旋转群](tetra7/twist_pair.md)，并给出[四顶点同源](tetra7/finite_one.md)和[共同轴](decidability/odd-axis.md)的必要条件。
 - **给定母体和份数能否总在有限时间内回答。** [有界复杂度版本可判定，一般版本半可判定](decidability/bounded.md)。[额外给定一个允许区域的版本](decidability/free-motions.md)有不可判定性论证。原问题没有这个额外输入。见[判定问题导读](decidability/README.md)。
 - [放置形式的限制](unbounded/INDEX.md)、[连通障碍](connected/README.md)和[正八面体奇数筛选](octa5/README.md)均有各自的前提。没有证书或没有匹配条目不能推出不存在。
 

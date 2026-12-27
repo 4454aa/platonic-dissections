@@ -44,7 +44,7 @@ $$
 
 组三元无序组。
 
-[twist_one.cpp](twist_one.cpp) 对每组直接运行[四顶点同原像检验](icosa_one.md)第 3、4 节的带方向测试点和轨道覆盖，无需该文的秩条件。两者共享 [corner_orbit.hpp](corner_orbit.hpp)，共同使用母体旋转群的十二个标签。这里整数对改为 $a+b\sqrt2$，变量系数乘 4，常数乘 $4\cdot2520$。每一步除法核对整除。符号比较用 $\sqrt2=[1;2,2,\ldots]$。程序对每行变量系数及其代数共轭均核对欧氏范数至多 16，故每个 $m$ 阶子式的两个分量都至多 $16^m$。最终求和的整数分量绝对值至多 $11\cdot3\cdot8\cdot2520\cdot16^{10}<10^{18}$，有符号 64 位足够。
+[twist_one.cpp](twist_one.cpp) 与 [twist_group.hpp](twist_group.hpp) 对每组直接运行[四顶点同原像检验](icosa_one.md)第 3、4 节的带方向测试点和轨道覆盖，无需该文的秩条件。两者共享 [corner_orbit.hpp](corner_orbit.hpp)，共同使用母体旋转群的十二个标签。这里整数对改为 $a+b\sqrt2$，变量系数乘 4，常数乘 $4\cdot2520$。每一步除法核对整除。符号比较用 $\sqrt2=[1;2,2,\ldots]$。程序对每行变量系数及其代数共轭均核对欧氏范数至多 16，故每个 $m$ 阶子式的两个分量都至多 $16^m$。最终求和的整数分量绝对值至多 $11\cdot3\cdot8\cdot2520\cdot16^{10}<10^{18}$，有符号 64 位足够。
 
 ~~~sh
 c++ -std=c++17 -pedantic-errors -O3 twist_one.cpp -o /tmp/t7-twist-one

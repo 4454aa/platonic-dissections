@@ -1,0 +1,8 @@
+mask 2 cumulative 28120 rank filter 5388 queried 2208 nodes 25944 exact conflicts 150296
+mask 4 cumulative 56240 rank filter 10776 queried 4416 nodes 54430 exact conflicts 314200
+mask 8 cumulative 84360 rank filter 16164 queried 6624 nodes 81546 exact conflicts 471448
+mask 6 cumulative 112480 rank filter 21560 queried 8788 nodes 121552 exact conflicts 684948
+mask 10 cumulative 140600 rank filter 26956 queried 10952 nodes 160738 exact conflicts 894384
+mask 12 cumulative 168720 rank filter 31420 queried 12952 nodes 181032 exact conflicts 1003648
+full-basis retries 0
+PASS

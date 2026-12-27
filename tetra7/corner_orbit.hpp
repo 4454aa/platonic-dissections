@@ -18,8 +18,12 @@ constexpr bool root2=false;
 #else
 constexpr bool root2=true;
 #endif
+#ifdef T7_TWO
+constexpr int D = 13, DEN = 60, SCALE = 16, NORM = 160;
+#else
 constexpr int D = 10, DEN = 2520, SCALE = root2?4:2;
 constexpr int NORM = root2?16:11;
+#endif
 constexpr double eps = 1e-8;
 using Perm = array<int,5>;
 using Types = array<int,7>;
@@ -39,8 +43,10 @@ struct K {
     K operator+(K t) const { return {a+t.a,b+t.b}; }
     K operator-(K t) const { return {a-t.a,b-t.b}; }
     K operator-() const { return {-a,-b}; }
-    K operator*(K t) const { if (root2) return {a*t.a+2*b*t.b,a*t.b+b*t.a};
-        return {a*t.a+b*t.b,a*t.b+b*(t.a+t.b)}; }
+    K operator*(K t) const {
+        if (root2) return {a*t.a+2*b*t.b,a*t.b+b*t.a};
+        return {a*t.a+b*t.b,a*t.b+b*(t.a+t.b)};
+    }
     K operator/(Int n) const {
         require(n>0 && a%n==0 && b%n==0,"inexact division");
         return {a/n,b/n};
@@ -107,7 +113,8 @@ struct Rule {
     Form f;
     Vec z{};
     explicit Rule(const Form&v):f(v) {
-        require(abs(v[0].a)<=2*SCALE*DEN && abs(v[0].b)<=2*SCALE*DEN,"constant bound");
+        constexpr int bound=(D==13?4:2)*SCALE*DEN;
+        require(abs(v[0].a)<=bound && abs(v[0].b)<=bound,"constant bound");
         K q;
         z[0]=v[0].value()/(SCALE*DEN);
         for (int i=1;i<=D;i++) {
@@ -115,6 +122,11 @@ struct Rule {
             q=q+v[i]*v[i];
             z[i]=v[i].value()/SCALE;
         }
+#ifdef T7_TWO
+        Int factor=0;
+        for (K x:f) factor=gcd(factor,gcd(x.a,x.b));
+        if (factor>1) for (K& x:f) x=x/factor;
+#endif
         require((K(NORM*NORM)-q).sign()>=0 && (K(NORM*NORM)-q.conjugate()).sign()>=0,"row norm bound");
     }
 };
@@ -187,7 +199,7 @@ struct LP {
         // Minor of the rows in mask and the first |mask| chosen columns.
         // All minors of order l have both conjugates bounded by NORM^l.
         const int all=(1<<(m+1))-1;
-        K minor[1<<(D+1)];
+        static K minor[1<<(D+1)];
         minor[0]=1;
         for (int mask=1;mask<all;mask++) {
             int n=bitcount[mask], col=cols[n-1];
@@ -200,6 +212,10 @@ struct LP {
                     acc=(bitcount[left]&1)?acc+term:acc-term;
                 }
             }
+#ifdef T7_TWO
+            constexpr Int limit=1000000000000LL;
+            require(abs(acc.a)<=limit && abs(acc.b)<=limit,"minor bound");
+#endif
             minor[mask]=acc;
         }
         int s=minor[(1<<m)-1].sign();
@@ -265,6 +281,7 @@ struct Option {
 using Clause = vector<int>;
 using Bits = uint64_t;
 
+#ifndef T7_TWO
 struct Orbit {
     vector<int> ids;
     int universe=0;
@@ -473,3 +490,6 @@ struct Problem {
         return search(B);
     }
 };
+
+
+#endif

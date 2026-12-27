@@ -30,7 +30,7 @@ python3 -B reproduce.py examples
 
 ## Scope of the wider claims
 
-The explicit index covers 16 tetrahedron counts and 25 octahedron counts. Different certificates for one solid and count are grouped together. Other manuscripts argue for the following families for every integer $n\ge1$.
+The explicit index covers 16 tetrahedron counts and 25 octahedron counts. The 79 construction records are grouped by solid and count. For 20 of these 41 cases a finite construction uses proper motions and has path-connected interiors. Other manuscripts argue for the following families for every integer $n\ge1$.
 
 | Solid | Claims in the manuscripts |
 |---|---|

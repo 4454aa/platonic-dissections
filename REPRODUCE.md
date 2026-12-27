@@ -2,7 +2,7 @@
 
 [研究目录](README.md) · [41 种完整实例](CATALOG.md) · [在先工作](PRIOR-ART.md) · [判定问题](decidability/README.md)
 
-本版选自截至 2026 年 12 月 27 日 13:52（UTC+8）整理的多次 Codex 研究记录。保留证明、构造数据、所引用的核验程序、部分搜索程序及核对用输出。发布时另编总览、索引、在先工作对照、逆向核验和查询页。这里的时间是选材截止时间，不能用来确定某项结果的首次发现时间。
+本版汇编多次 Codex 研究的成果，选材截止 2026 年 12 月 27 日 14:12（UTC+8）。保留证明、构造数据、所引用的核验程序、部分搜索程序及核对用输出。发布时另编总览、索引、在先工作对照、逆向核验和查询页。这里的时间是选材截止时间，不能用来确定某项结果的首次发现时间。
 
 复核前请先分清三个问题。
 
@@ -47,7 +47,7 @@ python3 -B connected/recheck.py positive
 python3 -B reproduce.py connected logic five angles groups seven grid
 ```
 
-下表记录发布整理时实际重放的范围。各行的“通过”只指所列程序在本次数据上成功结束且核对结果符合预期。各组可用 `python3 -B reproduce.py 组名` 单独重跑。
+下表记录发布整理时实际重放的范围。[分组输出](audit/replay.txt)汇集各次计算结果，已略去含本机路径的命令行和行末空格。各行的“通过”只指所列程序在本次数据上成功结束且核对结果符合预期。各组可用 `python3 -B reproduce.py 组名` 单独重跑。
 
 | 组名 | 核对内容 | 本次记录 |
 |---|---|---|
@@ -55,21 +55,23 @@ python3 -B reproduce.py connected logic five angles groups seven grid
 | `connected` | [保向构造](connected/README.md)、三维导出、翻倍、候选表与同目录的受限排除 | 通过。19 套保向内部连通构造，另验 22 张表共 407,760 个像 |
 | `families` | [格杆](unbounded/README.md)、[黄金比例坐标](golden/README.md)及其拼接样本、[六等分族](smallgold/D6.md)、18 份模板与 [45 份](fortyfive/README.md) | 通过。尺度 27 的三张板共 3,285 根实际三连杆，13,140 个原型原子各作用 18 次。黄金坐标目录的 12 个检查脚本均通过 |
 | `logic` | 旗量、归约局部构件和交换关系 | 通过。交换检查共 5,040 个匹配，连接 180 个放置 |
-| `five` | [正四面体五份](tetra5/INDEX.md)及[双原像](pairs/README.md) | 通过。前者 15 项，后者 3 项。启用未定义行为检测 |
+| `five` | [正四面体五份](tetra5/INDEX.md)及[双原像](pairs/README.md) | 通过。前者 17 项，后者 4 项。启用未定义行为检测 |
 | `angles` | [角度区间](arcs/README.md)与两个 45 度边界表 | 五个区间与两个边界表通过，启用未定义行为检测 |
 | `groups` | 有限群、倾斜方向的分类与局部排除 | 通过。适用范围见 [finite](finite/) 与 [tilted](tilted/) |
-| `seven` | 七等分的取向、角部和放置限制 | 通过。另对 `icosa_one` 和 `twist_one` 开启未定义行为检测，输出与仓库记录相符 |
+| `seven` | 七等分的取向、角部和放置限制 | 通过。另对 `icosa_one`、`twist_one` 和 `twist_pair` 开启未定义行为检测，输出与仓库记录相符 |
 | `grid` | 七等分的两级网格限制 | 两项枚举通过 |
 | `smt` | 仅对一份且最多一个四面体的实例试运行 | 正四面体为 `sat`，正二十面体为 `unsat`。这是[编码器](decidability/bounded.py)的简单自检 |
+| `counts` | [顶点偏移](unbounded/vertices.md)、[奇数份上限](unbounded/vertex_large.md)及 [21 份角部](unbounded/t21.md) | 通过。枚举 11、13 份的顶点偏移等情形，重建的 180 个角部候选与原表一致 |
+| `sat` | [正八面体特定模型](octa5/README.md)与正四面体的限定放置 | 通过。指定的 25、27、29、31、33 份顶点模型测试未留候选。21 份剩下的 180 个模式在半径 7 和 9 分别排除 176 和 4 个 |
 
-### 另两组耗时较长的受限模型检查
+### 两组耗时较长的受限模型检查
 
 ```sh
 python3 -B reproduce.py counts
 python3 -B reproduce.py sat
 ```
 
-`counts` 重放顶点平移等受限模型和 21 份角部候选表。`sat` 检验正八面体指定模型、未知放置的顶点条件和 21 份残余情形。这两组单列，不计入上表的通过项。它们不参与上述 41 种肯定实例的验证。需要从头运行全部 12 组时可用 `python3 -B reproduce.py all`。大规模枚举可能比检查肯定证书慢很多。
+`counts` 重放顶点平移等受限模型和 21 份角部候选表。`sat` 检验正八面体指定模型、未知放置的顶点条件和 21 份残余情形。两组检验有特定的放置假设，无法排除对应份数的一般解。它们不参与上述 41 种肯定实例的验证。需要从头运行全部 12 组时可用 `python3 -B reproduce.py all`。大规模枚举可能比检查肯定证书慢很多。
 
 ### 环境
 
@@ -90,7 +92,7 @@ node demo/tests/verify-bands.cjs
 node demo/build.cjs
 ```
 
-本次核验涵盖 15,980 个完整胞体、575,280 个分带归属、8,649 个胞体的实际三角形邻接、79 个剖切高度和 2,800 条视线。另在桌面和手机宽度下测试查询页，并核对全部 41 个索引键。三维渲染使用浮点数，精确覆盖以数学定义与整数验证器为准。
+本次核验涵盖 15,980 个完整胞体、575,280 个分带归属、8,649 个胞体的实际三角形邻接、79 个剖切高度和 2,800 条视线。另在未登录的桌面和手机宽度浏览器中测试[线上查询页](https://platonic-dissections.zhangyingqi-150.chatgpt.site/)，并核对全部 41 个索引键。三维渲染使用浮点数，精确覆盖以数学定义与整数验证器为准。
 
 索引由 [catalog.py](catalog.py) 生成。修改数据后直接运行 `python3 -B catalog.py` 会重写 [CATALOG.md](CATALOG.md) 和 [docs/examples.js](docs/examples.js)。同一份数可以有多张表，不能将各组核验的数量相加当成新的份数总数。
 

@@ -1,0 +1,896 @@
+2026-12-27   Platonic dissections   v0.1.0
+Selected verifier output, grouped by reproduce.py command.
+Commands with local paths and trailing spaces omitted. See REPRODUCE.md.
+The connected and angles groups were invoked through their individual entry points.
+
+=== examples ===
+PASS O10   N=5      792 x 10 =    7920 atoms    layers 147/408/237
+PASS O14   N=7     1164 x 14 =   16296 atoms    layers 384/396/384
+PASS O15   N=5      392 x 15 =    5880 atoms    layers 128/136/128
+PASS O18   N=9     2584 x 18 =   46512 atoms    layers 640/1304/640
+PASS O20   N=5      294 x 20 =    5880 atoms    layers 96/102/96
+PASS O28   N=7      780 x 28 =   21840 atoms    layers 265/396/119
+PASS O30   N=5      196 x 30 =    5880 atoms    layers 64/68/64
+PASS O32   N=4       93 x 32 =    2976 atoms    layers 30/33/30
+PASS O36   N=9     1292 x 36 =   46512 atoms    layers 320/652/320
+PASS O40   N=5      198 x 40 =    7920 atoms    layers 48/102/48
+PASS O60   N=5      132 x 60 =    7920 atoms    layers 32/68/32
+PASS O64   N=4       63 x 64 =    4032 atoms    layers 30/33/0
+PASS O72   N=9      646 x 72 =   46512 atoms    layers 160/326/160
+PASS O9    N=9     3864 x 9 =   34776 atoms    layers 1280/1304/1280
+PASS O96   N=2        5 x 96 =     480 atoms    layers 2/3/0
+PASS T10   N=5      156 x 10 =    1560 atoms    layers 84/48/24
+PASS T14   N=14    2364 x 14 =   33096 atoms    layers 960/780/624
+PASS T15   N=5      104 x 15 =    1560 atoms    layers 56/32/16
+PASS T16   N=4       51 x 16 =     816 atoms    layers 30/15/6
+PASS T18   N=9      492 x 18 =    8856 atoms    layers 220/160/112
+PASS T20   N=5       78 x 20 =    1560 atoms    layers 42/24/12
+PASS T30   N=5       52 x 30 =    1560 atoms    layers 28/16/8
+PASS T32   N=8      195 x 32 =    6240 atoms    layers 90/63/42
+PASS T36   N=9      246 x 36 =    8856 atoms    layers 110/80/56
+PASS T48   N=4       17 x 48 =     816 atoms    layers 10/5/2
+PASS T7    N=14    4728 x 7 =   33096 atoms    layers 1920/1560/1248
+PASS T9    N=9      984 x 9 =    8856 atoms    layers 440/320/224
+Checked 27 certificates with 368208 images.
+O10  support= 137   edge_components=2   vertex_components=1
+O14  support= 465   edge_components=1   vertex_components=1
+O15  support= 131   edge_components=1   vertex_components=1
+O18  support= 925   edge_components=1   vertex_components=1
+O20  support= 129   edge_components=1   vertex_components=1
+O28  support= 379   edge_components=1   vertex_components=1
+O30  support= 117   edge_components=1   vertex_components=1
+O32  support=  52   edge_components=1   vertex_components=1
+O36  support= 784   edge_components=2   vertex_components=1
+O40  support= 105   edge_components=1   vertex_components=1
+O60  support=  84   edge_components=1   vertex_components=1
+O64  support=  35   edge_components=1   vertex_components=1
+O72  support= 481   edge_components=6   vertex_components=1
+O9   support=1146   edge_components=1   vertex_components=1
+O96  support=   3   edge_components=1   vertex_components=1
+T10  support=  27   edge_components=1   vertex_components=1
+T14  support= 926   edge_components=1   vertex_components=1
+T15  support=  25   edge_components=1   vertex_components=1
+T16  support=  12   edge_components=1   vertex_components=1
+T18  support= 189   edge_components=3   vertex_components=1
+T20  support=  27   edge_components=1   vertex_components=1
+T30  support=  20   edge_components=5   vertex_components=1
+T32  support= 109   edge_components=1   vertex_components=1
+T36  support= 149   edge_components=3   vertex_components=1
+T48  support=  11   edge_components=1   vertex_components=1
+T7   support= 600   edge_components=11   vertex_components=1
+T9   support= 246   edge_components=1   vertex_components=1
+Edge connected 20 O14 O15 O18 O20 O28 O30 O32 O40 O60 O64 O9 O96 T10 T14 T15 T16 T20 T32 T48 T9
+Vertex connected 27 O10 O14 O15 O18 O20 O28 O30 O32 O36 O40 O60 O64 O72 O9 O96 T10 T14 T15 T16 T18 T20 T30 T32 T36 T48 T7 T9
+PASS seed 1: 19176 rank regions = 102336 flags, multiplied by 5
+PASS support: 8649 face-connected whole cells. Use 6 bands, at most 1228032 convex blocks per part.
+[1920, 1560, 1248] -> 4728 x 7 = 33096 chambers
+[1920, 1560, 1248] -> 4728 x 7 = 33096 chambers
+[1920, 1560, 1248] -> 4728 x 7 = 33096 chambers
+unbanded: 6288 flags, 1 vertex component
+banded: 18864 bands, 1 cross-edge component
+[1920, 1560, 1248] -> 4728 x 7 = 33096 chambers
+original T7-14.json: 1 vertex component
+PASS 132048 target flag/band pairs, 18864 prototype bands, one cross-edge component
+PASS O5 n=20 prototype_centers=3196 flags=153408 x 5 = 767040 reversing=0 vertex_components=1
+PASS O7 n=14 prototype_centers=1341 flags=37536 x 7 = 262752 reversing=5 vertex_components=1
+PASS O9 n=9 prototype_centers=236 flags=7728 x 9 = 69552 reversing=6 vertex_components=7
+PASS O11 n=22 prototype_centers=1934 flags=92832 x 11 = 1021152 reversing=0 vertex_components=137
+PASS O15 n=5 prototype_centers=103 flags=784 x 15 = 11760 reversing=9 vertex_components=21
+PASS O21 n=7 prototype_centers=172 flags=1552 x 21 = 32592 reversing=6 vertex_components=1
+PASS layer 1: 1934 × 11 = 21274 cells
+PASS layer 2: 1934 × 11 = 21274 cells
+PASS layer 3: 1934 × 11 = 21274 cells
+PASS 3 layers, 5075 cells connected at vertices
+PASS layer 1: 1934 × 11 = 21274 cells
+PASS layer 2: 1934 × 11 = 21274 cells
+PASS layer 3: 1934 × 11 = 21274 cells
+PASS 3 layers, 5075 cells connected at vertices
+PASS 1   30960 x 22 = 681120 flags   42548 oriented cells
+PASS 2   30960 x 22 = 681120 flags   42548 oriented cells
+PASS 3   30960 x 22 = 681120 flags   42548 oriented cells
+PASS group examples
+
+=== connected ===
+PASS T9   N=9   seeds=1   bands=9   flags/seed=1304   graph=4699   convex parts/copy=23472
+PASS T15   N=5   seeds=3   bands=3   flags/seed=136   graph=316   convex parts/copy=816
+PASS T18   N=9   seeds=1   bands=16   flags/seed=652   graph=4949   convex parts/copy=20864
+PASS T36   N=9   seeds=1   bands=8   flags/seed=326   graph=1794   convex parts/copy=5216
+PASS T48   N=8   seeds=1   bands=11   flags/seed=172   graph=1327   convex parts/copy=3784
+PASS T60   N=10   seeds=2   bands=20   flags/seed=268   graph=3271   convex parts/copy=10720
+PASS O9   N=9   seeds=1   bands=16   flags/seed=5168   graph=30085   convex parts/copy=165376
+PASS O10   N=10   seeds=3   bands=34   flags/seed=6384   graph=27712   convex parts/copy=434112
+PASS O14   N=7   seeds=1   bands=15   flags/seed=1560   graph=11888   convex parts/copy=46800
+PASS O15   N=5   seeds=1   bands=11   flags/seed=528   graph=2916   convex parts/copy=11616
+PASS O18   N=9   seeds=1   bands=16   flags/seed=2584   graph=23430   convex parts/copy=82688
+PASS O20   N=5   seeds=1   bands=11   flags/seed=396   graph=2843   convex parts/copy=8712
+PASS O28   N=7   seeds=1   bands=16   flags/seed=780   graph=7618   convex parts/copy=24960
+PASS O30   N=5   seeds=1   bands=13   flags/seed=264   graph=2356   convex parts/copy=6864
+PASS O32   N=4   seeds=1   bands=9   flags/seed=126   graph=762   convex parts/copy=2268
+PASS O36   N=9   seeds=2   bands=41   flags/seed=1292   graph=26808   convex parts/copy=105944
+PASS O72   N=9   seeds=2   bands=39   flags/seed=646   graph=13977   convex parts/copy=50388
+PASS O96   N=4   seeds=5   bands=5   flags/seed=42   graph=173   convex parts/copy=420
+PASS O120   N=5   seeds=2   bands=34   flags/seed=66   graph=1175   convex parts/copy=4488
+Checked 19 connected dissections.
+PASS T9   cells=23472   denominator=43200   6 * volume * copies=1458
+PASS T15   cells=816   denominator=14400   6 * volume * copies=250
+PASS T18   cells=20864   denominator=76800   6 * volume * copies=1458
+PASS T36   cells=5216   denominator=38400   6 * volume * copies=1458
+PASS T48   cells=3784   denominator=52800   6 * volume * copies=1024
+PASS T60   cells=10720   denominator=96000   6 * volume * copies=2000
+PASS O9   cells=165376   denominator=76800   6 * volume * copies=5832
+PASS O10   cells=434112   denominator=163200   6 * volume * copies=8000
+PASS O14   cells=46800   denominator=72000   6 * volume * copies=2744
+PASS O15   cells=11616   denominator=52800   6 * volume * copies=1000
+PASS O18   cells=82688   denominator=76800   6 * volume * copies=5832
+PASS O20   cells=8712   denominator=52800   6 * volume * copies=1000
+PASS O28   cells=24960   denominator=76800   6 * volume * copies=2744
+PASS O30   cells=6864   denominator=62400   6 * volume * copies=1000
+PASS O32   cells=2268   denominator=43200   6 * volume * copies=512
+PASS O36   cells=105944   denominator=196800   6 * volume * copies=5832
+PASS O72   cells=50388   denominator=187200   6 * volume * copies=5832
+PASS O96   cells=420   denominator=24000   6 * volume * copies=512
+PASS O120   cells=4488   denominator=163200   6 * volume * copies=1000
+PASS T15   N=5   seeds=3   bands=3   flags/seed=136   graph=316   convex parts/copy=816
+Checked 1 connected dissections.
+PASS O96   N=4   seeds=5   bands=5   flags/seed=42   graph=173   convex parts/copy=420
+Checked 1 connected dissections.
+PASS T18   N=9      492 x 18 =    8856 atoms    layers 220/160/112
+PASS T30   N=5       52 x 30 =    1560 atoms    layers 28/16/8
+PASS T36   N=9      246 x 36 =    8856 atoms    layers 110/80/56
+PASS T72   N=9      123 x 72 =    8856 atoms    layers 55/40/28
+PASS T96   N=8       65 x 96 =    6240 atoms    layers 30/21/14
+PASS T120  N=10     101 x 120 =   12120 atoms    layers 44/33/24
+PASS O18   N=9     2584 x 18 =   46512 atoms    layers 640/1304/640
+PASS O20   N=10    3192 x 20 =   63840 atoms    layers 836/1608/748
+PASS O28   N=7      780 x 28 =   21840 atoms    layers 183/396/201
+PASS O30   N=5      264 x 30 =    7920 atoms    layers 64/136/64
+PASS O36   N=9     1292 x 36 =   46512 atoms    layers 320/652/320
+PASS O40   N=5      198 x 40 =    7920 atoms    layers 48/102/48
+PASS O56   N=7      390 x 56 =   21840 atoms    layers 85/198/107
+PASS O60   N=5      132 x 60 =    7920 atoms    layers 42/68/22
+PASS O64   N=4       63 x 64 =    4032 atoms    layers 8/33/22
+PASS O72   N=9      646 x 72 =   46512 atoms    layers 160/326/160
+PASS O144  N=9      323 x 144 =   46512 atoms    layers 105/163/55
+PASS O192  N=4       21 x 192 =    4032 atoms    layers 2/11/8
+PASS O240  N=5       33 x 240 =    7920 atoms    layers 6/17/10
+PASS O10   N=5      792 x 10 =    7920 atoms    layers 192/408/192
+PASS O120  N=5       66 x 120 =    7920 atoms    layers 12/34/20
+PASS T60   N=10     202 x 60 =   12120 atoms    layers 88/66/48
+Checked 22 certificates with 407760 images.
+35 sites, 245 rows, 155 Boolean variables
+N = 7, inconsistent after 3 nodes
+84 sites, 588 rows, 777 Boolean variables
+Forbidden box (2, 0, 0) after 1 nodes
+Forbidden box (4, 0, 0) after 1 nodes
+Forbidden box (3, 1, 0) after 3 nodes
+Forbidden box (3, 0, 1) after 1 nodes
+PASS
+pairs, singular pairs, representatives: 552 152 5
+h, g, count, surviving axis pairs: (-3, -2, -1) (-2, -3, 1) 48 9
+h, g, count, surviving axis pairs: (-3, -1, 2) (-3, 2, 1) 24 0
+h, g, count, surviving axis pairs: (-3, -1, 2) (-2, 3, -1) 8 9
+h, g, count, surviving axis pairs: (-3, -1, 2) (-1, -3, -2) 24 9
+h, g, count, surviving axis pairs: (-3, 2, 1) (-3, -1, 2) 48 0
+face direction, rank, passes positivity: (0, 1, -1) 7 False
+face direction, rank, passes positivity: (1, -1, -2) 6 False
+face direction, rank, passes positivity: (1, -2, -1) 7 False
+face direction, rank, passes positivity: (1, 0, 1) 7 True
+axis determinant second derivative: 6
+input axis 1 [(0, 4, 4, -5), (0, 4, 4, -1), (0, 8, 8, -3)]
+input axis 2 [(0, 8, -4, -1), (0, 8, -4, 7), (0, 16, -8, 3)]
+input axis 3 [(0, 4, -8, 1), (0, 4, -8, 5), (0, 8, -16, 9)]
+order, excluded: 12 [11]
+order, excluded: 24 [17, 19, 21, 22, 23]
+order, excluded: 48 [23, 29, 31, 33, 34, 35, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47]
+order, excluded: 60 [29, 37, 38, 39, 41, 43, 44, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+12-element choices, minority size 1..6: [1365, 9, 0, 1, 0, 0]
+e, f, F choices, survivors: 0 3 408 144
+e, f, F choices, survivors: 1 2 1416 0
+e, f, F choices, survivors: 4 4 276 0
+D0, other, distinct normalised keys: 72 72 144
+endpoints, positions, equations, excluded: (0,) 3 78 12
+endpoints, positions, equations, excluded: (0, 1) 6 156 12
+PASS
+k=10: tested 31014104, singular 3893852, corner 115606, canonical 58133
+  n=4 depth=1 kept=3627 (including 0 unknown)
+  n=4 depth=2 kept=2521 (including 1 unknown)
+  n=4 depth=3 kept=2497 (including 0 unknown)
+  n=4 depth=4 kept=1 (including 1 unknown)
+  n=3 depth=3 kept=0 (including 0 unknown)
+  n=9 depth=1 kept=3627 (including 0 unknown)
+  n=9 depth=2 kept=2520 (including 0 unknown)
+  n=9 depth=3 kept=2497 (including 0 unknown)
+  n=9 depth=4 kept=60 (including 0 unknown)
+  n=9 depth=5 kept=8 (including 0 unknown)
+  n=9 depth=6 kept=2 (including 0 unknown)
+  n=9 depth=7 kept=2 (including 0 unknown)
+  n=9 depth=8 kept=0 (including 0 unknown)
+PASS k=10
+k=14: tested 2078471778, singular 224036345, corner 2975945, canonical 2135311
+  n=6 depth=1 kept=8405 (including 0 unknown)
+  n=6 depth=2 kept=250 (including 0 unknown)
+  n=6 depth=3 kept=3 (including 0 unknown)
+  n=6 depth=4 kept=1 (including 0 unknown)
+  n=6 depth=5 kept=0 (including 0 unknown)
+PASS k=14
+k=10 h=4 tables=24948
+  ABC kept 0[76]
+  AB kept 0[4]
+  AC kept 0[37]
+  BC kept 0[38]
+  B n=4 kept 1728[20] 0[35]
+  B n=9 kept 1728[20] 1728[35] 64[56] 16[84] 0[120]
+  C kept 0[8]
+k=14 h=4 tables=1782
+  ABC kept 0[76]
+  AB kept 0[4]
+  AC kept 0[37]
+  BC kept 0[38]
+  B kept 0[17]
+  C kept 0[8]
+k=14 h=12 tables=66
+  ABC kept 0[76]
+  AB kept 0[4]
+  AC kept 0[37]
+  BC kept 12[38] 12[149]
+  B kept 12[17] 12[35]
+  C kept 18[8] 0[21]
+PASS restricted T10 and T14 tests.
+other h=1 enumerated=134596 corner=4096 singular=816
+  ABC kept 0[9]
+  AB kept 0[9]
+  BC kept 54[5] 0[14]
+  AC kept 58[5] 22[26] 0[80]
+  B kept 54[5] 0[14]
+  C kept 816[5] 816[14] 0[30]
+A h=1 enumerated=134596 corner=8662 singular=1716
+  A kept 0[5]
+other h=2 enumerated=977592 corner=3072 singular=624
+  ABC kept 0[9]
+  AB kept 0[9]
+  BC kept 0[5]
+  AC kept 0[5]
+  B kept 0[5]
+  C kept 624[5] 0[14]
+A h=2 enumerated=977592 corner=14784 singular=4112
+  A kept 0[5]
+other h=3 enumerated=2688378 corner=0 singular=0
+A h=3 enumerated=2688378 corner=105612 singular=25392
+  A kept 480[5] 96[14] 0[30]
+PASS all two-group proper octahedral 7-tables excluded.
+edge  F,D: 16349475 -> 4635282  raw charts: 897270  pairs: 3322
+chambers: 13334 -> 3394 -> 72 -> 2 -> 0
+axis  F,D: 16349475 -> 4635282  raw charts: 1668510  pairs: 9078
+chambers: 123375 -> 1751 -> 0
+PASS
+region 7 -1 pairs 3691 cases 5856 -> 5406 -> 2938 -> 394 -> 115 band 0 26 band 1 7 subregions 325 bisections 8 PASS
+region 7 0 pairs 3691 cases 5856 -> 5406 -> 1683 -> 84 -> 0 subregions 0 bisections 0 PASS
+region 6 -1 pairs 850 cases 1497 -> 1461 -> 635 -> 27 -> 12 band 0 9 band 1 0 subregions 12 bisections 2 PASS
+region 6 0 pairs 1598 cases 2818 -> 2622 -> 811 -> 4 -> 0 subregions 0 bisections 0 PASS
+region 5 -1 pairs 67690 cases 132196 -> 125856 -> 25024 -> 774 -> 56 band 0 0 band 1 0 subregions 3 bisections 0 PASS
+region 5 0 pairs 67688 cases 132188 -> 125856 -> 11872 -> 4 -> 0 subregions 0 bisections 0 PASS
+region 4 -1 pairs 4060 cases 7202 -> 4754 -> 1424 -> 10 -> 0 subregions 0 bisections 0 PASS
+region 4 0 pairs 48258 cases 95246 -> 91898 -> 5834 -> 0 -> 0 subregions 0 bisections 0 PASS
+region 3 -1 pairs 76894 cases 144648 -> 137808 -> 39164 -> 3346 -> 964 band 0 0 band 1 40 subregions 51 bisections 4 PASS
+region 3 0 pairs 147068 cases 293860 -> 245276 -> 2902 -> 24 -> 0 subregions 0 bisections 0 PASS
+depth 0 boards 10 checks 821367 largest 1
+depth 1 boards 10 checks 746343 largest 9
+depth 2 boards 469 checks 93681 largest 618
+depth 3 boards 715 checks 12652 largest 3874
+depth 4 boards 277 checks 1621 largest 10673
+PASS
+PASS all
+
+=== families ===
+n=27, s=3: 975 rods, 2925 lattice points, 70200 labeled cells
+n=27, s=2: 1092 rods, 3276 lattice points, 78624 labeled cells
+n=27, s=1: 1218 rods, 3654 lattice points, 87696 labeled cells
+All 13140 prototype atoms x 18 direct isometries checked
+Residue identities, shifts and bounds for k=2..12, 386 sink tests passed
+r= 2,  16 parts, surviving frequencies 2 per solid
+r= 3,  24 parts, surviving frequencies 0 per solid
+r= 4,  32 parts, surviving frequencies 2 per solid
+r= 5,  40 parts, surviving frequencies 0 per solid
+r= 6,  48 parts, surviving frequencies 2 per solid
+r= 7,  56 parts, surviving frequencies 0 per solid
+r= 8,  64 parts, surviving frequencies 2 per solid
+r= 9,  72 parts, surviving frequencies 0 per solid
+r=10,  80 parts, surviving frequencies 2 per solid
+r=11,  88 parts, surviving frequencies 0 per solid
+r=12,  96 parts, surviving frequencies 2 per solid
+r=13, 104 parts, surviving frequencies 0 per solid
+r=14, 112 parts, surviving frequencies 2 per solid
+r=15, 120 parts, surviving frequencies 0 per solid
+r=16, 128 parts, surviving frequencies 2 per solid
+All unit-edge, assembly, slicing and Fourier checks passed, 680 port tests
+Passed 96 elbow assemblies, 198 paired-seed gadgets, 9000 two-rod placements.
+
+[verify.py]
+D: 20 vertices, 12 facets. Incidences, nonempty subsets, directional tests = (60, 140, 720)
+I: 12 vertices, 20 facets. Incidences, nonempty subsets, directional tests = (60, 372, 2880)
+All golden-coordinate checks passed.
+
+[check_paths.py]
+O initial cap: 19
+O pair: 63
+O punctured pair: 2268
+O row tip: 21
+O small: 243
+O terminal: 1701
+R initial cap: 79
+R pair: 27
+R punctured pair: 972
+R row tip: 31
+R small: 1365
+R terminal: 891
+All 7680 path checks passed.
+
+[check_bars.py]
+Six-dimensional determinants (D,I): -16 -16
+462 segment moves and 10 interface checks passed.
+
+[check_star80.py]
+Geometry and all star certificates passed.
+{'left': 1, 'middle': 1, 'right': 4, 'cap': 12, 'slab': 64, 'box': 144, 'punctured': 128} Total: 354 cases, 58009 stars.
+
+[check_star160.py]
+Groups, geometry and all additional star certificates passed.
+{'middle': 1, 'left': 4, 'right': 16, 'cap': 81, 'recipient': 53, 'donor': 19, 'slab': 256, 'punctured': 512} Total: 942 cases, 230170 ordinary stars.
+
+[check_d80.py]
+D80 groups, geometry and certificates passed.
+{'upper': 110, 'lower': 4, 'zcap': 347, 'top': 396, 'relay': 16, 'bottom': 128, 'turn': 1024, 'puncture': 816} Total: 2841 cases, 260761 ordinary stars.
+
+[check_proper.py]
+2-leaf stars: 66 direction sets, 90 proper copies.
+3-leaf stars: 220 direction sets, 80 proper copies.
+Odd arms: 22 external steps, 104 directed pairs. Connected, spanning.
+Even loop: labels, closure, sum step and 4 infinite-ray arrangements passed.
+Odd arms: 24 external steps, 120 directed pairs. Connected, spanning.
+Even loop: labels, closure, sum step and 4 infinite-ray arrangements passed.
+
+[check15.py]
+All labels for the square and straight bars passed.
+D projected roots: [[0, -1, 0], [0, 0, 1], [-1, 0, 0]] determinant: 1
+I projected roots: [[0, -1, 1], [0, 1, 0], [-1, 0, 0]] determinant: 1
+
+[check_d12.py]
+Wedge, vertices and volume passed.
+core M (8, 48, (4, 5, 10, 11), 8)
+core N (8, 48, (4, 5, 10, 11), 8)
+middle (8, 52, (0, 1, 2, 3), 8)
+upper (8, 52, (0, 1, 2, 3), 8)
+wing M (9, 62, (0, 2, 5, 11), 8)
+wing N (9, 62, (0, 1, 8, 9), 8)
+wing side (9, 66, (4, 5, 10, 11), 16)
+All even-cycle and straight-arm labels passed.
+
+[check_i12.py]
+30 tetrahedra, 435 separated pairs, sixfold octant volume Z(a=8640, b=8640)
+1 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+2 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+3 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+4 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+5 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+6 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+7 ([0, 1, 3, 4, 6, 7, 9, 11], 26, 5, (0, 1))
+8 ([1, 3, 4, 6, 7, 9, 10, 11], 26, 5, (4, 6))
+9 ([0, 1, 3, 4, 7, 9, 10, 11], 26, 2, (0, 1))
+10 ([0, 1, 3, 4, 7, 9, 10, 11], 26, 2, (0, 1))
+All charts, labels, lattices and auxiliary steps passed.
+
+[check_i32.py]
+Positive triples, signed direction sets, F labels and dual coordinates: 10 80
+117 finite templates, 13948 tripods, 55792 sites passed.
+
+[check_d80_join.py]
+N=173, k=11: 1977 templates, 3 punctures, 81927 stars, 327711 cells. Exact coverage passed.
+N=176, k=10: 2091 templates, 3 punctures, 86205 stars, 344823 cells. Exact coverage passed.
+N=191, k=10: 2764 templates, 3 punctures, 109838 stars, 439355 cells. Exact coverage passed.
+N=193, k=10: 2937 templates, 2 punctures, 113282 stars, 453130 cells. Exact coverage passed.
+All 12 finite checking scripts passed.
+rod         3 sites,  10 atoms,   180 images
+corner     63 sites, 210 atoms,  3780 images
+strip15    45 sites, 150 atoms,  2700 images
+strip16    48 sites, 160 atoms,  2880 images
+strip17    51 sites, 170 atoms,  3060 images
+cap+1     195 sites, 650 atoms, 11700 images
+cap-1     195 sites, 650 atoms, 11700 images
+D18 finite checks passed.
+rod         3 sites,  10 atoms,   180 images
+corner     63 sites, 210 atoms,  3780 images
+strip15    45 sites, 150 atoms,  2700 images
+strip16    48 sites, 160 atoms,  2880 images
+strip17    51 sites, 170 atoms,  3060 images
+cap+1     117 sites, 390 atoms,  7020 images
+cap-1     117 sites, 390 atoms,  7020 images
+I18 finite checks passed.
+D6: 3 local tables and lattice identities verified.
+Cross, numbers of position-label pairs verified for k=1,...,7:
+[288, 960, 2016, 3456, 5280, 7488, 10080]
+D axes 15 local [(0, 1, 0, 0, 0, 0), (1, 0, 1, 0, 0, 0), (1, 0, 0, 0, 0, 0), (0, 0, -1, 0, 0, 0)] multiplicities of annihilating directions {2: 30, 3: 140, 4: 120, 5: 204, 6: 100, 7: 90, 9: 20, 10: 24, 15: 1}
+I axes 15 local [(0, 1, 0, 0, 0, 0), (0, 0, -1, 0, 0, 0), (1, 0, 0, 0, 0, 0)] multiplicities of annihilating directions {2: 30, 3: 140, 4: 120, 5: 204, 6: 100, 7: 90, 9: 20, 10: 24, 15: 1}
+All eight residue coordinates and both interface prefixes verified.
+PASS group families
+
+=== logic ===
+O vertices 6 edges 12 faces 8 normal triples 4 deletions 6 Q-rank 3
+D vertices 20 edges 30 faces 12 normal triples 20 deletions 15 Q-rank 6
+   triples with rational mutual cosines 15 quadruples 0
+I vertices 12 edges 30 faces 20 normal triples 120 deletions 45 Q-rank 6
+   triples with rational mutual cosines 15 quadruples 0
+both regular bodies: directions and vertical separation passed
+gate step counts [1002, 1065] all open sites disjoint
+two-row repairs 18
+short wires: both endpoint states passed
+straight-0 matches 1080
+bent-0 matches 720
+bent-0 matches 720
+straight-1 matches 1080
+bent-1 matches 720
+bent-1 matches 720
+total matches 5040 connected placements 180
+PASS group logic
+
+=== five ===
+Checking check
+Checking orientation
+Checking vertices
+Checking shared
+Checking movers
+Checking support
+Checking double
+Checking high
+Checking half
+Checking edge-large
+Checking edge-small
+Checking mixed
+Checking near-edge
+Checking corner
+Checking gap
+Checking twist
+Checking twistext
+PASS 17 finite checks. See INDEX.md for hypotheses and scope.
+inside PASS
+check PASS
+three PASS
+profile PASS
+PASS
+PASS group five
+
+=== angles ===
+UBSan with assertions
+Reflections, axis, angular bounds and the rational enclosure of phi passed.
+C4a checked 2048 initial 544 nodes 34525 conflicts 135638 depth 21 bound 20
+C4b checked 2048 initial 544 nodes 29826 conflicts 119669 depth 21 bound 20
+0 2048 zero 840 left 792 dirs 6880
+1 2048 zero 528 left 528 dirs 2320
+Six by six determinant: 19 terms, 13 subspaces, 2 zero subspaces, common space excluded.
+First derivatives: {1: 5, 0: 2} dimensions, all excluded.
+arc 0 pairs 790 leaves 3243 deepest 7 tests 5915 rational conflicts 62156 cofactor conflicts 29766 PASS
+arc 1 pairs 524 leaves 1998 deepest 7 tests 3627 rational conflicts 50333 cofactor conflicts 20034 PASS
+arc 2 pairs 720 leaves 6284 deepest 8 tests 12488 rational conflicts 102242 cofactor conflicts 38646 PASS
+arc 3 pairs 4752 leaves 22019 deepest 7 tests 41818 rational conflicts 375091 cofactor conflicts 92656 PASS
+arc 4 pairs 4752 leaves 12404 deepest 7 tests 21371 rational conflicts 153728 cofactor conflicts 54511 PASS
+All five angular intervals and two 45-degree boundary lists passed.
+
+=== groups ===
+third round ['01234', '10324', '20134', '30214'] 32410 -1 1 0
+P 01234 10324 20134 30214 plans 17 noncentral 14 second 1 last 0
+P 01234 10324 20134 31024 plans 19 noncentral 32 second 0 last 0
+P 01234 10324 20134 32104 plans 13 noncentral 3 second 0 last 0
+P 01234 10324 21304 32104 plans 13 noncentral 24 second 0 last 0
+P 01234 10324 23014 32104 plans 25 noncentral 96 second 0 last 0
+Counter({'first': 169, 'second': 1, 'final': 0})
+3 (6, 12) 3 D3
+3 (6, 13) 6 S4
+3 (6, 16) 6 D8
+3 (7, 12) 6 A4
+3 (7, 16) 1 normal V4
+3 (7, 17) 3 C4
+3 (8, 12) 1 C3
+3 (8, 13) 6 S4
+3 (9, 17) 3 S4
+3 (11, 15) 1 A4
+2 (6, 1) 1 other V4
+2 (6, 4) 4 S4
+2 (6, 7) 2 other V4
+2 (6, 10) 4 S4
+2 (7, 4) 4 A4
+2 (7, 7) 1 C2
+2 (7, 10) 4 D8
+2 (8, 4) 4 A4
+2 (8, 10) 8 S4
+2 (9, 10) 2 S4
+2 (9, 18) 2 C4
+4 {24: 168, 8: 18, 12: 26, 4: 4}
+3+1 checked 124416 initial feasible 33048 nodes 490421 exact conflicts 1941287 max depth 16 coefficient bound 10
+2+2 checked 124416 initial feasible 33048 nodes 665088 exact conflicts 2721567 max depth 18 coefficient bound 10
+D3O checked 2160 initial 504 nodes 7260 conflicts 29830 depth 12 bound 198
+D3I0 checked 14256 initial 4248 nodes 60251 conflicts 240294 depth 22 bound 346
+D3I1 checked 14256 initial 2088 nodes 67123 conflicts 271803 depth 27 bound 346
+D8a checked 2048 initial 544 nodes 31689 conflicts 126210 depth 20 bound 20
+D8b checked 2048 initial 544 nodes 35014 conflicts 141638 depth 19 bound 20
+V40 checked 2048 initial 544 nodes 34660 conflicts 136575 depth 19 bound 20
+V41 checked 2048 initial 544 nodes 33926 conflicts 133507 depth 21 bound 20
+V42 checked 2048 initial 544 nodes 32007 conflicts 126518 depth 18 bound 20
+BO10 checked 1664 initial 480 nodes 32302 conflicts 130872 depth 20 bound 20
+BO11 checked 2048 initial 704 nodes 40868 conflicts 165520 depth 26 bound 66
+BO12 checked 2048 initial 704 nodes 25081 conflicts 102372 depth 25 bound 68
+BI10 checked 14336 initial 3568 nodes 115887 conflicts 477788 depth 25 bound 66
+BI11 checked 14336 initial 3568 nodes 169753 conflicts 693226 depth 28 bound 66
+BO70 checked 1664 initial 480 nodes 31117 conflicts 126132 depth 21 bound 20
+BO71 checked 2048 initial 704 nodes 27937 conflicts 113796 depth 27 bound 66
+BO72 checked 2048 initial 704 nodes 25195 conflicts 102828 depth 25 bound 68
+BI70 checked 14336 initial 3568 nodes 115944 conflicts 478016 depth 24 bound 66
+BI71 checked 14336 initial 3568 nodes 168242 conflicts 687094 depth 25 bound 66
+PASS group groups
+
+=== seven ===
+k=0 D=(1, 1) a=(0, 1) points=30 reps=1764 left=0
+k=0 D=(1, 0) a=(1, 1) points=49 reps=1764 left=0
+k=2 D=(1, 0) a=(0, 1) points=4 reps=9 left=0
+k=3 D=(1, 3) a=(0, 1) points=14 reps=117 left=0
+k=3 D=(3, 0) a=(1, 0) points=13 reps=117 left=0
+k=3 D=(3, 1) a=(1, 1) points=11 reps=117 left=0
+k=3 D=(1, 0) a=(1, 0) points=21 reps=117 left=0
+k=3 D=(1, 0) a=(1, 1) points=28 reps=117 left=0
+k=4 D=(0, 0) a=(1, 0) points=5 reps=567 left=3
+PASS
+A5 order=60, Klein groups=5, non-tetrahedral rotations=48
+R=0 w=0: [(289, 11), (410, 8)]
+R=0 w=1: [(255, 16), (1110, 13)]
+R=0 w=2: [(251, 14), (1158, 14)]
+R=0 w=3: [(227, 13), (774, 13)]
+R=1 w=0: [(261, 13), (3402, 18)]
+R=1 w=1: [(351, 14), (2102, 16)]
+R=1 w=2: [(339, 13), (386, 8)]
+R=1 w=3: [(357, 14), (3222, 19)]
+PASS
+facet coefficients 101945/244608 75835/998816 9349075/87895808
+volume fraction 665110735/4746373632
+upper bound 54768552457547302312405/388826698498570228664768
+PASS
+10243 shared edge configurations [162, 6]
+10243 3+1 edge configurations [1620, 30]
+      aligned labels, full directions, singular, compatible [15, 120, 6, 3]
+10243 2+2 edge configurations [1620, 26]
+      aligned labels, full directions, singular, compatible [2, 16, 0, 0]
+41320 shared edge configurations [162, 18]
+41320 3+1 edge configurations [1620, 45]
+      aligned labels, full directions, singular, compatible [0, 0, 0, 0]
+41320 2+2 edge configurations [1620, 42]
+      aligned labels, full directions, singular, compatible [0, 0, 0, 0]
+PASS
+total=40552128 singular=461898 canonical=111493
+n=6 R=1 probe=0   111493 -> 2171
+n=6 R=2 probe=0   2171 -> 232
+n=6 R=2 probe=1   232 -> 109
+n=6 R=3 probe=1   109 -> 6
+m=7
+n=4 R=4 probe=1   6 -> 4
+n=5 R=5 probe=1   4 -> 0
+m>=14
+n=13 R=7 probe=1   6 -> 4
+n=13 R=9 probe=1   4 -> 2
+ 0.0123 1.1203 2.2013 3.0123 3.1032 3.2310 3.3201
+ 0.0123 1.1203 2.2013 3.0132 3.1023 3.2301 3.3210
+PASS
+642 312874848 40759836 3849172 559334
+17439 179551944 23465946 1894185 317224
+75736 10905984 1419132 86106 33483
+301692 43443648 5756826 663806 65999
+n=6 R=1 depth=-1   976040 -> 330100
+n=6 R=2 depth=-1   330100 -> 8919
+n=6 R=3 depth=-1   8919 -> 476
+N=7
+n=4 R=4 depth=0   476 -> 144
+n=5 R=5 depth=0   144 -> 0
+n=6 R=6 depth=0   0 -> 0
+N>=14
+n=13 R=5 depth=0   476 -> 196
+n=13 R=8 depth=0   196 -> 6
+n=13 R=10 depth=0   6 -> 6
+N=14
+n=13 R=13 depth=0   6 -> 0
+n=12 R=12 depth=0   0 -> 0
+n=11 R=11 depth=0   0 -> 0
+N>=21
+n=20 R=7 depth=10   6 -> 4
+n=20 R=17 depth=10   4 -> 0
+PASS
+multiplicities 1113
+support 1797 237204 22231 2796 1477 522 262 262 262
+refinement 262 89 89 0 0 0 0 262 89 0 0 0 0 0 0
+multiplicities 1122
+support 5205 687060 63756 9344 6764 2014 901 901 901
+refinement 901 114 114 0 0 0 0 902 114 0 0 0 0 0 0
+multiplicities 1112
+support 795 6978510 624558 90111 61672 24781 11871 11871 11871
+refinement 11871 2660 2765 2 10 6 6 16492 2781 666 227 150 0 0 2
+multiplicities 1111
+support 76 29798384 2546588 452356 299114 207910 145359 145359 145359
+refinement 145359 28772 61336 181 660 296 3433 886124 61996 44333 9863 7939 744 0 0
+PASS
+01234 10324 20134 30214  total 37456 singular 6738 tested 5172 expanded 67
+01234 10324 20134 31024  total 37456 singular 6516 tested 4948 expanded 12
+01234 10324 20134 32104  total 37456 singular 5892 tested 4263 expanded 0
+01234 10324 21304 32104  total 37456 singular 5892 tested 4263 expanded 3
+01234 10324 23014 32104  total 37456 singular 7408 tested 5776 expanded 60
+nodes 947527 exact conflicts 5491060 full-basis retries 0
+PASS
+tested 2480 expanded 40 nodes 195712 exact conflicts 870573 full-basis retries 0
+PASS
+mask 2 cumulative 28120 rank filter 5388 queried 2208 nodes 25944 exact conflicts 150296
+mask 4 cumulative 56240 rank filter 10776 queried 4416 nodes 54430 exact conflicts 314200
+mask 8 cumulative 84360 rank filter 16164 queried 6624 nodes 81546 exact conflicts 471448
+mask 6 cumulative 112480 rank filter 21560 queried 8788 nodes 121552 exact conflicts 684948
+mask 10 cumulative 140600 rank filter 26956 queried 10952 nodes 160738 exact conflicts 894384
+mask 12 cumulative 168720 rank filter 31420 queried 12952 nodes 181032 exact conflicts 1003648
+full-basis retries 0
+PASS
+PASS group seven
+
+=== grid ===
+d=3 shift types=92 coverable=92 nodes 92 2208 48000 652800 4874259 493535 2808 survivors=0
+d=4 shift types=407 coverable=388 nodes 388 9312 94296 474000 1703379 95921 96 survivors=0
+d=5 shift types=1450 coverable=3 nodes 3 72 336 936 3744 0 0 survivors=0
+d=6 shift types=4639 coverable=0 nodes 0 0 0 0 0 0 0 survivors=0
+PASS
+d=3 shifts=89 coverable=89 aggregate=6 labelled=0
+d=4 shifts=404 coverable=404 aggregate=0 labelled=0
+d=5 shifts=1447 coverable=1447 aggregate=0 labelled=0
+d=6 shifts=4636 coverable=4517 aggregate=0 labelled=0
+d=7 shifts=12950 coverable=303 aggregate=0 labelled=0
+d=8 shifts=33007 coverable=0 aggregate=0 labelled=0
+d=9 shifts=76936 coverable=0 aggregate=0 labelled=0
+PASS
+PASS group grid
+
+=== counts ===
+N=10 mate=1 sites=19 choices=64 survivors=0
+N=10 mate=2 sites=19 choices=64 survivors=0
+N=21 mate=1 sites=24 choices=16384 survivors=0
+N=21 mate=2 sites=24 choices=16384 survivors=0
+clauses=6992 steps=241 contradiction verified
+25 184 78 46 [(0, 1, 2, 22), (0, 1, 3, 21), (0, 1, 4, 20), (0, 1, 5, 19), (0, 2, 11, 12), (1, 2, 3, 19), (1, 2, 4, 18), (1, 2, 5, 17), (1, 2, 6, 16), (1, 2, 7, 15), (1, 2, 9, 13), (1, 2, 10, 12), (1, 3, 4, 17), (1, 3, 5, 16), (1, 3, 6, 15), (1, 3, 7, 14), (1, 3, 8, 13), (1, 3, 9, 12), (1, 3, 10, 11), (1, 4, 5, 15), (1, 4, 6, 14), (1, 4, 7, 13), (1, 4, 8, 12), (1, 4, 9, 11), (1, 5, 7, 12), (1, 5, 8, 11), (1, 5, 9, 10), (1, 6, 7, 11), (1, 6, 8, 10), (2, 3, 4, 16), (2, 3, 8, 12), (2, 3, 9, 11), (2, 4, 5, 14), (2, 4, 9, 10), (2, 5, 6, 12), (2, 5, 7, 11), (2, 6, 7, 10), (2, 6, 8, 9), (2, 7, 8, 8), (3, 4, 6, 12), (3, 4, 8, 10), (3, 5, 8, 9), (3, 6, 7, 9), (4, 5, 6, 10), (4, 5, 8, 8), (4, 6, 7, 8)]
+27 221 70 37 [(0, 3, 6, 18), (0, 3, 9, 15), (0, 3, 12, 12), (0, 6, 9, 12), (1, 2, 4, 20), (1, 2, 5, 19), (1, 3, 6, 17), (1, 3, 7, 16), (1, 3, 9, 14), (1, 3, 11, 12), (1, 4, 6, 16), (1, 4, 10, 12), (1, 5, 9, 12), (1, 6, 8, 12), (2, 3, 6, 16), (2, 3, 7, 15), (2, 3, 9, 13), (2, 3, 10, 12), (2, 4, 9, 12), (2, 5, 6, 14), (2, 5, 8, 12), (2, 5, 9, 11), (2, 6, 9, 10), (3, 3, 6, 15), (3, 3, 9, 12), (3, 4, 6, 14), (3, 4, 8, 12), (3, 4, 9, 11), (3, 5, 6, 13), (3, 5, 7, 12), (3, 6, 6, 12), (3, 6, 7, 11), (3, 6, 8, 10), (3, 6, 9, 9), (3, 7, 8, 9), (4, 5, 8, 10), (4, 6, 7, 10)]
+29 259 57 15 [(0, 4, 5, 20), (0, 5, 9, 15), (0, 5, 10, 14), (1, 4, 5, 19), (1, 4, 6, 18), (1, 4, 9, 15), (2, 3, 6, 18), (2, 3, 7, 17), (2, 3, 8, 16), (2, 4, 11, 12), (2, 5, 10, 12), (2, 7, 8, 12), (3, 5, 9, 12), (3, 6, 8, 12), (4, 6, 7, 12)]
+31 298 48 12 [(0, 3, 7, 21), (0, 7, 10, 14), (1, 2, 8, 20), (1, 6, 8, 16), (2, 5, 7, 17), (2, 5, 9, 15), (2, 6, 11, 12), (3, 4, 7, 17), (3, 4, 10, 14), (4, 5, 10, 12), (4, 6, 9, 12), (5, 6, 8, 12)]
+33 337 32 7 [(0, 6, 9, 18), (2, 8, 11, 12), (3, 6, 6, 18), (3, 6, 9, 15), (3, 6, 12, 12), (4, 7, 10, 12), (6, 6, 9, 12)]
+35 374 39 5 [(0, 2, 11, 22), (2, 4, 9, 20), (2, 9, 11, 13), (3, 6, 8, 18), (6, 8, 9, 12)]
+37 409 34 0 []
+39 441 25 2 [(0, 6, 9, 24), (3, 6, 12, 18)]
+41 468 27 0 []
+43 490 25 0 []
+45 506 25 0 []
+47 514 25 0 []
+35, (6, 8, 9, 12) fails at radius 6
+39: classes=309, tileable=86, pairs=5212, replacements=512, failures=0
+35: [672, 104, 10, 0]
+m=11 r=3 sets=21 live=2 trial=10698804 rank=206036 edge=0 cap2=0 cap3=0 cap4=0
+m=11 r=4 sets=100 live=12 trial=3073626 rank=67760 edge=0 cap2=0 cap3=0 cap4=0
+m=11 r=5 sets=325 live=77 trial=1349012 rank=39293 edge=0 cap2=0 cap3=0 cap4=0
+m=11 r=6 sets=1023 live=181 trial=3512087204 rank=23148723 edge=798628 cap2=9951 cap3=0 cap4=0
+m=11 r=7 sets=2493 live=194 trial=392632 rank=21119 edge=0 cap2=0 cap3=0 cap4=0
+m=11 r=8 sets=5311 live=106 trial=1133056 rank=32031 edge=460 cap2=0 cap3=0 cap4=0
+m=13 r=2 sets=6 live=1 trial=27648 rank=1576 edge=0 cap2=0 cap3=0 cap4=0
+m=13 r=3 sets=21 live=7 trial=1426176696 rank=9591929 edge=1196 cap2=12 cap3=0 cap4=0
+m=13 r=4 sets=100 live=47 trial=156540774 rank=3981284 edge=555 cap2=0 cap3=0 cap4=0
+m=13 r=5 sets=325 live=130 trial=32597856 rank=2276607 edge=0 cap2=0 cap3=0 cap4=0
+m=13 r=6 sets=1023 live=155 trial=45618552216 rank=131763058 edge=18838519 cap2=470422 cap3=56 cap4=0
+m=13 r=7 sets=2493 live=0 trial=0 rank=0 edge=0 cap2=0 cap3=0 cap4=0
+27 1571228 97654 1521 142 5 3 0
+33 6987236 215375 86 0 0 0 0
+39 220304 8209 253 0 0 0 0
+h=1 canonical=4066 mod=4019 kept=2200 (deferred=2110) tested=41624 N4-sat=0 N5-sat=0 nodes=359571
+h=2 canonical=903296 mod=21459 kept=364 (deferred=33) tested=17275 N4-sat=6 N5-sat=0 nodes=163243
+h=3 canonical=27767972 mod=0 kept=0 (deferred=0) tested=0 N4-sat=0 N5-sat=0 nodes=0
+h=1 canonical=4066 signed=77945 -> 10035 -> 2559 -> 25 -> 4 -> 2 -> 2
+h=2 canonical=903296 signed=33732172 -> 17645262 -> 1461099 -> 63327 -> 3246 -> 479 -> 178
+PASS group counts
+
+=== sat ===
+PASS O5 n=20 prototype_centers=3196 flags=153408 x 5 = 767040 reversing=0 vertex_components=1
+PASS O7 n=14 prototype_centers=1341 flags=37536 x 7 = 262752 reversing=5 vertex_components=1
+PASS O9 n=9 prototype_centers=236 flags=7728 x 9 = 69552 reversing=6 vertex_components=7
+PASS O11 n=22 prototype_centers=1934 flags=92832 x 11 = 1021152 reversing=0 vertex_components=137
+PASS O15 n=5 prototype_centers=103 flags=784 x 15 = 11760 reversing=9 vertex_components=21
+PASS O21 n=7 prototype_centers=172 flags=1552 x 21 = 32592 reversing=6 vertex_components=1
+PASS classify5 families5.txt
+PASS classify5 counts5.txt
+PASS sieve17 sieve17.txt
+PASS 15 equations on 25 source variables
+PASS rows [4, 5, 6, 8, 16] total weight (0, 4)
+PASS rows [2, 3, 12, 14] total weight (-4, -4)
+PASS rows [10] total weight (0, 2)
+PASS rows [7] total weight (-2, 4)
+5 [(3, 2), (4, 1)]
+7 [(4, 3), (5, 2), (6, 1)]
+9 [(5, 4), (6, 3), (7, 2), (8, 1)]
+11 [(6, 5), (8, 3)]
+13 [(7, 6), (8, 5), (9, 4), (11, 2), (12, 1)]
+15 [(9, 6), (11, 4), (12, 3)]
+17 [(14, 3), (16, 1)]
+19 [(16, 3)]
+21 [(12, 9)]
+25 [(23, 2), (24, 1)]
+27 [(21, 6), (24, 3)]
+49 [(48, 1)]
+51 [(48, 3)]
+rays (0, 0, 1) stabilizer 2 labels 26 directions 13
+rays (0, 1, 0) stabilizer 4 labels 28 directions 7
+rays (0, 1, 1) stabilizer 1 labels 22 directions 22
+rays (1, 0, 0) stabilizer 8 labels 48 directions 6
+rays (1, 0, 1) stabilizer 2 labels 26 directions 13
+rays (1, 1, 0) stabilizer 2 labels 28 directions 14
+rays (1, 1, 1) stabilizer 1 labels 22 directions 22
+possible normalized triples for 51 [((1, 2, 3), (-2, 3, -1), (-3, -1, 2))]
+edge Counter({((1, 3, 2), ((2, 1, 3),)): 8, ((1, -3, -2), ((2, 1, 3),)): 8})
+dominant (0, 0, 1) [32, 6, 28, 4, 0]
+dominant (0, 1, 1) [36, 8, 34, 4, 0]
+dominant (1, 0, 0) [0, 0, 0, 0, 0]
+dominant (1, 0, 1) [32, 6, 28, 4, 0]
+dominant (1, 1, 0) [32, 12, 60, 8, 0]
+dominant (1, 1, 1) [36, 8, 34, 4, 0]
+PASS 23+2 excluded
+1 8 21088 UNSAT
+2 8 38468 UNSAT
+3 8 21088 UNSAT
+4 8 21088 UNSAT
+5 8 21088 UNSAT
+6 8 21088 UNSAT
+7 8 21088 UNSAT
+8 8 21088 UNSAT
+9 8 44012 UNSAT
+10 8 44012 UNSAT
+11 8 38060 UNSAT
+12 8 38060 UNSAT
+13 8 38060 UNSAT
+14 8 44012 UNSAT
+PASS all 14 templates excluded
+1 8 21088 UNSAT
+2 8 38468 UNSAT
+3 8 21088 UNSAT
+4 8 21088 UNSAT
+5 8 21088 UNSAT
+6 8 21088 UNSAT
+7 8 21088 UNSAT
+8 8 21088 UNSAT
+9 8 44012 UNSAT
+10 8 44012 UNSAT
+11 8 38060 UNSAT
+12 8 38060 UNSAT
+13 8 38060 UNSAT
+14 8 44012 UNSAT
+PASS all 14 templates excluded
+33 (2, 8, 11, 12) 2
+33 (3, 6, 6, 18) 4
+33 (3, 6, 9, 15) 4
+33 (3, 6, 12, 12) 6
+33 (4, 7, 10, 12) 2
+33 (6, 6, 9, 12) 2
+m 33 sizes 6 apices 20 tests 31 survivors 0
+31 (1, 2, 8, 20) 3
+31 (1, 6, 8, 16) 7
+31 (2, 5, 7, 17) 6
+31 (2, 5, 9, 15) 6
+31 (2, 6, 11, 12) 2
+31 (3, 4, 7, 17) 7
+31 (3, 4, 10, 14) 6
+31 (4, 5, 10, 12) 4
+31 (4, 6, 9, 12) 2
+31 (5, 6, 8, 12) 4
+m 31 sizes 10 apices 47 tests 47 survivors 0
+29 (1, 4, 5, 19) 7
+29 (1, 4, 6, 18) 6
+29 (1, 4, 9, 15) 6
+29 (2, 3, 6, 18) 6
+29 (2, 3, 7, 17) 6
+29 (2, 3, 8, 16) 8
+29 (2, 4, 11, 12) 2
+29 (2, 5, 10, 12) 11
+29 (2, 7, 8, 12) 4
+29 (3, 5, 9, 12) 5
+29 (3, 6, 8, 12) 4
+29 (4, 6, 7, 12) 4
+m 29 sizes 12 apices 69 tests 69 survivors 0
+27 (1, 2, 4, 20) 7
+27 (1, 2, 5, 19) 6
+27 (1, 3, 6, 17) 9
+27 (1, 3, 7, 16) 9
+27 (1, 3, 9, 14) 9
+27 (1, 3, 11, 12) 11
+27 (1, 4, 6, 16) 5
+27 (1, 4, 10, 12) 6
+27 (1, 5, 9, 12) 4
+27 (1, 6, 8, 12) 11
+27 (2, 3, 6, 16) 9
+27 (2, 3, 7, 15) 9
+27 (2, 3, 9, 13) 9
+27 (2, 3, 10, 12) 11
+27 (2, 4, 9, 12) 4
+27 (2, 5, 6, 14) 2
+27 (2, 5, 8, 12) 6
+27 (2, 5, 9, 11) 4
+27 (2, 6, 9, 10) 0
+27 (3, 3, 6, 15) 20
+27 (3, 3, 9, 12) 23
+27 (3, 4, 6, 14) 8
+27 (3, 4, 8, 12) 7
+27 (3, 4, 9, 11) 6
+27 (3, 5, 6, 13) 6
+27 (3, 5, 7, 12) 7
+27 (3, 6, 6, 12) 29
+27 (3, 6, 7, 11) 4
+27 (3, 6, 8, 10) 4
+27 (3, 6, 9, 9) 30
+27 (3, 7, 8, 9) 4
+27 (4, 5, 8, 10) 3
+27 (4, 6, 7, 10) 5
+m 27 sizes 33 apices 287 tests 287 survivors 0
+25 (0, 1, 2, 22) 20
+25 (0, 1, 3, 21) 15
+25 (0, 1, 4, 20) 15
+25 (0, 1, 5, 19) 15
+25 (0, 2, 11, 12) 9
+25 (1, 2, 3, 19) 20
+25 (1, 2, 4, 18) 20
+25 (1, 2, 5, 17) 20
+25 (1, 2, 6, 16) 20
+25 (1, 2, 7, 15) 20
+25 (1, 2, 9, 13) 20
+25 (1, 2, 10, 12) 24
+25 (1, 3, 4, 17) 20
+25 (1, 3, 5, 16) 20
+25 (1, 3, 6, 15) 20
+25 (1, 3, 7, 14) 20
+25 (1, 3, 8, 13) 22
+25 (1, 3, 9, 12) 24
+25 (1, 3, 10, 11) 24
+25 (1, 4, 5, 15) 20
+25 (1, 4, 6, 14) 20
+25 (1, 4, 7, 13) 20
+25 (1, 4, 8, 12) 26
+25 (1, 4, 9, 11) 24
+25 (1, 5, 7, 12) 24
+25 (1, 5, 8, 11) 27
+25 (1, 5, 9, 10) 24
+25 (1, 6, 7, 11) 24
+25 (1, 6, 8, 10) 27
+25 (2, 3, 4, 16) 8
+25 (2, 3, 8, 12) 6
+25 (2, 3, 9, 11) 9
+25 (2, 4, 5, 14) 4
+25 (2, 4, 9, 10) 5
+25 (2, 5, 6, 12) 12
+25 (2, 5, 7, 11) 8
+25 (2, 6, 7, 10) 4
+25 (2, 6, 8, 9) 1
+25 (2, 7, 8, 8) 12
+25 (3, 4, 6, 12) 7
+25 (3, 4, 8, 10) 9
+25 (3, 5, 8, 9) 0
+25 (3, 6, 7, 9) 1
+25 (4, 5, 6, 10) 6
+25 (4, 5, 8, 8) 1
+25 (4, 6, 7, 8) 3
+m 25 sizes 46 apices 700 tests 705 survivors 0
+20 checked [((1, 7), 2), ((2, 7), 18)]
+40 checked [((1, 7), 2), ((2, 7), 38)]
+60 checked [((1, 7), 2), ((2, 7), 58)]
+80 checked [((1, 7), 2), ((2, 7), 77), ((2, 9), 1)]
+100 checked [((1, 7), 2), ((2, 7), 97), ((2, 9), 1)]
+120 checked [((1, 7), 2), ((2, 7), 115), ((2, 9), 3)]
+140 checked [((1, 7), 2), ((2, 7), 135), ((2, 9), 3)]
+160 checked [((1, 7), 2), ((2, 7), 154), ((2, 9), 4)]
+180 checked [((1, 7), 2), ((2, 7), 174), ((2, 9), 4)]
+All residual patterns excluded [((1, 7), 2), ((2, 7), 174), ((2, 9), 4)]
+PASS group sat
+
+=== smt ===
+sat  (only for T, k=1, t<=1, proper=False)
+
+unsat  (only for I, k=1, t<=1, proper=False)
+
+PASS group smt

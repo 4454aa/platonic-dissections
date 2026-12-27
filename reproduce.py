@@ -65,7 +65,7 @@ def replay(group, tmp):
         if group == "seven":
             for name in ("twogroups", "icosa", "icosa_vertices", "icosa_pair"):
                 py("tetra7/" + name + ".py")
-            names = ("anchors", "midpoints", "oriented", "icosa_one", "twist_one")
+            names = ("anchors", "midpoints", "oriented", "icosa_one", "twist_one", "twist_pair")
         else:
             names = ("coarsest", "nextgrid")
         for name in names:

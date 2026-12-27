@@ -25,6 +25,8 @@ CHECKS = [
     ("half", "half", ()),
     ("edge-large", "half", ("--edge",)),
     ("edge-small", None, ()),
+    ("mixed", "mixed", ()),
+    ("near-edge", None, ()),
     ("corner", "corner", ("corner.dat",)),
     ("gap", "gap", ("gap.dat",)),
     ("twist", "twist", ()),

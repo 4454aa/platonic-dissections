@@ -52,7 +52,12 @@ def collect():
 def build():
     entries = collect()
     assert len(entries) == 41 and sum(k.startswith("T") for k in entries) == 16
+    levels = [sum(v[0]["topology"] == n for v in entries.values()) for n in range(4)]
+    total = sum(map(len, entries.values()))
     lines = ["# 可完整重建的 41 种等分", "",
+             f"索引列出 {total} 条构造记录。按每行选用的有限构造分类，{levels[3]} 种内部路径连通，"
+             f"{levels[2]} 种删去任意一维零测集仍路径连通，{levels[1]} 种保证闭集路径连通，"
+             f"{levels[0]} 种未要求连通。这是对表中构造的分类，同一份数仍可能有更强的构造。", "",
              "按母体与份数去重。每行展示一套构造能同时保证的连通性与取向，末列也列出同一份数下的其他数据。"
              "这些保证适用于按证明完成分带等步骤后的原型。表中的“允许反向”仅描述所选构造。"
              "用到的零测度指一维豪斯多夫测度。", "",

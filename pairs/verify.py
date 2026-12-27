@@ -33,11 +33,14 @@ def main():
     if args.ubsan:
         flags += ["-fsanitize=undefined", "-fno-sanitize-recover=all"]
     with tempfile.TemporaryDirectory(prefix="tetra-pairs-") as temp:
-        for name in ("three",):
+        for name in ("three", "profile"):
             target = str(Path(temp) / name)
             subprocess.run([args.cxx, *flags, name + ".cpp", "-o", target],
                            cwd=HERE, check=True)
-            replay(name, [target])
+            if name == "profile":
+                replay(name, [sys.executable, "-B", "profile_check.py", target])
+            else:
+                replay(name, [target])
     print("PASS")
 
 

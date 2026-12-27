@@ -6,13 +6,13 @@
 
 [超理论坛《正多边形能被四等分》第 6 楼](https://chaoli.club/index.php/12478)中，“爱吃鱼的小猪”在标为 12 月 24 日的帖子提到正四面体和正八面体已经得到一些非平凡等分。该楼标有编辑记录，不能从当前页面确定这句话首次出现的时刻。未见份数、连通性、运动表或三维证明。链接指向 [4454aa 的仓库](https://github.com/4454aa/even-sided-regular-polygons-in-eight/tree/58164fb0e1e9445e7ec496ec8349800b1ea84c4a)，查阅了 [12 月 24 日的提交](https://github.com/4454aa/even-sided-regular-polygons-in-eight/commit/589d1316b196fc613b82e5685529969c210163ba)及 [12 月 26 日的提交](https://github.com/4454aa/even-sided-regular-polygons-in-eight/commit/58164fb0e1e9445e7ec496ec8349800b1ea84c4a)。所见主分支公开内容涉及平面多边形。
 
-这条线索足以让我们保留优先权判断。既不能把它记成对 5、7 或某个特定份数的在先证明，也不能因未找到三维文件便推断两项工作无重合。特别欢迎提供带日期的构造或正文。
+这条线索使优先权仍有疑问。既不能把它记成对 5、7 或某个特定份数的在先证明，也不能因未找到三维文件便推断两项工作无重合。特别欢迎提供带日期的构造或正文。[同帖第 15 楼](https://chaoli.club/index.php/12478)的正多面体链接指向本仓库，不算独立来源。
 
 ## 哪些主张值得进一步核查
 
 | 本版结果 | 最接近的公开材料 | 本次判断 |
 |---|---|---|
-| 正方体任意份数，其他立体对称群阶的约数 | 平行分层及有限群基本域。正四面体的 8 个经典份数见 [Math Stack Exchange](https://math.stackexchange.com/questions/4132085) | 作为基准，不计新增。即使改用新证书，也不能重新主张这些份数的存在性 |
+| 正方体任意份数，其他立体对称群阶的约数 | 平行分层及有限群基本域。正四面体的 8 个经典份数见 [Math Stack Exchange](https://math.stackexchange.com/questions/4132085)。Akiyama、Maehara、Nakamura、Sato 的 [Element number of the Platonic solids](https://doi.org/10.1007/s10711-009-9415-9)（2009 年在线发表，第 4 节图 5）具体给出二、四、八份的逐次平分 | 作为基准，不计新增。即使改用新证书，也不能重新主张这些份数的存在性 |
 | [正四面体 7 份](tetra7/README.md)，[9、15 等内部连通实例](connected/README.md)及 [16、20 份](certificates/README.md) | 2021 年的[原问题](https://math.stackexchange.com/questions/4132085)已有四面体与八面体蜂窝的想法。[MathOverflow 2024](https://mathoverflow.net/questions/471611)要求连通，回答包括非正四面体及 Hill 单纯形 | 所查材料没有给出同一正四面体上的这些具体证书。蜂窝思路已有出处。论坛线索仍未消歧 |
 | [正八面体 5 份](five/README.md)、[7、11、21 等奇数份](octa5/README.md)、[22 份](eleven/double.md) | 超理论坛第 6 楼，另有平面正六边形的 5、7 份[背景及文献](https://github.com/dtq1997/polygon-dissection) | 未定位到同份数、同实心母体和同连通要求的在先构造。5 份可保向且内部路径连通，值得单独比较。一般的非平凡等分已有在先报告 |
 | [正四面体及正八面体的 $6n$](general/connected-6k.md)、[四倍数族](unbounded/INDEX.md) | [Muzika Dizdarević、Timotijević、Živaljević，2025，定理 2.1](https://imi.pmf.kg.ac.rs/kjm/pub/kjom493/kjm_49_3-9.pdf)给出离散四面体三连杆的**有符号**铺砌判据 | 符号关系及该判据带来的必要条件已有在先工作。本版需要额外证明非负、无重叠、边界有限的实铺和三维装配。未找到覆盖整个结论的早期证明，长篇构造待审 |
@@ -22,6 +22,8 @@
 | [有界判定与半可判定](decidability/bounded.md) | [Basu 的实代数几何综述](https://arxiv.org/abs/1409.1534)介绍实闭域有效量词消去 | 这是标准方法的应用。可以核查给定编码与凸片数上界，不能将通用判定原理标为本项目首创 |
 | [平移秩](decidability/translation-rank.md)、[有限抵消](decidability/cancellation.md)、[公共不动点](decidability/common-point.md) | [Lev 与 Liu](https://arxiv.org/abs/1804.09920)研究格平移多重铺砌与等分解，提供旗量背景 | 旗量方法有来源。本版给出正多面体、可变取向与具体群条件下的推论。当前检索不足以判定各个引理的优先权 |
 | [原型限域的不可判定性](decidability/free-motions.md)和[移动切面](decidability/single-cut.md) | [Demaine 与 Langerman，SoCG 2025](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2025.39)考虑三个给定多边形能否铺平面 | 母体、输入和量词均不同。本版把限制区域作为输入，固定正十二或二十面体和 180 份。只称归约稿，尚需独立核查。一般问题的可判定性仍未解决 |
+
+本版最后补入的[奇数份共同轴](decidability/odd-axis.md)、[近棱方向](tetra5/near-edge.md)、[两对顶点的直径上界](pairs/aligned-gap.md)、[转过 45° 的立方体旋转群](tetra7/twist_pair.md)等是有额外前提的排除或必要条件。已纳入下方的文字和代码抽查，未逐条判定其数学优先权。
 
 ### 如何逐项比对
 
@@ -36,7 +38,7 @@
 
 本次查阅中英文公开网页、Math Stack Exchange、MathOverflow、超理论坛、GitHub 仓库与提交、arXiv 题录与全文检索、所列期刊及会议原文，并用俄语补查正四面体及正八面体的切分。代表检索式如下，平台索引会变化。
 
-- `"regular tetrahedron" "congruent pieces" arbitrary many dissection connected`，`"regular octahedron" "congruent parts"`，结合 five、seven、11、16、20 等。
+- `"regular tetrahedron" "congruent pieces" arbitrary many dissection connected`，`"regular octahedron" "congruent parts"`，结合 five、seven、11、16、20 以及 odd、common axis、rotation group 等。
 - `regular dodecahedron regular icosahedron congruent pieces dissection`，`tetrahedron tribones signed tiling 27`，`monohedral tiling common fixed point`。
 - `正四面体 全等 七等分`，`正八面体 五等分`，`正多面体 全等等分`，`правильный тетраэдр разрезать на равные части`。
 - `tetrahedron dissection congruent`，`octahedron dissection` 及 GitHub 的 `in:readme` 组合。交叉检查相关作者的公开项目，重点阅读各自限定的结论范围。
@@ -59,8 +61,8 @@
 
 | 本版样本 | 外部样本 | 连续非空白字符 | 至少命中一次的文件对 |
 |---|---:|---:|---:|
-| 137 篇研究正文 | 3 篇 | 30 | 0 |
-| 142 份计算源码 | 6 份 Python | 64 | 10 |
+| 146 篇研究正文 | 3 篇 | 30 | 0 |
+| 148 份计算源码 | 6 份 Python | 64 | 10 |
 
 10 对命中均集中在常规导入语句、主程序入口和禁止关闭断言的提示一带。检查中未见完整算法段落的直接重合。这里的阈值是便于复算的抽查参数。该测试发现不了改写、翻译、相同数学思想或未纳入的来源，也没有验证原始发现过程。**未检出相同段落不能证明原创性。**
 

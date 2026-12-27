@@ -1,0 +1,5 @@
+d=3 shift types=92 coverable=92 nodes 92 2208 48000 652800 4874259 493535 2808 survivors=0
+d=4 shift types=407 coverable=388 nodes 388 9312 94296 474000 1703379 95921 96 survivors=0
+d=5 shift types=1450 coverable=3 nodes 3 72 336 936 3744 0 0 survivors=0
+d=6 shift types=4639 coverable=0 nodes 0 0 0 0 0 0 0 survivors=0
+PASS

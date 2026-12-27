@@ -1,0 +1,7 @@
+01234 10324 20134 30214  total 37456 singular 6738 tested 5172 expanded 67
+01234 10324 20134 31024  total 37456 singular 6516 tested 4948 expanded 12
+01234 10324 20134 32104  total 37456 singular 5892 tested 4263 expanded 0
+01234 10324 21304 32104  total 37456 singular 5892 tested 4263 expanded 3
+01234 10324 23014 32104  total 37456 singular 7408 tested 5776 expanded 60
+nodes 947527 exact conflicts 5491060 full-basis retries 0
+PASS

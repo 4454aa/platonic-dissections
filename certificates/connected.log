@@ -1,0 +1,29 @@
+O10  support= 137   edge_components=2   vertex_components=1
+O14  support= 465   edge_components=1   vertex_components=1
+O15  support= 131   edge_components=1   vertex_components=1
+O18  support= 925   edge_components=1   vertex_components=1
+O20  support= 129   edge_components=1   vertex_components=1
+O28  support= 379   edge_components=1   vertex_components=1
+O30  support= 117   edge_components=1   vertex_components=1
+O32  support=  52   edge_components=1   vertex_components=1
+O36  support= 784   edge_components=2   vertex_components=1
+O40  support= 105   edge_components=1   vertex_components=1
+O60  support=  84   edge_components=1   vertex_components=1
+O64  support=  35   edge_components=1   vertex_components=1
+O72  support= 481   edge_components=6   vertex_components=1
+O9   support=1146   edge_components=1   vertex_components=1
+O96  support=   3   edge_components=1   vertex_components=1
+T10  support=  27   edge_components=1   vertex_components=1
+T14  support= 926   edge_components=1   vertex_components=1
+T15  support=  25   edge_components=1   vertex_components=1
+T16  support=  12   edge_components=1   vertex_components=1
+T18  support= 189   edge_components=3   vertex_components=1
+T20  support=  27   edge_components=1   vertex_components=1
+T30  support=  20   edge_components=5   vertex_components=1
+T32  support= 109   edge_components=1   vertex_components=1
+T36  support= 149   edge_components=3   vertex_components=1
+T48  support=  11   edge_components=1   vertex_components=1
+T7   support= 600   edge_components=11   vertex_components=1
+T9   support= 246   edge_components=1   vertex_components=1
+Edge connected 20 O14 O15 O18 O20 O28 O30 O32 O40 O60 O64 O9 O96 T10 T14 T15 T16 T20 T32 T48 T9
+Vertex connected 27 O10 O14 O15 O18 O20 O28 O30 O32 O36 O40 O60 O64 O72 O9 O96 T10 T14 T15 T16 T18 T20 T30 T32 T36 T48 T7 T9

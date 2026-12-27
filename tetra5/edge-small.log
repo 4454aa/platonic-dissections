@@ -1,0 +1,7 @@
+markers 122736 after initial exclusions 374
+one-sided cases [((4, 6, 8), 17), ((6, 7, 11), 2), ((6, 8, 11), 21)]
+final markers 1 2
+tangent polynomial 23 negative coefficients
+facet masks 4194367 258049 survivors 0
+facet masks 65599 258049 survivors 0
+PASS

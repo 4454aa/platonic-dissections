@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>正八面体五等分 · 几何实验室</title>
+  <meta name="description" content="旋转、分解和剖切一个由五份全等形拼成的实心正八面体，比较内部路径连通版与整胞体版，查看构造和整数验证。">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+CiAgPHBhdGggZmlsbD0iIzI0NTNlZCIgZD0ibTIwIDAgMTkuMiAxNy43TDIwIDQ0IC44IDE3LjdaIi8+CiAgPHBhdGggZmlsbD0iIzcwOWFmZiIgZD0iTTIwIDAgLjggMTcuNyAxNSAyNFoiLz4KICA8cGF0aCBmaWxsPSIjNDI3NWZmIiBkPSJNMjAgMCAxNSAyNGwyNC4yLTYuM1oiLz4KICA8cGF0aCBmaWxsPSIjMTYzOWI3IiBkPSJNLjggMTcuNyAxNSAyNGw1IDIwWiIvPgogIDxwYXRoIGQ9Im0yMCAwLTUgMjQgNSAyME0uOCAxNy43IDE1IDI0bDI0LjItNi4zTTEwLjUgOS4ybDggMi45TDI5LjIgOU0xOC41IDEyLjFsOC40IDguOC05LjQgMTIuOUw4IDIwLjlaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4xNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+:root {
+  --ink: #161e31;
+  --muted: #637087;
+  --accent: #345ff4;
+  --line: #e3e7ef;
+  --head: 72px;
+  --edge: clamp(22px, 2.35vw, 42px);
+  --math: "Times New Roman", "Songti SC", serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd { margin: 0 }
+body { background: white }
+button, input { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: color .16s, background .16s, box-shadow .16s, opacity .16s;
+}
+button:hover, a { color: var(--accent) }
+button:disabled { opacity: .42; cursor: default }
+button:focus-visible, input:focus-visible, a:focus-visible, canvas:focus-visible {
+  outline: 3px solid #5088ff;
+  outline-offset: 3px;
+}
+[hidden] { display: none !important }
+.icon { display: block; width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+.symbols, .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(100%) }
+.site-header, .brand, nav, .section-heading, .proof-header, .proof-header h2, .verification { display: flex; align-items: center }
+.site-header {
+  justify-content: space-between;
+  height: var(--head);
+  border-bottom: 1px solid var(--line);
+  padding: 0 var(--edge);
+}
+.brand { gap: 11px; font-size: 20px; letter-spacing: .04em; font-weight: 650 }
+.brand img { width: 31px; height: 35px }
+nav { gap: 27px; font-size: 14px; color: #364054 }
+nav button { height: 38px }
+#download-data { border: 1px solid #dce1ea; box-shadow: 0 1px 3px #13295106; padding: 0 15px }
+#download-data:hover { background: #f7f9ff; border-color: #c5d0ef }
+main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(376px, 30vw, 462px); height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)) }
+
+/* Model workspace */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 49% 46%, #fff 5%, #f8faff 65%, #f3f6fb 100%);
+  color: #41506a;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #859cc343 .85px, transparent 1px) center / 22px 22px;
+  mask-image: radial-gradient(ellipse, #0005 0%, #000e 75%);
+}
+#model, .shadows, .captions { position: absolute; width: 100%; height: 100%; inset: 0 }
+#model { touch-action: none; cursor: grab }
+#model.dragging { cursor: grabbing }
+#model:focus-visible { outline-offset: -3px }
+.shadows, .captions, #axes, .guide { pointer-events: none }
+.shadows i {
+  position: absolute;
+  background: radial-gradient(ellipse closest-side, #26396042, #384a6e1a 50%, transparent);
+  transform: translate(-50%, -50%);
+}
+.captions span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: italic 19px var(--math);
+  text-shadow: 0 1px 6px white;
+  color: var(--ink);
+}
+.glass {
+  background: #ffffffef;
+  border: 1px solid #dfe5ee;
+  box-shadow: 0 4px 14px #29396208, 0 1px 3px #29396208;
+  border-radius: 12px;
+}
+.modes, .control-strip, .guide { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; white-space: nowrap }
+.modes { top: 28px; padding: 5px; gap: 3px }
+.modes button { height: 36px; width: 91px; font-size: 14px; gap: 7px }
+.modes button[aria-pressed=true], .spin[aria-pressed=true], .control-strip button[aria-pressed=true] { background: #eaf0ff; color: #2856ee; font-weight: 600 }
+.spin { position: absolute; right: 27px; top: 31px; font-size: 13px; height: 40px; padding: 0 13px; border-radius: 10px; gap: 7px }
+.tools { position: absolute; bottom: 27px; right: 27px; display: grid; gap: 12px }
+.tools .glass { border-radius: 11px; padding: 2px }
+.tools button { font-size: 14px; width: 38px; height: 38px; display: flex }
+.tools button.glass { height: 44px; width: 44px }
+.tools button:hover, .end:hover { background: #f0f4ff }
+.tools .icon { width: 20px; height: 20px }
+#reset-view { position: relative; margin-top: 5px }
+#reset-view::before { content: ""; position: absolute; top: -3px; width: 68%; height: 1px; background: var(--line) }
+#axes { position: absolute; left: 22px; bottom: 23px; width: 96px; height: 96px; overflow: visible }
+#axes text { font: 600 11px/1 -apple-system, BlinkMacSystemFont, sans-serif; text-anchor: middle; dominant-baseline: central }
+.guide { bottom: 38px; color: #63748d; font-size: 13px; gap: 15px }
+.guide > span { display: flex; align-items: center; gap: 7px }
+.guide .icon { width: 16px; height: 16px }
+.guide i { width: 1px; height: 12px; background: #ced6e3 }
+.pinch { display: none }
+.control-strip { bottom: 28px; padding: 10px 12px 10px 18px; gap: 12px; font-size: 13px; font-weight: 500 }
+.control-strip output { min-width: 40px; font-variant-numeric: tabular-nums; color: #4a5b78; text-align: center }
+.control-strip input { accent-color: var(--accent); margin: 0; width: clamp(90px, 12vw, 203px); height: 18px }
+.control-strip button { font-size: 13px; height: 34px; padding: 0 10px; gap: 6px; background: #f3f5fa }
+.control-strip .icon { width: 17px; height: 17px }
+#height-text { min-width: 51px }
+#demo-bar { gap: 16px; padding: 13px 15px 13px 17px }
+#demo-bar .pause { background: var(--accent); color: white; border-radius: 50%; width: 36px; height: 36px; padding: 0 }
+.end { width: 34px; height: 34px; color: var(--muted) }
+#demo-bar .end { background: transparent; padding: 0 }
+.demo-info { width: clamp(225px, 20vw, 340px); display: grid; gap: 4px }
+#time { width: 100%; height: 14px }
+#demo-caption { color: var(--ink) }
+noscript { position: absolute; top: 45%; width: 100%; text-align: center }
+
+/* Construction and piece controls */
+.panel { border-left: 1px solid var(--line); overflow: auto; scrollbar-width: thin }
+.panel-inner {
+  padding: clamp(28px, 4.2vh, 67px) clamp(28px, 2.65vw, 43px) clamp(20px, 3.45vh, 48px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.eyebrow { font-size: 11px; font-weight: 650; color: var(--accent); text-transform: uppercase; letter-spacing: .17em; line-height: 1.4; display: flex; gap: 10px; align-items: center }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent) }
+h1 { margin: 10px 0 10px; font-size: clamp(31px, 2.42vw, 39px); line-height: 1.32; font-weight: 650; letter-spacing: .015em }
+.intro p { font-size: 15px; line-height: 1.82; color: #5a667b; text-wrap: pretty }
+.metrics { display: flex; align-items: center; justify-content: space-between; padding: clamp(21px, 3vh, 40px) 0 clamp(23px, 3.1vh, 42px); border-bottom: 1px solid var(--line) }
+.metrics div { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px }
+.metrics div+div { border-left: 1px solid var(--line); padding-left: clamp(20px, 2.2vw, 34px) }
+.metrics dt { font-size: 13px; color: var(--muted) }
+.metrics dd { font-size: clamp(23px, 1.8vw, 28px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.12; letter-spacing: -.03em }
+.metrics dd span { font-weight: 400; font-size: .9em; margin: 0 .15em }
+.pieces { margin: clamp(22px, 3vh, 40px) 0 0; flex: 1 }
+.section-heading { justify-content: space-between; margin: 0 0 15px }
+.section-heading h2 { font-size: 17px; font-weight: 600 }
+#show-all { color: var(--accent); font-size: 13px; gap: 6px; line-height: 24px }
+#show-all:hover { color: #1637a5 }
+#show-all:disabled { color: #68768c; opacity: 1 }
+#show-all .icon { width: 17px }
+#parts { display: grid; gap: clamp(8px, 1.1vh, 14px) }
+.part {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #e0e5ed;
+  background: white;
+  border-radius: 11px;
+  min-height: clamp(51px, 6.3vh, 66px);
+  transition: background .2s, border-color .2s;
+}
+.part:hover, .part.solo { border-color: color-mix(in srgb, var(--part) 52%, white); background: color-mix(in srgb, var(--part) 5%, white) }
+.part.solo { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--part) 40%, white) }
+.pick { display: grid; grid-template-columns: 44px minmax(63px,.52fr) 1fr; gap: 0; text-align: left; align-items: center; flex: 1; padding-left: 14px; color: var(--ink) }
+.pick:hover { color: var(--ink) }
+.gem { width: 29px; height: 33px; color: var(--part) }
+.math, .expr { font: italic 21px var(--math); letter-spacing: .005em }
+.expr { font-size: 17px; color: #516079; white-space: nowrap; font-style: normal }
+.expr i { font-family: var(--math) }
+.visibility { color: #6d7a92; width: 47px; aspect-ratio: auto }
+.visibility .icon { width: 18px }
+.part.off .pick { opacity: .39 }
+.part.off .visibility { color: #939eb1 }
+.hint { margin-top: 14px; color: #69778e; font-size: 13px; line-height: 1.6 }
+.primary { flex: none; font-size: 15px; margin-top: clamp(22px, 3vh, 50px); border-radius: 11px; width: 100%; height: 49px; background: var(--accent); color: white; gap: 9px; box-shadow: 0 3px 6px #2349cd1c; letter-spacing: .03em }
+.primary:hover { background: #224fdf; color: white; box-shadow: 0 4px 14px #2349cd2e }
+.primary .icon { width: 18px }
+.stage.maximized { position: fixed; z-index: 5; inset: 0; width: 100%; height: 100% }
+body.maximized { overflow: hidden }
+
+/* Proof */
+dialog { padding: 0; border: 1px solid #e3e8ef; border-radius: 20px; width: min(700px,94vw); max-width: 94vw; background: white; box-shadow: 0 28px 90px #0c1b3e38; color: var(--ink); overflow: hidden }
+dialog::backdrop { background: #1c294a66; backdrop-filter: blur(5px) }
+.proof-header { height: 68px; padding: 0 25px 0 34px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+.proof-header h2 { font-size: 19px; gap: 11px; font-weight: 600 }
+.proof-header .icon { color: var(--accent); width: 22px; height: 22px }
+.proof-header .end .icon { color: var(--muted); width: 20px; height: 20px }
+article { max-height: min(75dvh, 820px); overflow-y: auto; padding: 24px 34px 35px; line-height: 1.9; font-size: 15px; color: #45526a; overscroll-behavior: contain; outline: none }
+article i { font-family: var(--math); font-size: 1.12em }
+article p+p { margin-top: 11px }
+article h3 { margin: 28px 0 11px; font-size: 15px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 10px }
+article h3 span { font-size: 18px; color: var(--ink) }
+.theorem { font-size: 17px; font-weight: 550; color: var(--ink) }
+.formula { margin: 14px 0; padding: 13px; border-radius: 10px; background: #f5f7fc; text-align: center; font: 18px/1.6 var(--math); color: #273858 }
+.cell-pair { display: flex; justify-content: space-evenly; margin: 20px 0; text-align: center }
+.cell-pair figure { margin: 0; width: 48% }
+.cell-pair svg { display: block; margin: 0 auto 8px; width: min(135px, 95%) }
+.cell-pair figcaption { font-size: 14px; color: var(--ink); font-weight: 550 }
+.cell-pair span { display: block; color: var(--muted); font-size: 13px; font-weight: 400 }
+article ul { padding-left: 22px; margin: 8px 0 }
+article table, .transforms { width: 100%; margin: 15px 0; border-collapse: collapse; font-variant-numeric: tabular-nums }
+th, td { font-weight: 400; padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line) }
+th { font-size: 13px; background: #f5f7fc }
+td:first-child, th:first-child { text-align: left }
+tr:last-child td { font-weight: 600; color: var(--ink) }
+.transforms { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px }
+.transforms div { display: grid; grid-template-columns: 28px 64px 1fr; align-items: center; padding: 5px 0 }
+.transforms .gem { width: 19px; height: 23px }
+.transforms .math { font-size: 19px }
+.verification { gap: 8px; padding: 10px 12px; color: #147351; background: #edf9f5; border-radius: 9px; font-size: 14px; margin-top: 12px }
+#verification.error { color: #be2525; background: #ffe2e2 }
+
+@media (max-height: 866px) and (min-width: 901px) {
+  :root { --head: 63px }
+  .panel-inner { padding-top: 26px; padding-bottom: 22px }
+  h1 { margin: 9px 0; font-size: 32px }
+  .intro p { font-size: 14px; line-height: 1.72 }
+  .metrics { padding: 21px 0 23px }
+  .metrics dd { font-size: 23px }
+  .pieces { margin-top: 22px }
+  .section-heading { margin-bottom: 12px }
+  #parts { gap: 9px }
+  .part { min-height: 49px }
+  .gem { width: 26px; height: 30px }
+  .hint { margin-top: 11px }
+  .primary { height: 46px; margin-top: 20px }
+}
+@media (max-height: 765px) and (min-width: 901px) {
+  .panel-inner { padding-block: clamp(12px, calc(50vh - 324px), 18px) }
+  h1 { margin: 6px 0; font-size: 29px }
+  .metrics { padding: 15px 0 }
+  .pieces { margin-top: 14px }
+  .part { min-height: 45px }
+  #parts { gap: 7px }
+  .hint { margin-top: 8px }
+  .primary { height: 43px; margin-top: 15px }
+}
+@media (max-width: 1130px) {
+  .spin span { display: none }
+  .spin { width: 42px; padding: 0 }
+  .control-strip { gap: 8px; padding: 9px 11px }
+  .control-strip input { width: 102px }
+  #axes { width: 76px; height: 76px; left: 11px }
+  .tools, .spin { right: 16px }
+}
+@media (max-width: 900px) {
+  :root { --head: 62px }
+  main { display: flex; flex-direction: column; height: auto }
+  .stage { height: clamp(395px, 56svh, 620px); min-height: 0; border-bottom: 1px solid var(--line) }
+  .panel { border: none; overflow: visible }
+  .panel-inner { padding: 30px max(24px, 6vw) 40px }
+  .metrics { justify-content: start; gap: 38px; padding: 23px 0 }
+  .metrics div+div { padding-left: 38px }
+  .pieces { margin-top: 22px }
+  .intro p { line-height: 1.75 }
+  #parts { grid-template-columns: 1fr 1fr }
+  .part { min-height: 56px }
+  .spin, .modes { top: 18px }
+  .spin { height: 44px }
+  .control-strip { bottom: 18px }
+  .tools { bottom: 18px }
+  .guide { bottom: 26px }
+  #axes { bottom: 13px }
+}
+@media (max-width: 730px) {
+  .modes { padding: 4px; gap: 0 }
+  .modes button { width: 75px; gap: 5px }
+  .spin { top: 18px; width: 41px; height: 44px }
+  .tools { right: 12px; gap: 8px }
+  .tools button { width: 34px; height: 35px }
+  .tools button.glass { width: 40px; height: 40px }
+  #parts { grid-template-columns: 1fr }
+  #axes { left: 10px; width: 64px; height: 64px }
+  .transforms { grid-template-columns: 1fr }
+  .intro p { font-size: 14px }
+  article { font-size: 14px; padding: 18px 21px 28px }
+  .proof-header { padding: 0 14px 0 21px; height: 57px }
+  .theorem { font-size: 16px }
+  th, td { padding: 5px 3px; font-size: 13px }
+  .metrics { gap: 0; justify-content: space-between }
+  .metrics div+div { padding-left: 7vw }
+}
+@media (max-width: 560px) {
+  :root { --head: 57px; --edge: 16px }
+  .brand { font-size: 17px; gap: 7px; letter-spacing: 0 }
+  .brand img { width: 24px; height: 28px }
+  nav { font-size: 13px; gap: 15px }
+  nav button { height: 38px; gap: 5px }
+  nav .icon { width: 16px; height: 16px }
+  #download-data { padding: 0; border: none; box-shadow: none }
+  .stage { height: clamp(368px, 55svh, 560px) }
+  .modes { top: 15px }
+  .modes button { font-size: 13px; width: 69px }
+  .modes .icon { width: 16px }
+  .spin { right: 12px; top: 16px; width: 39px; height: 42px }
+  .guide { font-size: 11px; gap: 9px }
+  .guide > span { gap: 4px }
+  .guide .icon { width: 14px }
+  .panel-inner { padding: 25px 22px 35px }
+  h1 { margin: 8px 0; font-size: 28px }
+  .eyebrow { font-size: 10px }
+  .metrics { padding: 20px 0 }
+  .metrics dt { font-size: 12px }
+  .part { min-height: 54px }
+  .primary { order: -1; margin: 0 0 20px; height: 46px }
+  .intro { order: -3 }
+  .metrics { order: -2; border-bottom: none }
+  .control-strip, #demo-bar { width: calc(100% - 24px); justify-content: space-between; gap: 7px; padding: 9px; bottom: 11px; font-size: 12px }
+  .control-strip input { width: 0; min-width: 0; flex: 1 }
+  .control-strip button { font-size: 12px; gap: 4px; padding: 0 6px }
+  .control-strip .icon { width: 15px }
+  .stage.adjusting .tools { bottom: 87px }
+  .stage.adjusting #axes { bottom: 76px }
+  .demo-info { width: auto; flex: 1 }
+  #demo-caption { white-space: normal }
+  #time { flex: none }
+}
+@media (max-width: 370px) {
+  :root { --edge: 12px }
+  nav { gap: 11px; font-size: 12px }
+  .brand { font-size: 16px }
+  nav .icon, .control-strip:not(#demo-bar) .icon { display: none }
+  .panel-inner { padding-inline: 16px }
+  .metrics div+div { padding-left: 5vw }
+  .modes { left: 45% }
+  .pick { grid-template-columns: 36px 54px 1fr; padding-left: 10px }
+  .expr { font-size: 16px }
+  .math { font-size: 19px }
+  .visibility { width: 40px }
+}
+@media (max-width: 900px) and (min-height: 565px) {
+  .stage:not(.maximized) { position: sticky; top: 0; z-index: 1; flex-shrink: 0 }
+  .panel button { scroll-margin-top: clamp(378px, 57svh, 630px) }
+}
+@media (max-height: 510px) and (orientation:landscape) {
+  .modes, .spin { top: 9px }
+  .modes button { height: 32px }
+  .tools { right: 14px; bottom: 12px }
+  .guide { bottom: 11px }
+  .control-strip, #demo-bar { bottom: 9px; padding-block: 6px }
+  #axes { width: 64px; height: 64px; left: 8px; bottom: 10px }
+}
+@media (pointer:coarse) {
+  .wheel { display: none }
+  .pinch { display: inline }
+}
+@media (prefers-reduced-motion:reduce) {
+  * { transition-duration: 0s !important }
+}
+
+/* Two independently verified constructions share the camera and controls. */
+body:not(.legacy) .old-only, body.legacy .new-only, body.legacy #band-model { display: none }
+#band-model { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+body:not(.legacy) #model { opacity: 0 }
+body:not(.legacy) .stage:has(#model:focus-visible) { box-shadow: inset 0 0 0 3px #5088ff }
+.intro-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px }
+.eyebrow { font-size: 10px; letter-spacing: .14em; gap: 7px; white-space: nowrap }
+.eyebrow::before { width: 17px }
+.edition { position: relative; color: #2354cc; flex-shrink: 0 }
+.edition select {
+  display: block; appearance: none; -webkit-appearance: none; border: 1px solid #dce5fd;
+  border-radius: 8px; color: inherit; background: #f1f5ff; cursor: pointer;
+  padding: 6px 24px 6px 10px;
+  font-family: inherit; font-size: 12px; line-height: 1.35; font-weight: 550;
+}
+.edition::after { position: absolute; content: ""; right: 10px; top: 40%; width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); pointer-events: none }
+.edition:hover select { border-color: #9cb5fa; background: #eaf0ff }
+.legacy .edition { color: #435470 }
+.legacy .edition select { background: #f5f7fa; border-color: #e2e6ed }
+.metrics { padding-top: clamp(16px, 2.65vh, 32px) }
+.metrics div+div { padding-left: clamp(16px, 1.75vw, 31px) }
+#proof-edition { font-size: 12px; color: var(--accent); background: #eef3ff; padding: 4px 8px; border-radius: 6px; font-weight: 500 }
+article details { font-size: 14px; margin: 17px 0; padding: 13px 17px; border-radius: 10px; background: #f6f8fc }
+article summary { cursor: pointer; color: #273e66; font-weight: 600 }
+article details p { margin-top: 10px }
+article a { text-underline-offset: 3px }
+article .verification { margin-bottom: 14px }
+article .audit { font-size: 14px; border-top: 1px solid var(--line); padding-top: 15px }
+article code { font-size: 13px; color: #243048; background: #f1f3f8; border-radius: 3px; padding: 1px 4px; white-space: nowrap }
+.crossing {
+  display: grid; grid-template-columns: minmax(97px, 156px) 1fr; align-items: center; gap: 14px 30px;
+  padding: 22px 27px 16px; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px;
+  font-size: 14px; color: #293a59;
+}
+.crossing p { grid-column: 1/-1; font-size: 13px; line-height: 1.65; color: #5d6a83 }
+#cross-section { width: 100%; aspect-ratio: 1; position: relative; border: 1px solid #b5c1d6; background: #f7f9fc }
+#cross-section::after { content: ""; position: absolute; inset: 0; background-size: calc(100% / 6) calc(100% / 6); background-image: linear-gradient(to right, #8fa3bf66 1px, transparent 1px), linear-gradient(to top, #8fa3bf66 1px, transparent 1px) }
+#cross-section i, #cross-section b { position: absolute; display: block }
+#cross-section i:first-child { left: var(--x); top: 0; height: 100%; width: calc(100% / 6); background: #91abff }
+#cross-section i:nth-child(2) { bottom: var(--y); left: 0; width: 100%; height: calc(100% / 6); background: #74d6c4 }
+#cross-section b { left: var(--x); bottom: var(--y); width: calc(100% / 6); height: calc(100% / 6); background: #193e89; z-index: 1; border: 1px solid white }
+.band-inputs { display: grid; gap: 7px }
+.band-inputs label { font-size: 13px }
+.band-inputs input { width: 100%; margin: 0; display: block; accent-color: var(--accent) }
+.band-inputs label:last-child input { accent-color: #129b84 }
+@media (min-width:901px) {
+  .panel-inner { padding-top: clamp(22px, calc(4.2vh - 9px), 58px) }
+}
+@media (max-height:866px) and (min-width:901px) {
+  .panel-inner { padding-top: 17px; padding-bottom: 19px }
+  .metrics { padding-top: 16px }
+}
+@media (max-height:765px) and (min-width:901px) {
+  .panel-inner { padding-block: 12px }
+  .metrics { padding-top: 12px }
+}
+@media (max-width:560px) {
+  .panel-inner { padding-top: 20px }
+  .intro-heading { min-height: 30px }
+  .eyebrow { font-size: 9px }
+  .edition select { font-size: 12px; padding-block: 7px }
+  .crossing { grid-template-columns: 45% 1fr; gap: 12px; padding: 14px }
+  .proof-header h2 { gap: 6px; font-size: 17px }
+  .crossing strong { font-size: 13px }
+  #proof-edition { font-size: 11px; padding-inline: 5px }
+}
+
+#detail { left: 27px; right: auto }
+#zoom-guide { padding: 10px 17px; color: #243655 }
+#zoom-label { font-variant-numeric: tabular-nums }
+.stage.enlarged .guide:not(.glass) { color: #314460; background: #fffffff0; padding: 8px 12px; border-radius: 8px }
+.stage.enlarged #axes { display: none }
+@media (max-width: 1130px) { #detail { left: 16px } }
+@media (max-width: 560px) { #detail { left: 12px } }
+@media (max-width: 370px) {
+  #detail { left: 7px; width: 34px }
+  #spin { right: 7px; width: 34px }
+  .modes { left: 50% }
+  .modes button { width: 66px }
+}
+</style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.2Q8 3 2 4.7v14q6-1.7 10 1.3 4-3 10-1.3v-14Q16 3 12 6.2ZM12 6v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15.5v3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="whole" viewBox="0 0 24 24"><path d="m12 1.8 9.4 9L12 22.2l-9.4-11.4Z"/><path d="m2.6 10.8 8 2.6 10.8-2.6M12 1.8l-1.4 11.6 1.4 8.8"/></symbol>
+    <symbol id="apart" viewBox="0 0 24 24"><path d="m12 2 8.6 4.5L12 11 3.4 6.5Z M3.4 12l8.6 4.5 8.6-4.5 M3.4 17.5 12 22l8.6-4.5"/></symbol>
+    <symbol id="slice" viewBox="0 0 24 24"><path d="m6.8 9.3 5.2-7 5.2 7M2 12l10-3 10 3-10 3ZM6.8 15.5l5.2 6.3 5.2-6.3"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M15 5.8C19.4 6.4 22 8.4 22 11c0 3.5-4.4 5.8-10 5.8S2 14.5 2 11c0-2.6 2.6-4.6 7-5.2"/><path d="M8.3 13.2 12 16.8l-3.7 3.6M12 3v8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4.5v5h5M4 9.2a8.4 8.4 0 1 1 .4 6.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="closed" viewBox="0 0 24 24"><path d="M3 3l18 18M5.4 7.4A17 17 0 0 0 2 12s3.6 7 10 7q2.3 0 4.3-1M9 5.5q1.4-.5 3-.5c6.4 0 10 7 10 7q-1 2-2.5 3.5M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5a2 2 0 0 1 3-1.73l12 7a2 2 0 0 1 0 3.46l-12 7A2 2 0 0 1 6 19Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="align" viewBox="0 0 24 24"><path d="M12 2v20M3 5h5v14H3zM16 5h5v14h-5z"/></symbol>
+    <symbol id="top" viewBox="0 0 24 24"><path d="m12 2 10 10-10 10L2 12zM12 8v8m-4-4h8"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" style="color:inherit;text-decoration:none" title="查看研究目录及在先工作" href="https://github.com/yingqi-z20/platonic-dissections"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCI+CiAgPHBhdGggZmlsbD0iIzI0NTNlZCIgZD0ibTIwIDAgMTkuMiAxNy43TDIwIDQ0IC44IDE3LjdaIi8+CiAgPHBhdGggZmlsbD0iIzcwOWFmZiIgZD0iTTIwIDAgLjggMTcuNyAxNSAyNFoiLz4KICA8cGF0aCBmaWxsPSIjNDI3NWZmIiBkPSJNMjAgMCAxNSAyNGwyNC4yLTYuM1oiLz4KICA8cGF0aCBmaWxsPSIjMTYzOWI3IiBkPSJNLjggMTcuNyAxNSAyNGw1IDIwWiIvPgogIDxwYXRoIGQ9Im0yMCAwLTUgMjQgNSAyME0uOCAxNy43IDE1IDI0bDI0LjItNi4zTTEwLjUgOS4ybDggMi45TDI5LjIgOU0xOC41IDEyLjFsOC40IDguOC05LjQgMTIuOUw4IDIwLjlaIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS4xNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="32" height="36">几何实验室</a>
+    <nav aria-label="构造资料">
+      <button id="proof-open" aria-haspopup="dialog"><svg class="icon"><use href="#book"/></svg>构造与证明</button>
+      <button id="download-data" title="下载内部连通版的原始证书 seed5.z"><svg class="icon"><use href="#download"/></svg>下载数据</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="三维交互模型">
+      <div class="shadows" id="shadows"></div>
+      <canvas id="band-model" aria-hidden="true"></canvas>
+      <canvas id="model" tabindex="0" aria-label="正八面体三维模型。拖动或用方向键旋转，滚轮或加减键缩放，按 0 复位。"></canvas>
+      <div class="captions" id="captions" aria-hidden="true"></div>
+      <div id="modes" class="modes glass" role="group" aria-label="模型视图">
+        <button data-mode="whole" aria-pressed="true"><svg class="icon"><use href="#whole"/></svg>拼合</button>
+        <button data-mode="apart" aria-pressed="false"><svg class="icon"><use href="#apart"/></svg>分解</button>
+        <button data-mode="slice" aria-pressed="false"><svg class="icon"><use href="#slice"/></svg>剖切</button>
+      </div>
+      <button id="detail" class="new-only spin glass" aria-label="放大分带" title="放大模型表面的一组真实分带"><svg class="icon"><use href="#lens"/></svg><span>放大分带</span></button>
+      <button id="spin" class="spin glass" aria-pressed="false" aria-label="自动旋转" title="自动旋转"><svg class="icon"><use href="#orbit"/></svg><span>自动旋转</span></button>
+      <div class="tools">
+        <div class="glass">
+          <button id="zoom-in" title="放大 (+)" aria-label="放大"><svg class="icon"><use href="#plus"/></svg></button>
+          <button id="zoom-out" title="缩小 (−)" aria-label="缩小"><svg class="icon"><use href="#minus"/></svg></button>
+          <button id="reset-view" title="重置视角 (0)" aria-label="重置视角"><svg class="icon"><use href="#reset"/></svg></button>
+        </div>
+        <button class="glass" id="fullscreen" title="全屏" aria-label="全屏"><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+      <svg id="axes" viewBox="0 0 94 94" aria-hidden="true"></svg>
+      <div class="guide" id="guide">
+        <span><svg class="icon"><use href="#drag"/></svg>拖动旋转</span>
+        <i></i>
+        <span><svg class="icon"><use href="#mouse"/></svg><span class="wheel">滚轮缩放</span><span class="pinch">双指缩放</span></span>
+      </div>
+      <div class="guide glass" id="zoom-guide" hidden><strong id="zoom-label"></strong><i></i>拖动平移</div>
+      <div class="control-strip glass" id="apart-bar" hidden>
+        <label for="distance">分离程度</label>
+        <input id="distance" type="range" min="0" max="100" value="100">
+        <output id="distance-text" for="distance">100%</output>
+        <button id="align-parts" aria-pressed="false"><svg class="icon"><use href="#align"/></svg>对齐原型</button>
+      </div>
+      <div class="control-strip glass" id="cut-bar" hidden>
+        <label for="height">剖切高度</label>
+        <input id="height" type="range" min="-19.5" max="19.5" value="0" step="0.5">
+        <output id="height-text" for="height">z = 0</output>
+        <button id="top-view" aria-pressed="false"><svg class="icon"><use href="#top"/></svg>俯视</button>
+      </div>
+      <div class="control-strip glass" id="demo-bar" hidden>
+        <button class="pause" id="pause-demo" aria-label="暂停"><svg class="icon"><use href="#pause"/></svg></button>
+        <div class="demo-info">
+          <div id="demo-caption" aria-live="polite"></div>
+          <input id="time" type="range" min="0" max="1000" value="0" aria-label="演示进度">
+        </div>
+        <button class="end" id="close-demo" title="结束演示" aria-label="结束演示"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <noscript>请开启 JavaScript，查看五个分块的交互模型。</noscript>
+    </section>
+
+    <aside class="panel" aria-labelledby="title">
+      <div class="panel-inner">
+        <div class="intro">
+          <div class="intro-heading">
+            <div class="eyebrow" lang="en">Regular Octahedron</div>
+            <label class="edition">
+              <select id="edition" aria-label="选择五等分构造">
+                <option value="inside">内部连通版</option>
+                <option value="whole">整胞体版</option>
+              </select>
+            </label>
+          </div>
+          <h1 id="title">正八面体五等分</h1>
+          <p class="new-only">五份仅靠旋转和平移即可重合。每份内部的任意两点，都能沿完全位于内部的路径相连。</p>
+          <p class="old-only">实心正八面体可以分成五个全等的部分。只需旋转和平移，就能让它们完全重合。</p>
+        </div>
+        <dl class="metrics">
+          <div><dt class="new-only" title="原型与这些胞体的内部都有交集">每份涉及胞体</dt><dd class="new-only">8,649</dd><dt class="old-only">胞体总数</dt><dd class="old-only">15,980</dd></div>
+          <div><dt class="new-only">分带数</dt><dd class="new-only">6</dd><dt class="old-only">每份胞体</dt><dd class="old-only">3,196</dd></div>
+          <div><dt>每份体积占比</dt><dd>1<span>/</span>5</dd></div>
+        </dl>
+        <div class="pieces">
+          <div class="section-heading">
+            <h2>五个全等分块</h2>
+            <button id="show-all"><svg class="icon"><use href="#eye"/></svg>全部显示</button>
+          </div>
+          <div id="parts" aria-label="分块及其坐标变换"></div>
+          <p class="hint">点击分块可单独查看，点击眼睛切换显隐。</p>
+        </div>
+        <button class="primary" id="demo"><svg class="icon"><use href="#play"/></svg><span>播放全等演示</span></button>
+        <div id="status" class="sr-only" role="status"></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="proof" aria-labelledby="proof-title">
+    <div class="proof-header">
+      <h2 id="proof-title"><svg class="icon"><use href="#book"/></svg>构造与证明 <small id="proof-edition">内部连通版</small></h2>
+      <form method="dialog"><button class="end" aria-label="关闭" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <article tabindex="0">
+      <p class="theorem new-only">实心正八面体可以分成五份全等形。每份都是有限个闭凸多面体的并，内部路径连通，且不同份的内部互不相交。</p>
+      <p class="new-only">整胞体版允许路径经过单个公共顶点。这个版本把胞体进一步细分，在相邻区域之间留下有正面积的通道，路径从头到尾都能留在内部。动画用来对照形状，未求解无碰撞的拆卸路径。</p>
+      <p class="theorem old-only">实心正八面体可以分成五份全等的闭多面体并。每份作为闭集都道路连通，任意两份的内部互不相交。</p>
+      <p class="old-only">这里允许两个胞体只在一个顶点接触。这个构造没有要求每一份的内部连通，动画中的分离也不代表实际拆卸路径。</p>
+      <h3>01 <span>用两种胞体铺满正八面体</span></h3>
+      <p>取正八面体 <i>B</i>，它的六个顶点分别位于三条坐标轴的 ±20 处。</p>
+      <div class="formula">B = { (x, y, z) &nbsp;|&nbsp; |x| + |y| + |z| ≤ 20 }</div>
+      <p>把空间划分成单位立方体。每个立方体中，四个坐标和为偶数的顶点组成一个正四面体。余下四个角各是一个体积为 1/6 的角锥。围绕同一奇和顶点的八个角锥合在一起，组成一个正八面体。这两种小多面体称为胞体。</p>
+      <div class="cell-pair">
+        <figure>
+          <svg viewBox="0 0 140 122" role="img" aria-label="单位立方体中的四个偶和顶点组成一个正四面体">
+            <path stroke="#8594ad" stroke-width="1.3" fill="none" d="M28 84V32l48-18 36 24v52l-48 18zM28 32l36 24 48-18M64 56v52"/>
+            <path fill="#cfddff" d="M28 84 76 14 64 56Z"/>
+            <path fill="#93b3ff" d="M76 14 112 90 64 56Z"/>
+            <path fill="#5c86f5" d="M28 84 64 56 112 90Z"/>
+            <path fill="none" stroke="#596b8b" stroke-dasharray="3.5 3.5" d="M28 84l48-18 36 24M76 66V14"/>
+            <g stroke="#345ff4" fill="#345ff4" stroke-linejoin="round">
+              <path stroke-width="1.4" fill="none" d="M28 84 76 14 112 90ZM28 84 64 56 112 90M64 56 76 14"/>
+              <circle cx="28" cy="84" r="2.6"/><circle cx="76" cy="14" r="2.6"/>
+              <circle cx="112" cy="90" r="2.6"/><circle cx="64" cy="56" r="2.6"/>
+            </g>
+          </svg>
+          <figcaption>正四面体 <span>体积 1/3</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 140 122" role="img" aria-label="以奇和格点为中心，向六个坐标方向各伸一单位得到正八面体">
+            <path fill="#acf0e3" d="M70 5 12 67 87 81Z"/>
+            <path fill="#69dcc7" d="M70 5 87 81 128 55Z"/>
+            <path fill="#56cdb8" d="M12 67 87 81 70 117Z"/>
+            <path fill="#21b79d" d="M87 81 128 55 70 117Z"/>
+            <path stroke="#347f80" fill="none" stroke-dasharray="3.5 3.5" d="M70 5 53 41 70 117M12 67 53 41 128 55M53 41 87 81M12 67 128 55M70 5v112"/>
+            <path stroke="#008771" stroke-width="1.4" stroke-linejoin="round" fill="none" d="M70 5 12 67 70 117 128 55ZM70 5 87 81 70 117M12 67 87 81 128 55"/>
+            <circle cx="70" cy="61" r="3.4" fill="#056756" stroke="white"/>
+          </svg>
+          <figcaption>正八面体 <span>体积 4/3</span></figcaption>
+        </figure>
+      </div>
+      <p>对任一符号组合 <i>s</i> ∈ {−1, 1}³，每个胞体的各顶点 <i>v</i> 都使 <i>s</i> · <i>v</i> 取偶整数值，且同一胞体内的极差不超过 2。因此边界平面 <i>s</i> · <i>v</i> = 20 不会穿过胞体内部。只取中心在 <i>B</i> 内部的胞体，就能恰好铺满 <i>B</i>。</p>
+      <h3>02 <span>从一个原型得到五份全等形</span></h3>
+      <p>用双倍中心 <i>u</i> = 2<i>c</i> = (<i>i</i>, <i>j</i>, <i>k</i>) 标记胞体，因而只需记录整数。目标清单满足 |<i>i</i>| + |<i>j</i>| + |<i>k</i>| &lt; 40，并且符合以下两条之一。</p>
+      <ul>
+        <li>三项全奇，取中心为 <i>c</i> 的单位立方体内的正四面体。</li>
+        <li>三项全偶且 <i>i</i> + <i>j</i> + <i>k</i> ≡ 2 (mod 4)，取中心为 <i>c</i>、顶点距中心 1 的正八面体。</li>
+      </ul>
+      <p class="new-only">两种构造都使用下面五个放置。表中写的是实际坐标。计算双倍中心的像时，平移量也要乘 2。</p>
+      <p class="old-only">原型 <i>P</i> 由<a id="proof-download" download="octa5connected.json">坐标清单中的 3,196 个胞体</a>组成。对整份原型分别施加以下变换，表中坐标是实际坐标，作用在双倍中心时平移量也要加倍。</p>
+      <div class="transforms" id="transforms"></div>
+      <p>其中 <i>U</i>(<i>x</i>, <i>y</i>, <i>z</i>) = (−<i>x</i>, −<i>z</i>, −<i>y</i>)，<i>UT</i> 表示先做 <i>T</i> 再做 <i>U</i>。这些变换的线性部分都是行列式为 +1 的正交矩阵，只需旋转和平移。它们保持整数格点及坐标和的奇偶性，因此也保持胞体划分。</p>
+      <section class="new-only">
+        <h3>03 <span>从一张六位表得到六套铺法</span></h3>
+        <p>以胞心为原点，按三个坐标偏移量的绝对值从大到小排名，最大记为 0，最小记为 2。每个胞体由此分成六种排名区域。平局只发生在切面上，各区统一取闭包。</p>
+        <p>按双倍中心的字典序排列全部 15,980 个胞体。解压 <a id="seed-download" download="seed5.z">seed5.z</a> 后，每个胞体对应一个字节。低六位依次对应 012、021、102、120、201、210。取所有标为 1 的区域，得到基础原型。</p>
+        <p>在每个胞体内，依次选一个顶点、一条经过它的棱、一个含这条棱的面。顶点、棱中点、面心和胞心围成一个小四面体，称为一面<strong>旗</strong>。正四面体有 24 面旗，正八面体有 48 面旗，每种排名分别占 4 面和 8 面旗。</p>
+        <table>
+          <thead><tr><th>计数对象</th><th>基础原型</th><th>五个像</th><th>母体</th></tr></thead>
+          <tbody>
+            <tr><td>排名区域</td><td>19,176</td><td>95,880</td><td>95,880</td></tr>
+            <tr><td>旗四面体</td><td>102,336</td><td>511,680</td><td>511,680</td></tr>
+          </tbody>
+        </table>
+        <p>把排名值 0、1、2 按六种排列统一重编号，就得到六套基础原型。放置只会置换排名所在的坐标，重编号只改变排名值，两种操作可以交换顺序。因此，每套原型各自都能用相同的五个放置铺满母体。</p>
+        <details>
+          <summary>如何用整数坐标核对排名和相邻关系</summary>
+          <p>令 <i>a</i>₀、<i>a</i>₁、<i>a</i>₂、<i>a</i>₃ 依次为 (1,1,1)、(1,−1,−1)、(−1,1,−1)、(−1,−1,1)。对空间点 <i>y</i>，取 <i>X</i>ᵢ = (20 + <i>a</i>ᵢ · <i>y</i>)/2。四个坐标之和为 40，各坐标都在 [0,20] 内。</p>
+          <p>避开切面，写成 <i>X</i> = <i>b</i> + <i>f</i>，其中 <i>b</i> 是整数部，<i>f</i> 是小数部。令 <i>s</i> 为四个小数之和。<i>s</i> 为 1 或 3 时得到正四面体，为 2 时得到正八面体。第 <i>i</i> 个双倍中心坐标为 2(<i>b</i>₀ + <i>b</i>ᵢ − 20) + <i>s</i>。</p>
+          <p>偏移量 <i>d</i>ᵢ = <i>f</i>₀ + <i>f</i>ᵢ − <i>s</i>/2。对互不相同的下标 <i>i</i>、<i>j</i>、<i>k</i> ∈ {1,2,3}，有 <i>d</i>ᵢ² − <i>d</i>ⱼ² = (<i>f</i>ᵢ − <i>f</i>ⱼ)(<i>f</i>₀ − <i>f</i>ₖ)。因此小数的次序就能决定排名。两个有效整数部仅有一个坐标相差 1，其余相同时，所对应的胞体共用一整张三角面。</p>
+        </details>
+        <h3>04 <span>每套取一带，拼出一个原型</span></h3>
+        <p>按顶点、棱中点、面心、胞心的顺序给旗的四个顶点编号 0 到 3。依有向体积的正负，正向旗把端点配成 (0,1)、(2,3)，负向旗配成 (0,2)、(1,3)。用重心坐标 λ 表示旗内的点。</p>
+        <p>对每对端点 (<i>a</i>, <i>b</i>)，在 λ<sub>a</sub> + λ<sub>b</sub> ≥ 1/2 的那一半中，按比例 λ<sub>a</sub> / (λ<sub>a</sub> + λ<sub>b</sub>) 切出六个区间。七个分界值依次为</p>
+        <div class="formula">0, &nbsp;296/600, &nbsp;298/600, &nbsp;300/600, &nbsp;302/600, &nbsp;304/600, &nbsp;1</div>
+        <p>六种重编号按字典序排列，第 <i>j</i> 套只保留各旗的第 <i>j</i> 带。两半中同号的区域合成一带，所有保留的带合成最终原型 <i>P</i>。五个放置都保持顶点编号和定向，因而保持带号。每套铺法恰好填满对应的带，合起来逐点覆盖，只有边界可以相交。</p>
+        <p>在拼合视图中点击“放大分带”，可以直接查看双倍中心 (13, 13, 13) 所在胞体的一个外表面。画面中心的四条细带分别来自中间四个宽度仅为 1/300 的比例区间。</p>
+        <div id="band-verification" role="status"></div>
+        <p>每带由两个闭凸块组成，故每份至多用 <strong>2 × 6 × 102,336 = 1,228,032</strong> 个闭凸块表示。五份全等，体积各为 (4/3) × 20³ ÷ 5 = 6,400/3。</p>
+        <h3>05 <span>路径怎样穿过公共面</span></h3>
+        <p><strong>在同一面旗内</strong>，两对端点的坐标和都等于 1/2 的位置形成一个中截面。两个比例可以独立变化。任取两侧各一个半带，都会在中截面交出一块有正面积的矩形。</p>
+        <div class="crossing">
+          <div id="cross-section" aria-hidden="true"><i></i><i></i><b></b></div>
+          <div class="band-inputs">
+            <strong>中截面局部放大</strong>
+            <label>横坐标取第 <output for="band-x" id="band-x-value">3</output> 带
+              <input type="range" id="band-x" min="1" max="6" value="3" aria-label="横坐标带号">
+            </label>
+            <label>纵坐标取第 <output for="band-y" id="band-y-value">4</output> 带
+              <input type="range" id="band-y" min="1" max="6" value="4" aria-label="纵坐标带号">
+            </label>
+          </div>
+          <p>两轴都只显示 49% 到 51% 的范围。移动滑块，深色方格标出两半相接的区域。</p>
+        </div>
+        <p><strong>在相邻两面旗之间</strong>，定向相反，所以公共三角面上保留下来的两条配对边不同，且共用一个端点。给这个端点权重 1，另外两点的权重可分别调到 49/51 与 51/49 之间，让两个比值都落入各自指定带的内部。归一化后，两条边的端点权重和仍分别大于 1/2。严格不等式在附近依然成立，路径就能从一侧穿到另一侧。</p>
+        <p>六套基础原型合起来用到了 <strong id="support-count">8,649</strong> 个胞体。每个被用到的胞体都出现过全部六种排名，因而其中每面旗都保留了至少一带。胞内各旗按公共面连通，胞间的旗在公共面上剖分一致。页面核验得到 <strong id="face-components">1</strong> 个共面连通分量，所以每份的内部路径连通。</p>
+        <p class="audit">可将上面的证书与 <a id="checker-download" download="check.py">整数验证器 check.py</a> 保存到同一目录，运行 <code>python3 -B check.py</code> 独立复核。图像按屏幕分辨率采样，放大可见更细的带。</p>
+      </section>
+      <section class="old-only">
+      <h3>03 <span>逐个核对覆盖与体积</span></h3>
+      <p>页面根据上面的整数条件独立枚举目标中心，再对原型施加五个变换，逐项核对每个目标中心的出现次数。</p>
+      <div id="verification" role="status"></div>
+      <table>
+        <thead><tr><th>胞体</th><th>每份</th><th>五份合计</th><th>母体</th></tr></thead>
+        <tbody>
+          <tr><td>正八面体</td><td>1,068</td><td>5,340</td><td>5,340</td></tr>
+          <tr><td>正四面体</td><td>2,128</td><td>10,640</td><td>10,640</td></tr>
+          <tr><td>合计</td><td>3,196</td><td>15,980</td><td>15,980</td></tr>
+        </tbody>
+      </table>
+      <p>每个目标中心恰好出现一次，也没有多余中心。胞体只能在边界处相交。若两份的内部相交，交集中就含有一个开球，其中必有一点避开全部胞体的边界，与恰好覆盖一次矛盾。</p>
+      <p>小正八面体和小正四面体的体积分别为 4/3 和 1/3，因此每份的体积为</p>
+      <div class="formula">1,068 × 4/3 + 2,128 × 1/3 = 6,400/3 = <i>V</i>(B)/5</div>
+      <p>外表面上的颜色面积并不相等。前三份各露出 800 个小三角面，后两份各露出 400 个。切开模型，就能看到每份在内部的分布。</p>
+      <h3>04 <span>沿公共顶点连接各胞体</span></h3>
+      <p>将原型的 3,196 个胞体作为图的顶点，两个胞体只要共用一个几何顶点就连边。<span id="components"></span>每个胞体都是凸集，沿图中的路径依次连接公共顶点，就能用原型内的一条折线连起任意两点。</p>
+      <p>若改为至少共用两个或三个顶点才连边，原型会分别有 287 和 1,027 个连通分量。这里的道路连通特指整个闭集。</p>
+      </section>
+      <details class="templates">
+        <summary>补充进展 · 五种放置是怎样选出的</summary>
+        <p>若限定各放置的线性部分为带符号的坐标置换，允许任意实数平移，经整体缩放和对称归并，候选可缩减到 16 个模板。第 9、13、15 行已排除。第 13 行的 15 个探测点给出 25 个非负变量之间的矛盾，连分数覆盖也不成立。</p>
+        <p>剩余模板中，除第 1、11 行外，另 11 行都要求归一化尺度 <i>N</i> 是 30 的倍数。本页采用第 11 行，<i>N</i> = 20。这些是特定取向假设下的必要条件，不能据此断言一般情形中构造唯一。</p>
+      </details>
+      <p class="audit">本页演示 AI 辅助研究稿中的两套构造。可查阅<a href="https://github.com/yingqi-z20/platonic-dissections/tree/main/five">完整证明</a>、<a href="https://github.com/yingqi-z20/platonic-dissections/blob/main/PRIOR-ART.md">在先工作与优先权说明</a>。演示中的运动只说明全等关系。</p>
+    </article>
+  </dialog>
+<script>
+// Doubled cell centers from polyhedron/octa5/octa5connected.json, in the original order.
+const prototypeCenters = [[-38,0,0],[-37,-1,-1],[-37,-1,1],[-37,1,-1],[-37,1,1],[-36,0,2],[-36,2,0],[-35,-3,-1],[-35,-1,1],[-35,1,1],[-35,1,3],[-35,3,-1],[-35,3,1],[-34,-2,2],[-34,4,0],[-33,-5,-1],[-33,-5,1],[-33,1,-3],[-33,3,1],[-33,3,3],[-33,5,-1],[-33,5,1],[-32,-6,0],[-32,-2,4],[-32,0,-6],[-32,2,-4],[-32,4,-2],[-32,4,2],[-32,6,0],[-31,-7,-1],[-31,-7,1],[-31,-5,1],[-31,1,-5],[-31,1,-3],[-31,1,7],[-31,3,-5],[-31,3,-3],[-31,5,-3],[-31,5,1],[-31,5,3],[-31,7,-1],[-31,7,1],[-30,-8,0],[-30,-4,0],[-30,-2,6],[-30,0,-4],[-30,2,-6],[-30,4,-4],[-30,6,2],[-30,8,0],[-29,-9,-1],[-29,-7,1],[-29,-5,-1],[-29,-3,7],[-29,1,-7],[-29,1,9],[-29,3,-7],[-29,3,-5],[-29,3,5],[-29,3,7],[-29,5,-5],[-29,5,-3],[-29,7,1],[-29,7,3],[-29,9,-1],[-29,9,1],[-28,-8,2],[-28,-4,-2],[-28,0,-2],[-28,2,-8],[-28,4,-6],[-28,6,-4],[-28,8,2],[-28,10,0],[-27,-5,5],[-27,-1,9],[-27,1,-9],[-27,1,-3],[-27,1,3],[-27,3,-9],[-27,3,-7],[-27,3,-1],[-27,5,-7],[-27,5,-5],[-27,5,5],[-27,7,-3],[-27,7,5],[-27,9,1],[-27,9,3],[-27,11,-1],[-27,11,1],[-26,-6,6],[-26,-2,10],[-26,0,-4],[-26,2,-10],[-26,2,2],[-26,2,10],[-26,4,-8],[-26,4,8],[-26,6,-6],[-26,8,-4],[-26,12,0],[-25,-9,-5],[-25,-9,-1],[-25,-9,1],[-25,-7,-3],[-25,-7,7],[-25,-5,9],[-25,-3,-5],[-25,-1,1],[-25,-1,5],[-25,1,-11],[-25,1,-9],[-25,1,5],[-25,1,13],[-25,3,-9],[-25,3,3],[-25,5,-9],[-25,5,-7],[-25,5,1],[-25,5,5],[-25,5,9],[-25,7,-7],[-25,7,-5],[-25,7,5],[-25,7,7],[-25,9,-5],[-25,9,-3],[-25,9,3],[-25,11,-3],[-25,11,1],[-25,11,3],[-25,13,-1],[-25,13,1],[-24,-14,0],[-24,-8,6],[-24,-6,8],[-24,-2,8],[-24,-2,12],[-24,0,-14],[-24,0,14],[-24,2,-12],[-24,4,-10],[-24,6,-4],[-24,6,8],[-24,8,6],[-24,10,-4],[-24,10,4],[-24,12,-2],[-24,12,2],[-24,14,0],[-23,-15,-1],[-23,-13,1],[-23,-11,-1],[-23,-7,9],[-23,-5,-11],[-23,-5,-7],[-23,-5,1],[-23,-5,7],[-23,-5,9],[-23,-3,3],[-23,-1,-5],[-23,-1,1],[-23,-1,7],[-23,1,-5],[-23,1,-3],[-23,1,-1],[-23,3,-13],[-23,3,11],[-23,3,13],[-23,5,-9],[-23,5,-3],[-23,5,-1],[-23,5,1],[-23,5,9],[-23,7,-7],[-23,7,9],[-23,9,-7],[-23,9,-5],[-23,9,5],[-23,9,7],[-23,11,-3],[-23,11,5],[-23,13,-3],[-23,13,-1],[-23,13,1],[-23,13,3],[-23,15,-1],[-23,15,1],[-22,-16,0],[-22,-12,0],[-22,-10,-2],[-22,-8,8],[-22,-6,10],[-22,-2,-10],[-22,-2,2],[-22,-2,14],[-22,0,-4],[-22,0,0],[-22,0,8],[-22,2,-2],[-22,6,-6],[-22,8,-8],[-22,8,4],[-22,8,8],[-22,10,-6],[-22,14,2],[-22,16,0],[-21,-15,3],[-21,-13,-1],[-21,-13,5],[-21,-9,-3],[-21,-9,7],[-21,-7,-11],[-21,-7,11],[-21,-5,3],[-21,-5,11],[-21,-3,-11],[-21,-3,-7],[-21,-3,3],[-21,-3,13],[-21,1,-15],[-21,1,-7],[-21,1,5],[-21,1,9],[-21,1,17],[-21,3,-13],[-21,5,-13],[-21,5,-11],[-21,5,-9],[-21,5,1],[-21,5,13],[-21,9,-9],[-21,9,-5],[-21,9,-3],[-21,11,-5],[-21,11,-3],[-21,11,5],[-21,11,7],[-21,13,-5],[-21,13,-3],[-21,13,-1],[-21,13,3],[-21,13,5],[-21,15,-3],[-21,15,-1],[-21,15,3],[-21,17,-1],[-21,17,1],[-20,-16,2],[-20,-14,0],[-20,-10,0],[-20,-8,-6],[-20,-8,10],[-20,-4,10],[-20,-2,-16],[-20,-2,0],[-20,0,10],[-20,0,18],[-20,2,-16],[-20,2,8],[-20,4,-14],[-20,4,-10],[-20,4,14],[-20,6,-8],[-20,6,0],[-20,8,-10],[-20,10,-8],[-20,10,4],[-20,12,-6],[-20,14,-4],[-20,18,0],[-19,-19,1],[-19,-15,5],[-19,-13,5],[-19,-11,-3],[-19,-11,3],[-19,-11,7],[-19,-11,9],[-19,-9,-9],[-19,-9,-3],[-19,-9,9],[-19,-7,-9],[-19,-7,-5],[-19,-7,1],[-19,-7,11],[-19,-7,13],[-19,-5,-11],[-19,-5,1],[-19,-5,3],[-19,-5,15],[-19,-3,-1],[-19,-3,1],[-19,-3,5],[-19,-1,-19],[-19,-1,-13],[-19,-1,-7],[-19,-1,-3],[-19,-1,1],[-19,-1,5],[-19,-1,17],[-19,1,-3],[-19,1,3],[-19,3,-13],[-19,3,-3],[-19,3,1],[-19,3,15],[-19,3,17],[-19,5,-13],[-19,5,15],[-19,7,-13],[-19,7,-11],[-19,7,-7],[-19,7,1],[-19,7,3],[-19,7,7],[-19,7,11],[-19,9,-11],[-19,9,-9],[-19,9,-5],[-19,9,11],[-19,11,-7],[-19,11,-3],[-19,11,7],[-19,13,-7],[-19,13,-5],[-19,13,-3],[-19,13,5],[-19,15,-3],[-19,17,-3],[-19,17,1],[-19,19,-1],[-19,19,1],[-18,-14,-2],[-18,-14,6],[-18,-12,-4],[-18,-12,8],[-18,-10,2],[-18,-10,6],[-18,-8,-8],[-18,-8,-4],[-18,-8,8],[-18,-6,-10],[-18,-6,14],[-18,0,-20],[-18,0,-8],[-18,0,0],[-18,2,-18],[-18,2,-2],[-18,2,2],[-18,2,10],[-18,2,18],[-18,4,-16],[-18,4,16],[-18,6,-14],[-18,6,-6],[-18,6,6],[-18,8,-12],[-18,8,-8],[-18,10,-10],[-18,10,10],[-18,12,-4],[-18,12,0],[-18,12,8],[-18,14,-6],[-18,16,4],[-18,18,2],[-18,20,0],[-17,-21,-1],[-17,-19,1],[-17,-19,3],[-17,-17,3],[-17,-15,-1],[-17,-15,7],[-17,-13,-5],[-17,-13,-1],[-17,-13,9],[-17,-11,11],[-17,-9,-3],[-17,-9,-1],[-17,-9,3],[-17,-9,11],[-17,-9,13],[-17,-7,-1],[-17,-7,13],[-17,-5,-1],[-17,-5,3],[-17,-3,1],[-17,-3,11],[-17,-1,9],[-17,-1,19],[-17,1,-21],[-17,1,-19],[-17,1,-9],[-17,1,-7],[-17,1,3],[-17,1,5],[-17,1,21],[-17,3,-19],[-17,3,3],[-17,3,19],[-17,5,-17],[-17,5,-11],[-17,5,-5],[-17,5,13],[-17,7,-15],[-17,7,-13],[-17,7,1],[-17,7,13],[-17,9,11],[-17,9,13],[-17,11,-11],[-17,11,-9],[-17,11,-3],[-17,11,9],[-17,13,-9],[-17,13,-7],[-17,13,9],[-17,15,-5],[-17,15,-1],[-17,15,7],[-17,17,-5],[-17,17,-3],[-17,17,-1],[-17,17,1],[-17,17,5],[-17,19,-1],[-17,19,1],[-17,19,3],[-17,21,-1],[-17,21,1],[-16,-16,-2],[-16,-16,6],[-16,-14,-4],[-16,-12,-10],[-16,-12,-2],[-16,-10,-8],[-16,-8,-2],[-16,-6,0],[-16,-4,-18],[-16,-2,8],[-16,0,-18],[-16,0,-6],[-16,0,6],[-16,0,22],[-16,2,-8],[-16,2,-4],[-16,2,20],[-16,4,-18],[-16,8,-14],[-16,8,10],[-16,8,14],[-16,10,-12],[-16,10,0],[-16,10,4],[-16,10,12],[-16,12,-10],[-16,12,-2],[-16,14,-4],[-16,14,0],[-16,14,8],[-16,18,-4],[-16,20,2],[-16,22,0],[-15,-23,-1],[-15,-23,1],[-15,-21,3],[-15,-19,-1],[-15,-19,3],[-15,-19,5],[-15,-17,-3],[-15,-17,5],[-15,-15,-5],[-15,-15,7],[-15,-13,-3],[-15,-13,9],[-15,-11,-9],[-15,-11,-7],[-15,-11,-3],[-15,-11,-1],[-15,-11,13],[-15,-9,-7],[-15,-9,3],[-15,-9,7],[-15,-9,13],[-15,-9,15],[-15,-7,-7],[-15,-7,5],[-15,-7,15],[-15,-5,-11],[-15,-5,-9],[-15,-5,7],[-15,-3,-3],[-15,-3,21],[-15,-1,-19],[-15,-1,-13],[-15,-1,-9],[-15,-1,-7],[-15,-1,3],[-15,1,-21],[-15,1,-19],[-15,1,21],[-15,1,23],[-15,3,-19],[-15,3,-1],[-15,3,7],[-15,3,11],[-15,3,13],[-15,3,19],[-15,3,21],[-15,5,-17],[-15,5,-13],[-15,5,-5],[-15,5,5],[-15,5,7],[-15,5,9],[-15,5,17],[-15,7,-11],[-15,7,-5],[-15,7,3],[-15,9,-15],[-15,9,-7],[-15,9,-3],[-15,11,11],[-15,13,-11],[-15,13,-9],[-15,13,1],[-15,13,3],[-15,13,11],[-15,15,-9],[-15,15,-7],[-15,15,7],[-15,17,-5],[-15,17,-1],[-15,17,1],[-15,17,7],[-15,19,-3],[-15,19,3],[-15,21,1],[-15,21,3],[-15,23,-1],[-15,23,1],[-14,-22,2],[-14,-16,-4],[-14,-12,-12],[-14,-10,-10],[-14,-10,-2],[-14,-4,-12],[-14,-4,-8],[-14,-4,20],[-14,-2,-2],[-14,0,16],[-14,0,24],[-14,2,-22],[-14,2,2],[-14,2,14],[-14,4,-20],[-14,4,-8],[-14,4,-4],[-14,8,-16],[-14,8,-8],[-14,10,-2],[-14,10,14],[-14,12,-12],[-14,12,12],[-14,14,-10],[-14,14,-2],[-14,14,2],[-14,14,10],[-14,16,-8],[-14,16,4],[-14,18,6],[-14,22,-2],[-14,24,0],[-13,-25,-1],[-13,-25,1],[-13,-23,1],[-13,-19,-7],[-13,-19,-5],[-13,-17,9],[-13,-15,-7],[-13,-15,7],[-13,-15,9],[-13,-15,11],[-13,-13,-9],[-13,-13,-5],[-13,-13,5],[-13,-11,-9],[-13,-11,-1],[-13,-11,3],[-13,-9,1],[-13,-9,17],[-13,-7,-15],[-13,-7,-1],[-13,-3,-17],[-13,-3,1],[-13,-1,-15],[-13,-1,-11],[-13,-1,-7],[-13,-1,3],[-13,-1,13],[-13,-1,25],[-13,1,-3],[-13,1,11],[-13,1,25],[-13,3,-23],[-13,3,-21],[-13,3,-11],[-13,3,-7],[-13,3,-1],[-13,3,5],[-13,3,9],[-13,3,15],[-13,3,21],[-13,5,-5],[-13,5,7],[-13,5,9],[-13,5,17],[-13,5,21],[-13,7,-19],[-13,7,-17],[-13,7,-7],[-13,9,-5],[-13,9,1],[-13,9,3],[-13,11,-15],[-13,11,-13],[-13,11,-1],[-13,11,3],[-13,11,15],[-13,13,-13],[-13,13,-11],[-13,13,13],[-13,15,-11],[-13,15,5],[-13,15,9],[-13,15,11],[-13,17,-9],[-13,17,7],[-13,17,9],[-13,19,5],[-13,21,-3],[-13,21,1],[-13,23,-3],[-13,23,1],[-13,23,3],[-13,25,-1],[-13,25,1],[-12,-26,0],[-12,-22,0],[-12,-22,4],[-12,-20,6],[-12,-18,-4],[-12,-16,-10],[-12,-16,2],[-12,-16,6],[-12,-14,-8],[-12,-12,-10],[-12,-8,-14],[-12,-8,-6],[-12,-8,6],[-12,-6,-12],[-12,-6,8],[-12,-4,2],[-12,-4,10],[-12,-2,-12],[-12,-2,8],[-12,-2,20],[-12,-2,24],[-12,0,-26],[-12,0,-18],[-12,0,-14],[-12,2,-24],[-12,2,4],[-12,2,16],[-12,4,-22],[-12,4,-10],[-12,4,14],[-12,4,22],[-12,6,-20],[-12,6,-4],[-12,6,0],[-12,6,8],[-12,8,18],[-12,10,-16],[-12,10,-4],[-12,10,16],[-12,14,-12],[-12,14,4],[-12,14,12],[-12,16,-10],[-12,16,2],[-12,18,-8],[-12,18,4],[-12,20,-6],[-12,20,6],[-12,24,-2],[-12,24,2],[-12,26,0],[-11,-27,-1],[-11,-25,3],[-11,-23,3],[-11,-21,-1],[-11,-21,7],[-11,-17,-7],[-11,-17,-5],[-11,-17,1],[-11,-17,7],[-11,-15,11],[-11,-13,-9],[-11,-13,-5],[-11,-13,1],[-11,-11,-13],[-11,-11,-9],[-11,-11,-5],[-11,-9,-1],[-11,-9,5],[-11,-9,7],[-11,-7,-1],[-11,-7,7],[-11,-7,9],[-11,-5,-19],[-11,-5,-17],[-11,-5,-9],[-11,-5,-3],[-11,-5,-1],[-11,-5,3],[-11,-5,5],[-11,-5,21],[-11,-3,-25],[-11,-3,-11],[-11,-3,-1],[-11,-3,13],[-11,-3,23],[-11,-1,-21],[-11,-1,-9],[-11,-1,3],[-11,1,-25],[-11,1,-23],[-11,1,-11],[-11,1,-1],[-11,1,17],[-11,1,27],[-11,3,-25],[-11,3,-23],[-11,3,-15],[-11,3,3],[-11,3,9],[-11,3,11],[-11,5,-23],[-11,5,-13],[-11,5,-9],[-11,5,-5],[-11,5,21],[-11,7,-5],[-11,7,17],[-11,9,-17],[-11,9,-7],[-11,9,-1],[-11,9,3],[-11,9,19],[-11,11,-15],[-11,11,-5],[-11,11,7],[-11,11,9],[-11,11,15],[-11,11,17],[-11,13,-13],[-11,13,-3],[-11,13,5],[-11,13,13],[-11,13,15],[-11,15,-13],[-11,15,-11],[-11,15,-7],[-11,15,11],[-11,17,-11],[-11,17,-9],[-11,17,1],[-11,17,9],[-11,19,3],[-11,21,-7],[-11,21,-5],[-11,21,-3],[-11,21,3],[-11,21,5],[-11,25,1],[-11,25,3],[-11,27,-1],[-11,27,1],[-10,-24,0],[-10,-22,6],[-10,-18,-2],[-10,-18,2],[-10,-14,-14],[-10,-14,10],[-10,-8,8],[-10,-8,20],[-10,-6,-14],[-10,-6,-6],[-10,-6,2],[-10,-4,-20],[-10,-4,-16],[-10,-4,-12],[-10,-4,-8],[-10,-4,8],[-10,-2,-10],[-10,-2,2],[-10,0,-4],[-10,0,0],[-10,0,8],[-10,2,-26],[-10,2,-14],[-10,2,-2],[-10,2,6],[-10,2,10],[-10,2,14],[-10,4,-24],[-10,4,24],[-10,6,-22],[-10,6,-6],[-10,6,22],[-10,8,-20],[-10,8,-12],[-10,8,-8],[-10,12,-16],[-10,12,4],[-10,12,16],[-10,14,-14],[-10,16,-12],[-10,16,-4],[-10,16,0],[-10,16,4],[-10,16,12],[-10,18,-10],[-10,18,10],[-10,20,-4],[-10,20,8],[-10,22,-6],[-10,24,-4],[-10,24,4],[-10,26,2],[-10,28,0],[-9,-25,-1],[-9,-23,-1],[-9,-23,7],[-9,-21,-5],[-9,-21,-3],[-9,-21,7],[-9,-15,-7],[-9,-15,3],[-9,-13,-7],[-9,-13,-3],[-9,-13,3],[-9,-13,5],[-9,-13,15],[-9,-11,-15],[-9,-11,-9],[-9,-11,-7],[-9,-11,7],[-9,-11,19],[-9,-9,-17],[-9,-9,-15],[-9,-9,-3],[-9,-9,17],[-9,-9,19],[-9,-7,-17],[-9,-7,-5],[-9,-7,11],[-9,-7,19],[-9,-5,-23],[-9,-5,-21],[-9,-5,-13],[-9,-5,-9],[-9,-5,7],[-9,-5,21],[-9,-3,-23],[-9,-3,-13],[-9,-3,-11],[-9,-3,9],[-9,-3,27],[-9,-1,-5],[-9,-1,-1],[-9,-1,1],[-9,-1,3],[-9,-1,7],[-9,-1,27],[-9,1,-27],[-9,1,5],[-9,3,-27],[-9,3,-25],[-9,3,-19],[-9,3,-9],[-9,3,-5],[-9,3,-1],[-9,3,13],[-9,3,15],[-9,3,25],[-9,3,27],[-9,5,-25],[-9,5,-23],[-9,5,-17],[-9,7,-23],[-9,7,-17],[-9,7,5],[-9,7,11],[-9,7,21],[-9,9,-21],[-9,11,-19],[-9,11,-13],[-9,11,-3],[-9,11,1],[-9,11,7],[-9,11,9],[-9,11,17],[-9,13,-3],[-9,13,-1],[-9,13,1],[-9,13,5],[-9,13,9],[-9,13,15],[-9,15,-13],[-9,15,-7],[-9,15,7],[-9,15,13],[-9,15,15],[-9,17,-11],[-9,17,13],[-9,19,-11],[-9,19,3],[-9,19,5],[-9,19,11],[-9,21,-9],[-9,21,-7],[-9,21,9],[-9,23,-7],[-9,23,-5],[-9,23,5],[-9,23,7],[-9,25,-3],[-9,25,3],[-9,27,1],[-9,27,3],[-9,29,-1],[-9,29,1],[-8,-26,0],[-8,-24,6],[-8,-18,-12],[-8,-18,12],[-8,-16,14],[-8,-14,12],[-8,-12,-6],[-8,-12,2],[-8,-12,6],[-8,-10,20],[-8,-8,22],[-8,-6,8],[-8,-6,16],[-8,-4,-6],[-8,-4,-2],[-8,-4,6],[-8,-2,-24],[-8,-2,0],[-8,0,-10],[-8,2,8],[-8,2,20],[-8,2,28],[-8,4,-26],[-8,4,-14],[-8,10,8],[-8,12,-18],[-8,12,-10],[-8,14,4],[-8,14,8],[-8,14,16],[-8,16,-14],[-8,16,-10],[-8,16,14],[-8,18,-12],[-8,18,12],[-8,20,10],[-8,22,-4],[-8,22,8],[-8,24,-6],[-8,26,-4],[-8,28,2],[-8,30,0],[-7,-27,-1],[-7,-25,-3],[-7,-23,-3],[-7,-21,-5],[-7,-21,9],[-7,-19,-5],[-7,-17,3],[-7,-17,15],[-7,-15,3],[-7,-15,5],[-7,-15,7],[-7,-15,17],[-7,-13,-13],[-7,-13,-9],[-7,-13,-3],[-7,-13,5],[-7,-13,17],[-7,-13,19],[-7,-11,-15],[-7,-11,-5],[-7,-11,-3],[-7,-11,7],[-7,-11,19],[-7,-9,-17],[-7,-9,-1],[-7,-7,-19],[-7,-7,-17],[-7,-7,-11],[-7,-7,-9],[-7,-7,3],[-7,-7,7],[-7,-7,11],[-7,-5,-23],[-7,-5,-17],[-7,-5,-11],[-7,-5,-5],[-7,-5,1],[-7,-3,-23],[-7,-3,-13],[-7,-3,3],[-7,-3,9],[-7,-3,15],[-7,-1,-27],[-7,-1,-25],[-7,-1,-15],[-7,-1,-9],[-7,-1,19],[-7,1,-17],[-7,1,-7],[-7,1,15],[-7,3,-29],[-7,3,-27],[-7,3,-21],[-7,3,3],[-7,3,21],[-7,5,-27],[-7,5,-25],[-7,5,-21],[-7,5,-19],[-7,5,-7],[-7,5,13],[-7,7,-23],[-7,7,-5],[-7,7,5],[-7,7,23],[-7,9,-21],[-7,9,-5],[-7,9,17],[-7,9,23],[-7,11,-17],[-7,11,5],[-7,11,9],[-7,11,11],[-7,13,5],[-7,15,-17],[-7,15,-9],[-7,15,-5],[-7,15,-3],[-7,15,5],[-7,15,9],[-7,15,11],[-7,15,17],[-7,17,-15],[-7,17,-13],[-7,17,-1],[-7,17,13],[-7,19,-13],[-7,19,-11],[-7,19,-7],[-7,19,-1],[-7,19,3],[-7,19,7],[-7,19,11],[-7,21,-11],[-7,21,-9],[-7,21,1],[-7,21,3],[-7,21,11],[-7,23,-9],[-7,23,7],[-7,25,-7],[-7,25,-5],[-7,27,-5],[-7,27,-3],[-7,27,3],[-7,29,-3],[-7,29,1],[-7,29,3],[-7,31,-1],[-7,31,1],[-6,-24,-4],[-6,-24,0],[-6,-24,8],[-6,-22,-2],[-6,-20,-4],[-6,-18,-6],[-6,-18,10],[-6,-16,-12],[-6,-16,4],[-6,-16,8],[-6,-16,16],[-6,-14,-14],[-6,-14,-2],[-6,-14,6],[-6,-12,0],[-6,-12,4],[-6,-10,-14],[-6,-10,2],[-6,-10,10],[-6,-10,14],[-6,-8,-20],[-6,-8,-16],[-6,-8,4],[-6,-6,-22],[-6,-6,10],[-6,-6,22],[-6,-6,26],[-6,-4,-12],[-6,-4,16],[-6,-2,-26],[-6,-2,-22],[-6,-2,-10],[-6,-2,-6],[-6,-2,6],[-6,-2,14],[-6,0,-12],[-6,0,0],[-6,0,24],[-6,2,-30],[-6,2,-18],[-6,2,-14],[-6,2,-2],[-6,2,2],[-6,2,14],[-6,2,18],[-6,4,-28],[-6,4,-24],[-6,4,-20],[-6,4,-8],[-6,6,-10],[-6,6,10],[-6,8,16],[-6,10,-10],[-6,10,2],[-6,10,6],[-6,10,22],[-6,12,-16],[-6,12,-8],[-6,12,0],[-6,12,4],[-6,14,-6],[-6,16,-16],[-6,16,8],[-6,18,-14],[-6,18,6],[-6,20,-12],[-6,20,8],[-6,22,-10],[-6,22,2],[-6,22,6],[-6,24,-8],[-6,24,0],[-6,24,4],[-6,28,-4],[-6,30,-2],[-6,32,0],[-5,-33,-1],[-5,-31,-3],[-5,-29,-5],[-5,-29,-1],[-5,-29,1],[-5,-27,7],[-5,-25,-5],[-5,-23,-11],[-5,-23,-5],[-5,-23,3],[-5,-23,11],[-5,-21,-7],[-5,-21,-1],[-5,-19,-9],[-5,-19,3],[-5,-19,15],[-5,-17,-9],[-5,-17,-3],[-5,-17,9],[-5,-15,-13],[-5,-15,-3],[-5,-15,1],[-5,-15,3],[-5,-15,13],[-5,-15,19],[-5,-13,-17],[-5,-13,-15],[-5,-13,-7],[-5,-13,-1],[-5,-13,1],[-5,-13,7],[-5,-13,11],[-5,-13,19],[-5,-13,21],[-5,-11,-5],[-5,-11,3],[-5,-11,23],[-5,-9,-25],[-5,-9,-19],[-5,-9,-17],[-5,-7,-15],[-5,-7,-7],[-5,-7,-1],[-5,-7,3],[-5,-7,5],[-5,-5,-19],[-5,-5,-13],[-5,-5,7],[-5,-3,-25],[-5,-3,-1],[-5,-3,7],[-5,-3,9],[-5,-1,-27],[-5,-1,-21],[-5,-1,3],[-5,-1,5],[-5,-1,11],[-5,-1,13],[-5,-1,17],[-5,-1,21],[-5,1,-5],[-5,1,1],[-5,1,9],[-5,3,-31],[-5,3,-29],[-5,3,-5],[-5,3,21],[-5,5,-29],[-5,5,-3],[-5,5,3],[-5,5,29],[-5,7,-27],[-5,7,-25],[-5,7,-13],[-5,7,1],[-5,7,15],[-5,7,19],[-5,7,25],[-5,7,27],[-5,9,17],[-5,9,25],[-5,11,-23],[-5,11,5],[-5,11,9],[-5,11,23],[-5,13,-21],[-5,13,-19],[-5,13,-17],[-5,13,-9],[-5,13,-7],[-5,13,1],[-5,13,5],[-5,15,-17],[-5,15,-7],[-5,15,7],[-5,15,13],[-5,17,-17],[-5,17,-15],[-5,17,-13],[-5,17,-5],[-5,17,11],[-5,17,15],[-5,19,-15],[-5,19,-13],[-5,19,-3],[-5,19,5],[-5,21,-13],[-5,21,-3],[-5,21,-1],[-5,21,9],[-5,21,11],[-5,21,13],[-5,23,-11],[-5,23,-9],[-5,23,1],[-5,23,3],[-5,25,-9],[-5,25,-7],[-5,25,-5],[-5,25,9],[-5,27,-7],[-5,27,-5],[-5,27,5],[-5,27,7],[-5,29,-5],[-5,29,-3],[-5,29,5],[-5,31,-3],[-5,31,-1],[-5,31,1],[-5,31,3],[-5,33,-1],[-5,33,1],[-4,-34,0],[-4,-26,-4],[-4,-24,-6],[-4,-22,12],[-4,-20,2],[-4,-18,8],[-4,-16,-2],[-4,-14,-20],[-4,-14,20],[-4,-12,-22],[-4,-12,14],[-4,-12,22],[-4,-10,8],[-4,-8,-22],[-4,-8,6],[-4,-6,-12],[-4,-6,4],[-4,-4,-2],[-4,-2,-32],[-4,-2,12],[-4,-2,16],[-4,0,-34],[-4,0,-22],[-4,0,34],[-4,2,-32],[-4,2,-20],[-4,2,-8],[-4,2,-4],[-4,2,4],[-4,2,16],[-4,4,-30],[-4,4,2],[-4,4,14],[-4,6,-28],[-4,6,24],[-4,8,-26],[-4,8,-6],[-4,8,26],[-4,10,-24],[-4,10,0],[-4,10,16],[-4,10,24],[-4,12,-22],[-4,12,10],[-4,12,22],[-4,14,-20],[-4,16,-18],[-4,16,-14],[-4,16,18],[-4,18,-16],[-4,18,-4],[-4,18,16],[-4,20,14],[-4,22,-12],[-4,22,12],[-4,24,-10],[-4,26,-8],[-4,26,8],[-4,28,-6],[-4,28,6],[-4,30,-4],[-4,30,4],[-4,32,-2],[-4,32,2],[-4,34,0],[-3,-33,3],[-3,-31,-1],[-3,-29,-5],[-3,-29,-1],[-3,-29,7],[-3,-27,-7],[-3,-27,-5],[-3,-27,-3],[-3,-27,9],[-3,-25,1],[-3,-23,-11],[-3,-23,3],[-3,-21,-11],[-3,-21,3],[-3,-19,-13],[-3,-19,-7],[-3,-19,7],[-3,-17,-15],[-3,-15,-15],[-3,-15,-5],[-3,-15,-1],[-3,-15,1],[-3,-15,3],[-3,-15,7],[-3,-15,13],[-3,-15,17],[-3,-15,21],[-3,-13,-21],[-3,-13,-19],[-3,-13,-15],[-3,-13,-13],[-3,-13,-5],[-3,-13,11],[-3,-11,-23],[-3,-11,-19],[-3,-11,-17],[-3,-11,-7],[-3,-11,-1],[-3,-11,1],[-3,-11,3],[-3,-11,23],[-3,-11,25],[-3,-9,-25],[-3,-9,-23],[-3,-9,-15],[-3,-9,-11],[-3,-9,-7],[-3,-9,5],[-3,-9,27],[-3,-7,3],[-3,-5,-29],[-3,-5,-27],[-3,-5,-13],[-3,-5,-11],[-3,-5,-7],[-3,-5,-1],[-3,-5,1],[-3,-3,-31],[-3,-3,-29],[-3,-3,-19],[-3,-3,1],[-3,-3,5],[-3,-3,9],[-3,-3,15],[-3,-3,19],[-3,-1,-23],[-3,-1,-21],[-3,-1,-7],[-3,-1,1],[-3,-1,13],[-3,1,-33],[-3,1,-25],[-3,1,-21],[-3,1,-11],[-3,1,-7],[-3,1,1],[-3,1,5],[-3,1,13],[-3,1,33],[-3,3,-31],[-3,3,-25],[-3,3,-13],[-3,3,-5],[-3,3,9],[-3,3,13],[-3,3,21],[-3,3,31],[-3,5,-29],[-3,5,-7],[-3,5,3],[-3,5,5],[-3,5,29],[-3,7,-27],[-3,7,-3],[-3,7,5],[-3,7,17],[-3,7,27],[-3,9,-27],[-3,9,-25],[-3,9,-15],[-3,9,-13],[-3,9,-1],[-3,9,1],[-3,9,5],[-3,9,19],[-3,9,25],[-3,9,27],[-3,11,-23],[-3,11,-11],[-3,11,-9],[-3,11,-5],[-3,11,-3],[-3,11,5],[-3,11,15],[-3,11,17],[-3,11,23],[-3,13,-23],[-3,13,-15],[-3,13,-9],[-3,13,-5],[-3,13,7],[-3,13,11],[-3,13,21],[-3,15,-21],[-3,15,-19],[-3,15,-17],[-3,15,-11],[-3,15,-1],[-3,15,1],[-3,15,3],[-3,15,19],[-3,17,-19],[-3,17,-17],[-3,19,-17],[-3,19,-15],[-3,19,-1],[-3,19,3],[-3,19,13],[-3,21,-13],[-3,21,13],[-3,23,-13],[-3,23,1],[-3,23,11],[-3,23,13],[-3,25,-9],[-3,25,3],[-3,25,9],[-3,27,-7],[-3,27,7],[-3,29,-7],[-3,29,-5],[-3,29,5],[-3,31,-5],[-3,31,-3],[-3,31,3],[-3,33,-3],[-3,33,-1],[-3,33,1],[-3,33,3],[-3,35,-1],[-3,35,1],[-2,-34,2],[-2,-32,0],[-2,-28,8],[-2,-26,-2],[-2,-26,10],[-2,-24,0],[-2,-20,-12],[-2,-20,-4],[-2,-20,16],[-2,-18,6],[-2,-18,18],[-2,-14,-18],[-2,-12,-20],[-2,-12,-8],[-2,-12,12],[-2,-10,-14],[-2,-8,-24],[-2,-8,-16],[-2,-8,16],[-2,-8,28],[-2,-6,-26],[-2,-6,-18],[-2,-6,-2],[-2,-6,6],[-2,-6,14],[-2,-6,18],[-2,-4,-28],[-2,-4,-12],[-2,-4,4],[-2,-4,20],[-2,-2,-30],[-2,-2,-18],[-2,-2,-10],[-2,-2,10],[-2,-2,14],[-2,0,-32],[-2,0,12],[-2,0,36],[-2,2,26],[-2,4,-20],[-2,4,-16],[-2,4,-12],[-2,4,-8],[-2,4,-4],[-2,4,8],[-2,4,20],[-2,6,-18],[-2,6,-14],[-2,6,-2],[-2,6,2],[-2,6,18],[-2,8,-28],[-2,8,8],[-2,10,-14],[-2,10,-10],[-2,10,-6],[-2,10,14],[-2,10,26],[-2,12,-16],[-2,12,8],[-2,12,24],[-2,14,-18],[-2,14,22],[-2,16,-20],[-2,16,4],[-2,16,12],[-2,16,20],[-2,18,-18],[-2,18,-2],[-2,18,2],[-2,18,6],[-2,20,16],[-2,24,4],[-2,26,-10],[-2,26,-2],[-2,28,-8],[-2,28,-4],[-2,30,-6],[-2,30,6],[-2,32,4],[-2,34,2],[-2,36,0],[-1,-33,1],[-1,-33,3],[-1,-31,5],[-1,-29,-3],[-1,-29,-1],[-1,-29,7],[-1,-27,-3],[-1,-27,9],[-1,-25,-5],[-1,-25,-1],[-1,-25,11],[-1,-23,-9],[-1,-23,-7],[-1,-21,-9],[-1,-19,-13],[-1,-19,-11],[-1,-19,1],[-1,-19,3],[-1,-19,5],[-1,-19,11],[-1,-19,17],[-1,-17,-11],[-1,-17,7],[-1,-15,-17],[-1,-15,-15],[-1,-15,-1],[-1,-15,1],[-1,-15,5],[-1,-13,-13],[-1,-13,-9],[-1,-13,-5],[-1,-13,9],[-1,-13,13],[-1,-13,15],[-1,-13,23],[-1,-11,-1],[-1,-11,13],[-1,-11,25],[-1,-9,-21],[-1,-9,-13],[-1,-9,-9],[-1,-9,-3],[-1,-9,15],[-1,-9,17],[-1,-9,21],[-1,-9,27],[-1,-7,-25],[-1,-7,-23],[-1,-7,-11],[-1,-7,-7],[-1,-7,1],[-1,-7,3],[-1,-7,5],[-1,-7,7],[-1,-7,29],[-1,-5,-27],[-1,-5,-25],[-1,-5,11],[-1,-5,13],[-1,-3,-27],[-1,-3,-3],[-1,-3,21],[-1,-1,-31],[-1,-1,-23],[-1,-1,-21],[-1,-1,-19],[-1,-1,15],[-1,-1,23],[-1,-1,35],[-1,3,-35],[-1,3,-33],[-1,3,11],[-1,3,17],[-1,3,25],[-1,3,27],[-1,5,-33],[-1,5,-21],[-1,5,-7],[-1,5,-1],[-1,5,5],[-1,5,7],[-1,7,-31],[-1,7,-19],[-1,7,-17],[-1,7,-15],[-1,7,1],[-1,7,17],[-1,7,19],[-1,7,29],[-1,9,-29],[-1,9,-5],[-1,9,-1],[-1,9,13],[-1,9,15],[-1,9,27],[-1,11,-27],[-1,11,-19],[-1,11,-17],[-1,11,7],[-1,11,11],[-1,11,25],[-1,13,-25],[-1,13,-23],[-1,13,-19],[-1,13,-17],[-1,13,-11],[-1,13,3],[-1,13,5],[-1,13,15],[-1,13,17],[-1,13,23],[-1,15,-23],[-1,15,-21],[-1,17,-21],[-1,17,-9],[-1,17,-3],[-1,17,7],[-1,17,11],[-1,17,19],[-1,17,21],[-1,19,-19],[-1,19,-3],[-1,19,-1],[-1,19,1],[-1,19,3],[-1,21,-17],[-1,21,-9],[-1,21,-7],[-1,21,9],[-1,21,15],[-1,23,-15],[-1,23,-7],[-1,23,3],[-1,23,5],[-1,25,-5],[-1,25,11],[-1,27,-11],[-1,27,-3],[-1,27,1],[-1,27,3],[-1,27,9],[-1,29,-9],[-1,29,-1],[-1,31,-7],[-1,31,5],[-1,33,-5],[-1,33,-3],[-1,33,3],[-1,35,-3],[-1,37,-1],[-1,37,1],[0,-28,-2],[0,-24,-6],[0,-24,2],[0,-22,-8],[0,-18,-4],[0,-18,8],[0,-16,-14],[0,-14,-16],[0,-14,0],[0,-12,-10],[0,-12,2],[0,-12,10],[0,-12,18],[0,-10,-20],[0,-10,-12],[0,-10,4],[0,-10,12],[0,-8,-22],[0,-6,-4],[0,-6,4],[0,-6,20],[0,-2,24],[0,0,-30],[0,0,-2],[0,0,2],[0,0,6],[0,0,18],[0,2,-24],[0,2,-16],[0,2,-12],[0,2,-4],[0,2,28],[0,4,-34],[0,4,-2],[0,4,22],[0,4,34],[0,6,-32],[0,6,-24],[0,6,-20],[0,6,12],[0,6,16],[0,8,-30],[0,8,10],[0,10,-28],[0,10,-8],[0,10,0],[0,10,4],[0,10,12],[0,12,-26],[0,12,14],[0,12,18],[0,12,22],[0,12,26],[0,14,-16],[0,14,0],[0,16,-22],[0,16,-6],[0,16,6],[0,18,20],[0,20,-18],[0,20,-10],[0,20,-6],[0,20,10],[0,22,-8],[0,22,0],[0,22,4],[0,22,8],[0,22,12],[0,24,-2],[0,24,14],[0,26,-12],[0,26,-4],[0,28,-10],[0,28,2],[0,30,-8],[0,30,4],[0,32,-6],[0,32,2],[0,32,6],[0,38,0],[1,-29,-1],[1,-27,-3],[1,-27,-1],[1,-25,-5],[1,-25,3],[1,-23,-7],[1,-23,1],[1,-23,7],[1,-21,-9],[1,-21,-7],[1,-21,-1],[1,-21,7],[1,-19,-11],[1,-19,-9],[1,-19,1],[1,-19,9],[1,-17,-13],[1,-17,-9],[1,-17,-5],[1,-15,-13],[1,-15,-9],[1,-15,-7],[1,-15,-5],[1,-15,-1],[1,-15,1],[1,-15,3],[1,-15,5],[1,-13,-5],[1,-13,11],[1,-11,-19],[1,-11,-1],[1,-11,3],[1,-11,13],[1,-9,-21],[1,-9,-19],[1,-9,-13],[1,-9,-7],[1,-9,1],[1,-9,7],[1,-9,9],[1,-7,-23],[1,-7,-11],[1,-7,7],[1,-7,13],[1,-5,-25],[1,-5,-19],[1,-5,-11],[1,-5,-7],[1,-5,-1],[1,-5,9],[1,-5,15],[1,-3,-17],[1,-3,13],[1,-1,-29],[1,-1,-27],[1,-1,-3],[1,-1,-1],[1,-1,1],[1,-1,33],[1,1,-29],[1,1,21],[1,1,23],[1,3,-33],[1,3,-25],[1,3,-13],[1,3,7],[1,3,23],[1,5,-33],[1,5,-23],[1,5,-11],[1,5,-7],[1,5,-5],[1,5,27],[1,7,-23],[1,7,-21],[1,7,-19],[1,7,-5],[1,7,13],[1,7,15],[1,9,-27],[1,9,-19],[1,9,-17],[1,9,-9],[1,9,-3],[1,9,-1],[1,9,1],[1,9,5],[1,9,7],[1,9,11],[1,9,17],[1,9,23],[1,11,-27],[1,11,-17],[1,11,-3],[1,11,1],[1,11,15],[1,11,21],[1,13,-13],[1,13,7],[1,13,11],[1,15,-23],[1,15,-11],[1,15,-1],[1,15,3],[1,15,7],[1,15,9],[1,15,17],[1,17,-19],[1,17,-9],[1,17,-7],[1,19,-19],[1,19,-17],[1,19,-11],[1,19,-7],[1,19,-5],[1,19,-1],[1,19,3],[1,19,13],[1,19,15],[1,19,19],[1,21,-5],[1,23,-13],[1,23,-7],[1,23,-5],[1,23,-1],[1,23,5],[1,25,-5],[1,25,-3],[1,25,-1],[1,25,7],[1,27,-9],[1,27,-3],[1,27,-1],[1,29,-9],[1,29,3],[1,31,-7],[1,31,1],[1,33,-5],[1,35,-3],[1,35,-1],[1,37,-1],[1,37,1],[2,-26,-2],[2,-24,4],[2,-22,-6],[2,-22,6],[2,-20,0],[2,-20,8],[2,-16,-12],[2,-16,-8],[2,-16,12],[2,-14,-2],[2,-12,-8],[2,-10,-10],[2,-8,-8],[2,-8,12],[2,-6,-22],[2,-6,-18],[2,-6,-14],[2,-4,-24],[2,-4,16],[2,-2,22],[2,0,-28],[2,2,-10],[2,2,18],[2,4,-24],[2,4,-16],[2,4,32],[2,6,-30],[2,6,-22],[2,6,-6],[2,6,6],[2,6,26],[2,8,-28],[2,8,0],[2,8,12],[2,8,24],[2,10,-6],[2,10,-2],[2,10,2],[2,10,10],[2,12,-24],[2,12,-16],[2,12,-4],[2,12,12],[2,14,2],[2,14,18],[2,16,-8],[2,16,16],[2,20,-4],[2,20,16],[2,22,-14],[2,22,-6],[2,22,-2],[2,22,10],[2,24,-12],[2,24,-4],[2,26,-10],[2,28,4],[2,30,-6],[2,30,2],[2,32,-4],[2,34,-2],[3,-27,-1],[3,-25,-1],[3,-23,5],[3,-21,7],[3,-21,11],[3,-19,-7],[3,-17,-11],[3,-17,-7],[3,-17,-1],[3,-17,9],[3,-17,11],[3,-15,-3],[3,-15,1],[3,-13,-15],[3,-13,3],[3,-11,-11],[3,-11,-3],[3,-9,-19],[3,-9,-17],[3,-9,-5],[3,-9,-3],[3,-9,1],[3,-9,7],[3,-9,11],[3,-9,15],[3,-9,21],[3,-7,-21],[3,-7,-19],[3,-7,-5],[3,-7,-1],[3,-7,5],[3,-7,9],[3,-7,15],[3,-5,-21],[3,-5,9],[3,-5,11],[3,-5,13],[3,-3,-25],[3,-3,-9],[3,-3,-5],[3,-3,-1],[3,-3,1],[3,-3,9],[3,-3,21],[3,-1,-23],[3,-1,-1],[3,-1,1],[3,-1,17],[3,-1,31],[3,1,-27],[3,1,-21],[3,1,-9],[3,1,-1],[3,1,3],[3,1,27],[3,1,31],[3,3,-31],[3,3,-23],[3,3,-19],[3,3,-15],[3,3,-9],[3,3,-5],[3,3,-1],[3,3,15],[3,3,31],[3,5,-31],[3,5,-23],[3,5,-21],[3,5,-7],[3,5,-3],[3,5,15],[3,7,-27],[3,7,-21],[3,7,-9],[3,7,-5],[3,7,-3],[3,7,-1],[3,7,23],[3,9,-27],[3,9,-25],[3,9,11],[3,9,13],[3,9,19],[3,9,23],[3,11,-13],[3,11,-3],[3,11,1],[3,11,5],[3,11,11],[3,11,19],[3,11,21],[3,11,25],[3,13,-21],[3,13,-1],[3,13,15],[3,15,-21],[3,15,-11],[3,15,13],[3,15,17],[3,17,-17],[3,17,-11],[3,17,-9],[3,17,-7],[3,17,15],[3,19,-5],[3,19,-1],[3,19,1],[3,19,3],[3,19,11],[3,21,-1],[3,21,7],[3,21,11],[3,23,-13],[3,23,-11],[3,23,-5],[3,23,-3],[3,23,7],[3,25,-3],[3,27,-7],[3,27,3],[3,27,5],[3,29,-7],[3,29,-5],[3,29,1],[3,29,3],[3,33,-1],[3,35,1],[4,-28,2],[4,-26,0],[4,-24,-2],[4,-18,-8],[4,-18,-4],[4,-16,-10],[4,-14,-12],[4,-14,-4],[4,-14,0],[4,-14,4],[4,-12,-14],[4,-10,-4],[4,-8,-18],[4,-6,-20],[4,-6,-4],[4,-6,0],[4,-6,8],[4,-6,20],[4,-4,-22],[4,-4,-18],[4,-4,6],[4,-4,14],[4,-4,18],[4,-2,-16],[4,-2,-12],[4,-2,4],[4,0,-26],[4,0,26],[4,2,-20],[4,2,-8],[4,2,12],[4,4,-30],[4,4,-18],[4,4,2],[4,6,-28],[4,6,-20],[4,6,-16],[4,6,-8],[4,6,-4],[4,6,24],[4,8,2],[4,8,6],[4,10,-24],[4,10,16],[4,12,-22],[4,12,-10],[4,12,-2],[4,14,8],[4,14,12],[4,16,-6],[4,16,18],[4,18,-16],[4,18,-4],[4,20,-14],[4,20,-10],[4,22,8],[4,26,-8],[4,26,4],[4,28,-6],[4,28,2],[4,30,-4],[4,32,-2],[5,-23,-3],[5,-23,-1],[5,-21,-3],[5,-19,-5],[5,-19,5],[5,-17,-5],[5,-17,5],[5,-15,-5],[5,-15,-3],[5,-15,9],[5,-13,-1],[5,-13,1],[5,-11,-15],[5,-11,-13],[5,-11,-3],[5,-11,-1],[5,-11,3],[5,-11,11],[5,-11,15],[5,-9,-15],[5,-9,-3],[5,-9,-1],[5,-9,3],[5,-9,21],[5,-7,-19],[5,-7,-17],[5,-7,-9],[5,-7,9],[5,-5,-21],[5,-5,-19],[5,-5,-3],[5,-5,3],[5,-5,15],[5,-5,17],[5,-3,-17],[5,-3,-13],[5,-3,-11],[5,-1,-25],[5,-1,-13],[5,-1,-9],[5,-1,1],[5,-1,7],[5,-1,15],[5,-1,19],[5,-1,25],[5,1,-13],[5,1,-11],[5,1,3],[5,1,7],[5,1,13],[5,1,21],[5,1,25],[5,1,29],[5,3,-29],[5,3,-21],[5,3,-19],[5,3,-1],[5,3,1],[5,3,7],[5,3,13],[5,3,29],[5,5,-29],[5,5,-21],[5,5,-7],[5,5,7],[5,5,11],[5,5,13],[5,5,19],[5,7,-27],[5,7,-25],[5,7,-3],[5,7,19],[5,7,23],[5,9,-21],[5,9,23],[5,11,-23],[5,11,-21],[5,11,-9],[5,11,-3],[5,11,1],[5,11,3],[5,11,17],[5,13,-19],[5,13,-13],[5,13,-11],[5,13,3],[5,15,-17],[5,15,-11],[5,15,-7],[5,15,-5],[5,15,9],[5,15,11],[5,17,-17],[5,17,-3],[5,19,-15],[5,19,-13],[5,19,-5],[5,19,-3],[5,19,-1],[5,19,11],[5,21,-3],[5,21,1],[5,21,9],[5,23,-11],[5,23,-9],[5,23,-1],[5,23,7],[5,23,11],[5,25,-9],[5,25,-7],[5,25,3],[5,25,5],[5,27,-7],[5,27,-5],[5,27,3],[5,31,-3],[5,31,-1],[5,33,-1],[5,33,1],[6,-22,-2],[6,-18,2],[6,-16,-8],[6,-16,-4],[6,-14,2],[6,-12,-12],[6,-12,-4],[6,-10,-14],[6,-10,-2],[6,-8,-16],[6,-8,0],[6,-4,-20],[6,-4,0],[6,-2,-22],[6,-2,-10],[6,0,-24],[6,0,-4],[6,0,4],[6,2,-18],[6,2,-14],[6,2,-6],[6,2,2],[6,2,18],[6,4,-28],[6,4,12],[6,6,-26],[6,6,-22],[6,6,-14],[6,6,-10],[6,6,18],[6,8,-16],[6,8,-8],[6,8,-4],[6,8,20],[6,10,-22],[6,10,-14],[6,10,6],[6,10,14],[6,12,-20],[6,12,-12],[6,12,-8],[6,12,4],[6,12,12],[6,14,-18],[6,14,-10],[6,14,-2],[6,14,10],[6,16,-16],[6,16,-8],[6,18,-14],[6,20,-4],[6,22,-2],[6,22,2],[6,24,-8],[6,26,-6],[6,28,-4],[6,30,-2],[6,32,0],[7,-21,-3],[7,-19,-5],[7,-17,-5],[7,-17,-3],[7,-17,1],[7,-17,7],[7,-15,1],[7,-15,9],[7,-15,11],[7,-13,-11],[7,-13,-9],[7,-13,-3],[7,-13,11],[7,-11,-11],[7,-11,-5],[7,-11,7],[7,-9,-15],[7,-9,-7],[7,-9,5],[7,-7,-17],[7,-7,-9],[7,-7,-5],[7,-7,5],[7,-7,7],[7,-7,9],[7,-7,13],[7,-7,17],[7,-5,-9],[7,-5,-1],[7,-5,9],[7,-5,17],[7,-3,-21],[7,-3,-9],[7,-3,-5],[7,-3,1],[7,-3,15],[7,-3,21],[7,-1,-23],[7,-1,-21],[7,-1,-13],[7,-1,-11],[7,-1,21],[7,-1,23],[7,1,-3],[7,1,11],[7,1,23],[7,3,-27],[7,3,-3],[7,3,11],[7,5,-15],[7,5,-5],[7,5,15],[7,5,21],[7,7,-15],[7,7,-5],[7,7,-3],[7,7,-1],[7,7,1],[7,7,5],[7,7,9],[7,7,17],[7,9,-21],[7,9,3],[7,9,5],[7,9,17],[7,11,-21],[7,11,-13],[7,11,-7],[7,11,5],[7,11,7],[7,13,-19],[7,13,3],[7,13,15],[7,15,-17],[7,15,-15],[7,15,-9],[7,15,7],[7,15,13],[7,17,-15],[7,17,-13],[7,17,1],[7,19,-13],[7,19,-11],[7,19,-3],[7,19,7],[7,21,-11],[7,21,-3],[7,21,-1],[7,21,5],[7,21,11],[7,23,-9],[7,25,-7],[7,25,1],[7,25,3],[7,29,-3],[7,31,-1],[7,31,1],[8,-20,-2],[8,-16,-6],[8,-16,2],[8,-14,-8],[8,-12,14],[8,-10,-12],[8,-10,8],[8,-8,-2],[8,-8,18],[8,-6,0],[8,-6,4],[8,-4,-14],[8,-4,2],[8,-2,-12],[8,-2,-8],[8,-2,-4],[8,0,-22],[8,2,-16],[8,2,-8],[8,2,16],[8,4,-26],[8,6,-4],[8,6,20],[8,10,-20],[8,10,-12],[8,12,-18],[8,12,-10],[8,12,6],[8,12,14],[8,14,-8],[8,14,-4],[8,18,-8],[8,18,-4],[8,18,4],[8,20,-10],[8,22,-8],[8,24,-6],[8,28,-2],[8,30,0],[9,-21,-1],[9,-19,-1],[9,-19,7],[9,-17,-5],[9,-17,-3],[9,-17,9],[9,-15,-7],[9,-15,-1],[9,-15,7],[9,-13,-5],[9,-13,-1],[9,-13,1],[9,-13,7],[9,-11,-11],[9,-11,-9],[9,-11,-5],[9,-11,7],[9,-9,-13],[9,-9,-11],[9,-9,-1],[9,-9,3],[9,-7,-5],[9,-7,1],[9,-7,5],[9,-7,7],[9,-5,-15],[9,-5,3],[9,-5,15],[9,-3,-19],[9,-3,-17],[9,-3,-11],[9,-3,-7],[9,-3,-1],[9,-3,5],[9,-3,9],[9,-3,17],[9,-3,19],[9,-1,-21],[9,-1,-9],[9,-1,-7],[9,-1,7],[9,-1,13],[9,-1,25],[9,1,-21],[9,1,-17],[9,1,-15],[9,1,3],[9,1,7],[9,1,11],[9,1,13],[9,1,21],[9,1,25],[9,3,9],[9,3,11],[9,3,15],[9,3,25],[9,5,-17],[9,5,17],[9,5,19],[9,5,25],[9,7,-21],[9,7,-13],[9,7,19],[9,9,-21],[9,9,-19],[9,9,-13],[9,9,-11],[9,9,1],[9,9,5],[9,9,17],[9,11,-7],[9,11,-5],[9,13,-15],[9,13,-11],[9,13,-7],[9,13,5],[9,13,11],[9,15,-15],[9,15,-13],[9,15,-7],[9,15,7],[9,15,9],[9,17,-13],[9,17,-11],[9,17,-3],[9,17,-1],[9,17,3],[9,19,-9],[9,19,-1],[9,19,9],[9,21,-9],[9,21,-7],[9,21,-1],[9,21,3],[9,21,5],[9,23,-5],[9,25,-1],[9,25,1],[9,25,5],[9,29,1],[10,-18,-2],[10,-16,-4],[10,-14,-6],[10,-12,-8],[10,-12,0],[10,-10,-10],[10,-10,6],[10,-10,14],[10,-8,-8],[10,-8,4],[10,-8,8],[10,-6,-14],[10,-4,-16],[10,-4,4],[10,-4,20],[10,-2,6],[10,-2,10],[10,-2,18],[10,0,-20],[10,2,-2],[10,2,6],[10,2,14],[10,4,-8],[10,6,-22],[10,6,-14],[10,6,-10],[10,6,-2],[10,6,18],[10,8,-20],[10,8,4],[10,10,-10],[10,10,14],[10,12,-8],[10,12,4],[10,14,2],[10,18,-6],[10,20,-8],[10,20,0],[10,20,4],[10,22,2],[11,-15,-5],[11,-15,-3],[11,-15,-1],[11,-15,5],[11,-13,-7],[11,-13,-5],[11,-11,-9],[11,-11,-7],[11,-11,-5],[11,-11,5],[11,-11,7],[11,-11,9],[11,-9,-11],[11,-9,-9],[11,-9,9],[11,-7,-11],[11,-7,5],[11,-5,-15],[11,-5,1],[11,-5,3],[11,-5,5],[11,-5,15],[11,-3,-15],[11,-3,11],[11,-1,-17],[11,-1,-3],[11,-1,1],[11,-1,19],[11,1,-19],[11,1,-7],[11,1,-1],[11,1,7],[11,3,-23],[11,3,-3],[11,3,-1],[11,3,1],[11,3,7],[11,3,17],[11,3,23],[11,5,-1],[11,7,-7],[11,7,5],[11,7,15],[11,9,-19],[11,9,5],[11,9,7],[11,9,9],[11,11,-17],[11,11,-9],[11,11,5],[11,11,9],[11,11,13],[11,13,-15],[11,13,-13],[11,13,-7],[11,13,-5],[11,13,-3],[11,15,3],[11,15,7],[11,15,9],[11,17,1],[11,19,-9],[11,19,-7],[11,19,-3],[11,19,-1],[11,19,1],[11,19,5],[11,25,-3],[12,-20,2],[12,-18,0],[12,-14,-4],[12,-12,-6],[12,-10,0],[12,-8,2],[12,-6,4],[12,-6,8],[12,-6,12],[12,-6,16],[12,-4,-14],[12,-4,14],[12,-2,8],[12,0,-2],[12,2,-12],[12,2,-4],[12,4,-22],[12,4,-14],[12,4,22],[12,6,-20],[12,6,-4],[12,6,0],[12,8,-6],[12,8,6],[12,8,14],[12,10,-16],[12,10,-8],[12,10,0],[12,12,10],[12,14,-4],[12,14,12],[12,16,-2],[12,16,2],[12,16,10],[12,18,-8],[12,18,4],[12,20,-6],[12,20,2],[13,-13,-5],[13,-13,-3],[13,-13,3],[13,-11,-7],[13,-11,7],[13,-9,-9],[13,-9,-7],[13,-9,-1],[13,-9,1],[13,-9,5],[13,-7,-11],[13,-7,-9],[13,-7,3],[13,-5,1],[13,-5,13],[13,-3,-3],[13,-1,-17],[13,-1,-15],[13,-1,5],[13,1,-13],[13,1,5],[13,1,9],[13,1,11],[13,3,-11],[13,3,13],[13,3,21],[13,5,7],[13,5,15],[13,7,-19],[13,7,-17],[13,7,-5],[13,7,3],[13,7,9],[13,7,13],[13,9,-15],[13,9,-5],[13,9,-3],[13,9,3],[13,9,7],[13,9,11],[13,11,-13],[13,11,-5],[13,11,-1],[13,11,5],[13,13,1],[13,13,5],[13,13,9],[13,17,-9],[13,17,-7],[13,17,1],[13,17,3],[13,17,5],[13,19,-7],[13,19,-5],[13,19,1],[13,19,3],[13,21,-5],[13,23,-3],[14,-16,4],[14,-14,-2],[14,-10,-6],[14,-4,-4],[14,-4,0],[14,-2,2],[14,0,16],[14,2,-10],[14,4,-20],[14,4,20],[14,6,-10],[14,6,-6],[14,6,-2],[14,6,2],[14,8,-4],[14,10,-6],[14,10,14],[14,14,6],[14,16,4],[14,18,-6],[14,20,-4],[14,24,0],[15,-13,-3],[15,-11,-5],[15,-9,-5],[15,-9,1],[15,-7,-7],[15,-7,-1],[15,-5,-9],[15,-5,-5],[15,-5,3],[15,-3,-13],[15,-3,-1],[15,-3,1],[15,-3,3],[15,-3,9],[15,-1,-15],[15,-1,-5],[15,-1,5],[15,-1,7],[15,1,-17],[15,1,-15],[15,1,-13],[15,1,-1],[15,1,1],[15,1,13],[15,1,15],[15,3,-19],[15,3,-17],[15,3,-13],[15,3,-11],[15,3,-1],[15,5,-19],[15,5,-17],[15,5,-9],[15,5,-3],[15,5,3],[15,5,13],[15,7,-7],[15,9,-15],[15,9,-3],[15,9,7],[15,11,9],[15,13,-11],[15,13,-7],[15,13,-3],[15,13,1],[15,15,-7],[15,15,3],[15,15,5],[15,17,-5],[15,19,-5],[15,19,-1],[15,21,-3],[15,21,-1],[15,23,1],[16,-12,-2],[16,-12,6],[16,-10,4],[16,-8,-2],[16,-2,-12],[16,-2,0],[16,-2,8],[16,0,-14],[16,0,14],[16,2,8],[16,4,2],[16,6,-16],[16,6,-8],[16,6,-4],[16,6,12],[16,8,-14],[16,8,-2],[16,8,6],[16,8,10],[16,10,-12],[16,12,10],[16,14,4],[16,16,-6],[16,22,0],[17,-15,3],[17,-13,1],[17,-11,-1],[17,-9,5],[17,-7,-7],[17,-7,-1],[17,-7,5],[17,-5,-9],[17,-5,5],[17,-3,-11],[17,-3,-9],[17,-3,-3],[17,-3,1],[17,-1,5],[17,1,-13],[17,1,-7],[17,1,5],[17,3,-17],[17,3,-11],[17,3,-9],[17,3,-5],[17,5,-15],[17,5,-9],[17,5,3],[17,5,7],[17,5,9],[17,7,-3],[17,9,-1],[17,9,7],[17,11,-11],[17,11,-7],[17,11,5],[17,11,7],[17,13,5],[17,15,-7],[17,15,1],[17,17,-5],[17,17,-3],[17,19,-3],[18,-14,2],[18,-12,0],[18,-10,-2],[18,-10,2],[18,-6,-6],[18,-6,-2],[18,-2,10],[18,0,-8],[18,0,4],[18,0,16],[18,2,-6],[18,4,-8],[18,6,-10],[18,8,-12],[18,8,-4],[18,8,0],[18,8,8],[18,8,12],[18,10,2],[18,12,4],[18,14,-6],[18,14,2],[18,18,-2],[19,-13,1],[19,-9,-1],[19,-9,1],[19,-7,5],[19,-5,-5],[19,-3,-7],[19,-1,-11],[19,-1,-9],[19,1,-11],[19,1,-5],[19,1,-3],[19,1,1],[19,1,15],[19,3,-13],[19,3,7],[19,5,-15],[19,5,-3],[19,5,9],[19,7,-13],[19,7,-11],[19,7,-5],[19,7,-3],[19,7,1],[19,7,5],[19,9,-9],[19,9,-1],[19,13,-7],[19,13,-5],[19,13,3],[19,13,5],[19,13,7],[19,15,-5],[19,15,-3],[19,17,-3],[19,17,-1],[19,19,-1],[20,-8,-2],[20,-6,-4],[20,-2,-8],[20,-2,0],[20,0,-10],[20,0,2],[20,0,14],[20,2,4],[20,4,-14],[20,4,-2],[20,6,-4],[20,6,4],[20,12,-6],[20,12,2],[21,-9,1],[21,-7,-3],[21,-5,-5],[21,-5,-3],[21,-5,7],[21,-3,-7],[21,-1,-7],[21,-1,1],[21,1,-9],[21,1,3],[21,1,9],[21,1,13],[21,3,-13],[21,5,-13],[21,5,-5],[21,5,-3],[21,7,-9],[21,9,-7],[21,9,3],[21,11,1],[21,15,-3],[21,17,1],[22,-6,-2],[22,-2,-6],[22,0,-8],[22,0,8],[22,4,-12],[22,4,-4],[22,6,-10],[22,6,-2],[22,6,2],[22,6,6],[22,10,-6],[22,14,-2],[23,-7,5],[23,-5,-3],[23,-5,-1],[23,-3,-5],[23,-3,-3],[23,-1,-7],[23,-1,-5],[23,-1,7],[23,-1,11],[23,1,-7],[23,1,-1],[23,1,7],[23,1,11],[23,3,-11],[23,3,-3],[23,3,11],[23,5,-11],[23,5,-3],[23,5,5],[23,5,11],[23,9,-7],[23,9,-5],[23,9,1],[23,9,3],[23,13,-1],[23,15,-1],[23,15,1],[24,-8,2],[24,-4,-2],[24,-2,-4],[24,0,6],[24,2,0],[24,6,-8],[24,6,0],[24,6,4],[24,8,-6],[24,8,2],[24,10,-4],[24,10,0],[24,12,-2],[25,-3,-3],[25,-3,-1],[25,-1,-5],[25,-1,-3],[25,-1,5],[25,1,-5],[25,1,1],[25,1,5],[25,3,-1],[25,5,-9],[25,5,-7],[25,5,3],[25,7,-7],[25,7,-5],[25,7,3],[25,11,-3],[25,13,-1],[25,13,1],[26,0,-4],[26,2,2],[26,4,-8],[26,6,-6],[26,6,2],[26,8,0],[26,10,-2],[26,12,0],[27,-1,-3],[27,1,-3],[27,1,3],[27,1,7],[27,3,7],[27,5,-7],[27,5,1],[27,7,1],[27,9,-3],[27,11,1],[28,0,-2],[28,4,-6],[28,8,-2],[29,-1,1],[29,1,-1],[29,1,1],[29,1,5],[29,3,-5],[29,3,5],[29,5,-1],[29,5,5],[29,7,-3],[29,7,-1],[30,0,0],[30,0,4],[31,5,-3],[31,5,3],[32,0,2],[33,5,1],[34,4,0]];
+</script>
+<script>
+// All lattice tests use integers. Only the drawing and intermediate animation
+// frames use non-lattice coordinates.
+const geometry = (() => {
+  const add = (a,b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]];
+  const sub = (a,b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]];
+  const scale = (v,k) => [v[0]*k, v[1]*k, v[2]*k];
+  const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+  const mul = (m,v) => [dot(m[0],v), dot(m[1],v), dot(m[2],v)];
+  const matmul = (a,b) => a.map(row => [
+    row[0]*b[0][0] + row[1]*b[1][0] + row[2]*b[2][0],
+    row[0]*b[0][1] + row[1]*b[1][1] + row[2]*b[2][1],
+    row[0]*b[0][2] + row[1]*b[1][2] + row[2]*b[2][2]
+  ]);
+  const norm1 = v => Math.abs(v[0])+Math.abs(v[1])+Math.abs(v[2]);
+  const identity = [[1,0,0],[0,1,0],[0,0,1]];
+  const poses = [
+    {name:'P',   matrix:identity,                       shift:[0,0,0]},
+    {name:'RP',  matrix:[[0,1,0],[0,0,1],[1,0,0]],    shift:[0,0,0]},
+    {name:'R²P', matrix:[[0,0,1],[1,0,0],[0,1,0]],    shift:[0,0,0]},
+    {name:'TP',  matrix:[[-1,0,0],[0,-1,0],[0,0,1]],  shift:[-1,1,0]},
+    {name:'UTP', matrix:[[1,0,0],[0,0,-1],[0,1,0]],   shift:[1,0,-1]}
+  ];
+
+  // Interpolate the actual rotation, never individual vertices or matrix entries.
+  function poseAt(index,t) {
+    const pose = poses[index];
+    if (t === 1 || index === 0) return pose;
+    if (t === 0) return poses[0];
+    const m = pose.matrix;
+    const theta = Math.acos((m[0][0]+m[1][1]+m[2][2]-1)/2);
+    const axis = theta === Math.PI ? [0,0,1] :
+      scale([m[2][1]-m[1][2],m[0][2]-m[2][0],m[1][0]-m[0][1]], 0.5/Math.sin(theta));
+    const [x,y,z] = axis, s = Math.sin(t*theta), c = Math.cos(t*theta), d = 1-c;
+    return {
+      matrix: [
+        [c+x*x*d, x*y*d-z*s, x*z*d+y*s],
+        [y*x*d+z*s, c+y*y*d, y*z*d-x*s],
+        [z*x*d-y*s, z*y*d+x*s, c+z*z*d]
+      ],
+      shift:scale(pose.shift,t)
+    };
+  }
+
+  // A doubled center determines every vertex. Unit cube corners are retained
+  // only when the sum of their integer coordinates is even.
+  const signs = [-1,1];
+  function vertices(u) {
+    const c = scale(u,0.5), result = [];
+    if (u[0] & 1) {
+      for (const x of signs) for (const y of signs) for (const z of signs) {
+        const p = [c[0]+x/2,c[1]+y/2,c[2]+z/2];
+        if ((p[0]+p[1]+p[2]) % 2 === 0) result.push(p);
+      }
+    } else {
+      for (const e of identity) for (const s of signs) result.push(add(c,scale(e,s)));
+    }
+    return result;
+  }
+  const id = ([i,j,k]) => ((40+i)*81+40+j)*81+40+k;
+
+  // Independent enumeration and multiplicities, plus vertex-incidence union-find.
+  function verify(rows) {
+    const wanted = new Set(), seen = new Set(), owner = new Map();
+    let octa=0, tetra=0, repeated=0, extra=0, components=rows.length;
+    for (let i=-39; i<=39; ++i) for (let j=-39; j<=39; ++j) {
+      const limit = 39-Math.abs(i)-Math.abs(j);
+      for (let k=-limit; k<=limit; ++k) {
+        if (((i^j)&1) || ((j^k)&1)) continue;
+        if ((i&1) || ((i+j+k)&3)===2) wanted.add(id([i,j,k]));
+      }
+    }
+    const parents = rows.map((_,i) => i);
+    function root(a) {
+      while (parents[a] !== a) a = parents[a] = parents[parents[a]];
+      return a;
+    }
+    rows.forEach((u,i) => {
+      if (u.length!==3 || !u.every(Number.isInteger)) throw Error('无效的双倍中心');
+      if (u[0]&1) tetra++; else octa++;
+      for (const {matrix,shift} of poses) {
+        const v = add(mul(matrix,u),scale(shift,2)), key=id(v);
+        if (norm1(v)>=40 || !wanted.has(key)) extra++;
+        else if (seen.has(key)) repeated++;
+        else seen.add(key);
+      }
+      for (const v of vertices(u)) {
+        const key=id(v);
+        if (!owner.has(key)) owner.set(key,i);
+        const a=root(i), b=root(owner.get(key));
+        if (a!==b) { parents[a]=b; components--; }
+      }
+    });
+    const missing=wanted.size-seen.size;
+    const proper = poses.every(({matrix:m}) => dot(cross(m[0],m[1]),m[2])===1 &&
+      matmul(m,identity.map(e=>mul(m,e))).every((row,i)=>row.every((v,j)=>v===identity[i][j])));
+    const ok=proper && !missing && !repeated && !extra && components===1;
+    return {ok,proper,octa,tetra,total:wanted.size,missing,repeated,extra,components};
+  }
+
+  const tetraFaces = [[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+  const octaFaces = [];
+  for (let i=0; i<8; i++) octaFaces.push([i&1,2+((i>>1)&1),4+((i>>2)&1)]);
+  // Cancel faces shared inside the same copy, retaining interfaces with the
+  // other four copies so each can also be displayed on its own.
+  function makeModel(rows) {
+    const incidence = new Map();
+    const cells = rows.map(u => {
+      const points = vertices(u), c=scale(u,0.5);
+      const faces = points.length===6 ? octaFaces : tetraFaces;
+      for (const [i,j,k] of faces) {
+        const a=points[i], b=points[j], d=points[k];
+        const key = [id(a),id(b),id(d)].sort((x,y)=>x-y).join(',');
+        if (incidence.delete(key)) continue;
+        const forward=dot(cross(sub(b,a),sub(d,a)),sub(a,c))>0;
+        incidence.set(key,forward ? [a,b,d] : [a,d,b]);
+      }
+      return points;
+    });
+    const shell = [...incidence.values()];
+    // A triangular face lies on the exterior iff its centroid is on the boundary.
+    const outside = poses.map(({matrix,shift}) => shell.filter(([a,b,c]) =>
+      norm1(add(mul(matrix,add(a,add(b,c))),scale(shift,3)))===60
+    ));
+
+    // For z <= height the clipped side faces and the new horizontal polygons
+    // are generated in prototype space. Their winding points out of the solid.
+    function section(index,height,onlyOuter) {
+      const {matrix,shift} = poses[index];
+      const up = matrix[2], h=height-shift[2], polygons=[];
+      const crossing = (a,b,da,db) => add(a,scale(sub(b,a),da/(da-db)));
+      for (const face of onlyOuter ? outside[index] : shell) {
+        const ds = face.map(p => dot(p,up)-h);
+        if (Math.max(...ds)<=0) { polygons.push(face); continue; }
+        if (Math.min(...ds)>=0) continue;
+        const poly=[];
+        for (let i=0; i<3; i++) {
+          const j=(i+1)%3;
+          if (ds[i]<=0) poly.push(face[i]);
+          if (ds[i]*ds[j]<0) poly.push(crossing(face[i],face[j],ds[i],ds[j]));
+        }
+        polygons.push(poly);
+      }
+      for (const points of cells) {
+        const ds=points.map(p => dot(p,up)-h);
+        if (Math.min(...ds)>=0 || Math.max(...ds)<=0) continue;
+        const ring=[];
+        for (let i=0; i<points.length; ++i) {
+          if (ds[i]===0) ring.push(points[i]);
+          for (let j=0; j<i; ++j) {
+            // Opposite octahedron vertices do not form an edge.
+            if (points.length===6 && (i>>1)===(j>>1)) continue;
+            if (ds[i]*ds[j]<0) ring.push(crossing(points[i],points[j],ds[i],ds[j]));
+          }
+        }
+        const center=scale(ring.reduce(add,[0,0,0]),1/ring.length);
+        const angle=p=>Math.atan2(dot(sub(p,center),matrix[1]),dot(sub(p,center),matrix[0]));
+        ring.sort((a,b)=>angle(a)-angle(b));
+        polygons.push(ring);
+      }
+      return polygons;
+    }
+    return {shell,outside,section};
+  }
+
+  return {add,sub,scale,dot,cross,mul,matmul,poses,poseAt,vertices,makeModel,verify};
+})();
+</script>
+<script>
+// Orthographic, z-buffered rendering. No external libraries or remote assets.
+function makeRenderer(canvas, model, colors) {
+  const {sub,dot,cross,scale,add,mul} = geometry;
+  const gl = canvas.getContext('webgl2', {alpha:true, antialias:true, depth:true});
+  const palette = colors.map(hex => hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255));
+  const uniforms = {};
+
+  if (gl) {
+    const program=gl.createProgram();
+    function shader(type,src) {
+      const s=gl.createShader(type);
+      gl.shaderSource(s,src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
+      gl.attachShader(program,s);
+      gl.deleteShader(s);
+    }
+    shader(gl.VERTEX_SHADER,`#version 300 es
+      layout(location=0) in vec3 position;
+      layout(location=1) in vec3 normal;
+      layout(location=2) in vec3 bary;
+      layout(location=3) in float variation;
+      uniform mat3 basis;
+      uniform vec3 shift;
+      uniform vec2 center, display;
+      uniform float size;
+      out vec3 edge;
+      out vec3 surface;
+      out vec3 loc;
+      out float grain;
+      void main() {
+        vec3 p = basis * position + shift;
+        gl_Position = vec4((p.xy*size+center)*2./display,-p.z/64.,1.);
+        edge = bary;
+        surface = basis * normal;
+        loc = p;
+        grain = variation;
+      }`);
+    shader(gl.FRAGMENT_SHADER,`#version 300 es
+      precision highp float;
+      in vec3 edge;
+      in vec3 surface;
+      in vec3 loc;
+      in float grain;
+      uniform vec3 pigment;
+      uniform float pixelRatio, outline, relief;
+      out vec4 frag;
+      void main() {
+        vec3 n = normalize(surface);
+        float key = dot(n, normalize(vec3(-0.63,0.75,0.35)));
+        float light = 0.865 + 0.33*key + 0.0042*loc.y + grain;
+        vec3 shadow = vec3(0.77,0.79,0.98);
+        float depth = smoothstep(-8.,14.,loc.z);
+        light *= mix(1.,0.64+0.36*depth,relief);
+        vec3 color = pigment * min(1.,light) * mix(shadow,vec3(1.),smoothstep(0.34,1.,light));
+        color += max(0.,light-0.96) * (1.-color) * 0.94;
+        color += 0.085*pow(max(0.,dot(n,normalize(vec3(-.3,.7,.72)))),10.);
+        // Screen-space distances to the three real polygon sides. An omitted
+        // side has constant barycentric coordinate 1 (a fan diagonal).
+        vec3 dx=dFdx(edge), dy=dFdy(edge);
+        vec3 dist = abs(edge)/max(sqrt(dx*dx+dy*dy),vec3(0.00001));
+        float d = min(dist.x,min(dist.y,dist.z))/pixelRatio;
+        float rim = 1.-smoothstep(0.,0.95,d);
+        color = mix(color,vec3(.99,1.,1.),rim*outline);
+        frag = vec4(color,1.);
+      }`);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    for (const key of ['basis','shift','center','display','size','pixelRatio','pigment','outline','relief'])
+      uniforms[key]=gl.getUniformLocation(program,key);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.clearColor(0,0,0,0);
+  }
+
+  function createMesh(polygons) {
+    if (!gl) return polygons;
+    const count=polygons.reduce((sum,f)=>sum+3*(f.length-2),0);
+    const data=new Float32Array(count*10);
+    let offset=0;
+    function vertex(p,n,x,y,z,v) {
+      data.set(p,offset); data.set(n,offset+3);
+      data[offset+6]=x; data[offset+7]=y; data[offset+8]=z; data[offset+9]=v;
+      offset+=10;
+    }
+    for (const face of polygons) {
+      const [a,b,c]=face;
+      const normal=cross(sub(b,a),sub(c,a));
+      const grain=Math.sin(dot(add(a,add(b,c)),[13.73,47.5,9.34]))*0.028;
+      for (let j=1; j<face.length-1; ++j) {
+        // Every triangle fan diagonal is invisible, including on the cut.
+        const hideY=+(j!==face.length-2), hideZ=+(j!==1);
+        vertex(a,normal,1,hideY,hideZ,grain);
+        vertex(face[j],normal,0,1,hideZ,grain);
+        vertex(face[j+1],normal,0,hideY,1,grain);
+      }
+    }
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+    return {buffer,count};
+  }
+
+  const exterior=model.outside.map(createMesh);
+  let body=null, cutKey='', cuts=[];
+  function meshes(cut,outerOnly) {
+    if (cut!==null) {
+      const key=cut+':'+outerOnly;
+      if (key!==cutKey) {
+        if (gl) for (const mesh of cuts) gl.deleteBuffer(mesh.buffer);
+        cuts=geometry.poses.map((_,i)=>createMesh(model.section(i,cut,outerOnly)));
+        cutKey=key;
+      }
+      return cuts;
+    }
+    if (outerOnly) return exterior;
+    if (!body) body=createMesh(model.shell);
+    return geometry.poses.map(()=>body);
+  }
+
+  // Plain Canvas is a fallback on machines without WebGL 2. The same outward
+  // polygons and camera are used in both renderers.
+  const ctx=gl ? null : canvas.getContext('2d');
+  function paint(items,buffers,dpr,w,h) {
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    const projected=[];
+    for (const {index,basis,shift,x,y,size,relief,outline} of items) {
+      for (const face of buffers[index]) {
+        const normal=mul(basis,cross(sub(face[1],face[0]),sub(face[2],face[0])));
+        if (normal[2]<=0) continue;
+        const points=face.map(p=>add(mul(basis,p),shift));
+        const z=points.reduce((s,p)=>s+p[2],0)/points.length;
+        const light=0.83+0.31*dot(normal,[-.43,.68,.6])/Math.hypot(...normal);
+        const factor=light*(1-relief*Math.min(.36,Math.max(0,(14-z)*.017)));
+        const rgb=palette[index].map(c=>Math.round(255*(factor<1?c*factor:c+(1-c)*(factor-1))));
+        projected.push({z,points,x,y,size,outline,fill:'rgb('+rgb.join(',')+')'});
+      }
+    }
+    projected.sort((a,b)=>a.z-b.z);
+    ctx.lineJoin='round';
+    for (const {points,x,y,size,outline,fill} of projected) {
+      ctx.beginPath();
+      for (const p of points) ctx.lineTo(x+p[0]*size,y-p[1]*size);
+      ctx.closePath();
+      ctx.fillStyle=fill;
+      ctx.fill();
+      ctx.strokeStyle=fill;
+      ctx.lineWidth=0.68;
+      ctx.stroke();
+      ctx.strokeStyle='rgba(255,255,255,'+outline+')';
+      ctx.lineWidth=.64;
+      ctx.stroke();
+    }
+  }
+
+  return function draw(w,h,items,cut,outerOnly) {
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    const width=Math.round(w*dpr),height=Math.round(h*dpr);
+    if (canvas.width!==width || canvas.height!==height) {
+      canvas.width=width;
+      canvas.height=height;
+    }
+    const buffers=meshes(cut,outerOnly);
+    if (!gl) return paint(items,buffers,dpr,w,h);
+    gl.viewport(0,0,width,height);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform2f(uniforms.display,w,h);
+    gl.uniform1f(uniforms.pixelRatio,dpr);
+    for (const {index,basis,shift,x,y,size,relief,outline} of items) {
+      const {buffer,count}=buffers[index];
+      gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+      for (let i=0; i<4; i++) {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i,i===3?1:3,gl.FLOAT,false,40,12*i);
+      }
+      gl.uniformMatrix3fv(uniforms.basis,false,[0,1,2].flatMap(j=>basis.map(row=>row[j])));
+      gl.uniform3fv(uniforms.shift,shift);
+      gl.uniform2f(uniforms.center,x-w/2,h/2-y);
+      gl.uniform1f(uniforms.size,size);
+      gl.uniform1f(uniforms.relief,relief);
+      gl.uniform1f(uniforms.outline,outline);
+      gl.uniform3fv(uniforms.pigment,palette[index]);
+      gl.drawArrays(gl.TRIANGLES,0,count);
+    }
+  };
+}
+</script>
+<script>
+// Generated by node sync-seed.cjs from polyhedron/five.
+const interiorData = {
+  "seed": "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",
+  "checker": "IiIiSW50ZWdlciB2ZXJpZmllciBmb3IgdGhlIGludGVybmFsbHkgcGF0aC1jb25uZWN0ZWQgb2N0YWhlZHJvbiBmaXZlLWRpc3NlY3Rpb24uCgpTdGFuZGFyZCBsaWJyYXJ5IG9ubHkuIE5laXRoZXIgdGhlIFNBVCBzZWFyY2ggbm9yIHRoZSBvY3RhNSBpbXBsZW1lbnRhdGlvbiBpcyB1c2VkLgpBbGwgcmFua3MgYXJlIGV2YWx1YXRlZCBieSBjb21wYXJpbmcgc2lnbmVkIGRpZmZlcmVuY2VzIG9mIGZyYWN0aW9uYWwgcmFua3MuCiIiIgpmcm9tIGl0ZXJ0b29scyBpbXBvcnQgcGVybXV0YXRpb25zLCBwcm9kdWN0CmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aApmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyCmltcG9ydCB6bGliCgpST09UID0gUGF0aChfX2ZpbGVfXykucmVzb2x2ZSgpLnBhcmVudApOID0gMjAKUkFOS1MgPSB0dXBsZShwZXJtdXRhdGlvbnMocmFuZ2UoMykpKQpPUkRFUlMgPSB0dXBsZShwZXJtdXRhdGlvbnMocmFuZ2UoNCkpKQojIEltYWdlcyBvZiB0aGUgdGhyZWUgQ2FydGVzaWFuIHVuaXQgdmVjdG9ycywgZm9sbG93ZWQgYnkgdGhlIHRyYW5zbGF0aW9uLgpQT1NFUyA9ICgoKDEsIDIsIDMpLCAoMCwgMCwgMCkpLCAoKDMsIDEsIDIpLCAoMCwgMCwgMCkpLAogICAgICAgICAoKDIsIDMsIDEpLCAoMCwgMCwgMCkpLCAoKC0xLCAtMiwgMyksICgtMSwgMSwgMCkpLAogICAgICAgICAoKDEsIDMsIC0yKSwgKDEsIDAsIC0xKSkpCgpkZWYgcmVxdWlyZSh0cnV0aCwgbWVzc2FnZSk6CiAgICBpZiBub3QgdHJ1dGg6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihtZXNzYWdlKQoKZGVmIHNpZ25lZChwLCB2KToKICAgIHcgPSBbMCwgMCwgMF0KICAgIGZvciBpLCBqIGluIGVudW1lcmF0ZShwKToKICAgICAgICB3W2FicyhqKS0xXSA9IHZbaV0gaWYgaiA+IDAgZWxzZSAtdltpXQogICAgcmV0dXJuIHR1cGxlKHcpCgpkZWYgY2VsbHMobik6CiAgICAjIEVudW1lcmF0ZSBpbnRlZ2VyIHBhcnRzIGFuZCBjb21wdXRlIHRoZWlyIENhcnRlc2lhbiBkb3VibGUgY2VudHJlcy4KICAgIE0gPSB7fQogICAgZm9yIGksaixrIGluIHByb2R1Y3QocmFuZ2UobiksIHJlcGVhdD0zKToKICAgICAgICBmb3IgcyBpbiBbMSwyLDNdOgogICAgICAgICAgICBoID0gMipuLXMtaS1qLWsKICAgICAgICAgICAgaWYgMCA8PSBoIDwgbjoKICAgICAgICAgICAgICAgIGtleSA9IHR1cGxlKDIqKGkreC1uKStzIGZvciB4IGluIChqLGssaCkpCiAgICAgICAgICAgICAgICByZXF1aXJlKGtleSBub3QgaW4gTSwgJ2RvdWJsZSBjZW50cmUgdXNlZCB0d2ljZScpCiAgICAgICAgICAgICAgICBNW2tleV0gPSAoaSxqLGssaCkKICAgIHJldHVybiBNCgpkZWYgb3JkZXJfcmFuayhvcmRlcik6CiAgICBpZHggPSB0dXBsZShvcmRlci5pbmRleChpKSBmb3IgaSBpbiByYW5nZSg0KSkKICAgICMgQ29tcGFyZSB0aGUgc3F1YXJlcy4gVGhlIGluZGV4IG9mIHlfaSBpbiB0aGUgdHVwbGUgaXMgaS0xLgogICAgcmVzdWx0ID0gW10KICAgIGZvciBpIGluIFsxLDIsM106CiAgICAgICAgciA9IDAKICAgICAgICBmb3IgaiBpbiBbMSwyLDNdOgogICAgICAgICAgICBpZiBpID09IGo6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBrID0gNi1pLWoKICAgICAgICAgICAgciArPSAoaWR4W2ldLWlkeFtqXSkqKGlkeFswXS1pZHhba10pIDwgMAogICAgICAgIHJlc3VsdC5hcHBlbmQocikKICAgIHJldHVybiBSQU5LUy5pbmRleCh0dXBsZShyZXN1bHQpKQoKZGVmIHRhYmxlcygpOgogICAgZGlhZyA9ICgoMSwxLDEpLCAoMSwtMSwtMSksICgtMSwxLC0xKSwgKC0xLC0xLDEpKQogICAgcm93cyA9IFtdCiAgICBmb3IgcCx0IGluIFBPU0VTOgogICAgICAgIGludiA9IHN1bShhYnMoeCk+YWJzKHkpIGZvciBpLHggaW4gZW51bWVyYXRlKHApIGZvciB5IGluIHBbaSsxOl0pCiAgICAgICAgcmVxdWlyZShzb3J0ZWQobWFwKGFicyxwKSkgPT0gWzEsMiwzXSBhbmQKICAgICAgICAgICAgICAgIChpbnYrc3VtKHg8MCBmb3IgeCBpbiBwKSklMj09MCwgJ21vdGlvbiBpcyBub3QgcHJvcGVyJykKICAgICAgICBzID0gKC0xKSoqc3VtKHg8MCBmb3IgeCBpbiBwKQogICAgICAgIHNpZ21hID0gdHVwbGUoZGlhZy5pbmRleCh0dXBsZShzKnggZm9yIHggaW4gc2lnbmVkKHAsdikpKSBmb3IgdiBpbiBkaWFnKQogICAgICAgIHR3b3QgPSB0dXBsZShzdW0oeCp5IGZvciB4LHkgaW4gemlwKGQsdCkpIGZvciBkIGluIGRpYWcpCiAgICAgICAgcmVxdWlyZShhbGwoeCUyPT0wIGZvciB4IGluIHR3b3QpLCAnbm90IGEgY2VsbCB0cmFuc2xhdGlvbicpCiAgICAgICAgcmFua3MgPSB0dXBsZShSQU5LUy5pbmRleChzaWduZWQodHVwbGUobWFwKGFicyxwKSkscikpIGZvciByIGluIFJBTktTKQogICAgICAgIHJlcXVpcmUoQ291bnRlcihvcmRlcl9yYW5rKHEpIGZvciBxIGluIE9SREVSUykgPT0gQ291bnRlcih7aTo0IGZvciBpIGluIHJhbmdlKDYpfSksCiAgICAgICAgICAgICAgICAncmFuayBjbGFzc2VzJykKICAgICAgICBmb3IgcSBpbiBPUkRFUlM6CiAgICAgICAgICAgIGltYWdlID0gdHVwbGUoc2lnbWFbal0gZm9yIGogaW4gKHEgaWYgcz4wIGVsc2UgcVs6Oi0xXSkpCiAgICAgICAgICAgIHJlcXVpcmUob3JkZXJfcmFuayhpbWFnZSk9PXJhbmtzW29yZGVyX3JhbmsocSldLCAnYmFkIHJhbmsgdHJhbnNwb3J0JykKICAgICAgICBjb2RlID0gdHVwbGUoc3VtKDE8PHJhbmtzW2pdIGZvciBqIGluIHJhbmdlKDYpIGlmIGE+PmomMSkgZm9yIGEgaW4gcmFuZ2UoNjQpKQogICAgICAgIHJvd3MuYXBwZW5kKChwLHQscyxzaWdtYSx0dXBsZSh4Ly8yIGZvciB4IGluIHR3b3QpLGNvZGUpKQogICAgcmV0dXJuIHJvd3MKCmRlZiBkZWNvZGUocGF0aCwgY291bnQpOgogICAgcmF3PXpsaWIuZGVjb21wcmVzcyhQYXRoKHBhdGgpLnJlYWRfYnl0ZXMoKSkKICAgIHJlcXVpcmUocmF3IGFuZCBsZW4ocmF3KSVjb3VudD09MCBhbmQgbWF4KHJhdyk8NjQsICdzZWVkIHNpemUgb3IgbWFzaycpCiAgICByZXR1cm4gW3Jhd1tpOmkrY291bnRdIGZvciBpIGluIHJhbmdlKDAsbGVuKHJhdyksY291bnQpXQoKZGVmIGNvbm5lY3RlZChCKToKICAgIHRvZG8gPSBzZXQoQikKICAgIHF1ZXVlID0gW3RvZG8ucG9wKCldCiAgICBmb3IgYiBpbiBxdWV1ZToKICAgICAgICBmb3IgaixkIGluIHByb2R1Y3QocmFuZ2UoNCksICgtMSwxKSk6CiAgICAgICAgICAgIHEgPSBsaXN0KGIpCiAgICAgICAgICAgIHFbal0rPWQKICAgICAgICAgICAgcSA9IHR1cGxlKHEpCiAgICAgICAgICAgIGlmIHEgaW4gdG9kbzoKICAgICAgICAgICAgICAgIHRvZG8ucmVtb3ZlKHEpCiAgICAgICAgICAgICAgICBxdWV1ZS5hcHBlbmQocSkKICAgIHJlcXVpcmUobm90IHRvZG8sIGYnZGlzY29ubmVjdGVkLCB7bGVuKHRvZG8pfSBjZWxscyBvdXRzaWRlIHRoZSBmaXJzdCBjb21wb25lbnQnKQogICAgcmV0dXJuIGxlbihxdWV1ZSkKCmRlZiB2ZXJpZnkocGF0aD1ST09ULydzZWVkNS56Jyk6CiAgICBNID0gY2VsbHMoTikKICAgIGNlbnRlcnMgPSBzb3J0ZWQoTSkKICAgIHJlY29yZHMgPSBkZWNvZGUocGF0aCxsZW4oTSkpCiAgICBncm91cCA9IHRhYmxlcygpCiAgICBCPXNldCgpCiAgICBmb3IgaSxiYXNlIGluIGVudW1lcmF0ZShyZWNvcmRzLDEpOgogICAgICAgIHVzZWQgPSB7YjowIGZvciBiIGluIE0udmFsdWVzKCl9CiAgICAgICAgc2l6ZSA9IGZsYWdzID0gMAogICAgICAgIGZvciB1LG1hc2sgaW4gemlwKGNlbnRlcnMsYmFzZSk6CiAgICAgICAgICAgIGlmIG5vdCBtYXNrOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgYiA9IE1bdV0KICAgICAgICAgICAgQi5hZGQoYikKICAgICAgICAgICAgc2l6ZSArPSBtYXNrLmJpdF9jb3VudCgpCiAgICAgICAgICAgIGZsYWdzICs9IG1hc2suYml0X2NvdW50KCkqKDggaWYgMipOLXN1bShiKT09MiBlbHNlIDQpCiAgICAgICAgICAgIGZvciBwLHQscyxzaWdtYSxvZmYsY29kZSBpbiBncm91cDoKICAgICAgICAgICAgICAgIGRlc3QgPSBsaXN0KG9mZikKICAgICAgICAgICAgICAgIGZvciBhLGogaW4gZW51bWVyYXRlKHNpZ21hKToKICAgICAgICAgICAgICAgICAgICBkZXN0W2pdKz1iW2FdIGlmIHM9PTEgZWxzZSBOLTEtYlthXQogICAgICAgICAgICAgICAgeiA9IHR1cGxlKGRlc3QpCiAgICAgICAgICAgICAgICB1MSA9IHR1cGxlKHgrMipkIGZvciB4LGQgaW4gemlwKHNpZ25lZChwLHUpLHQpKQogICAgICAgICAgICAgICAgcmVxdWlyZShNLmdldCh1MSk9PXosJ2Nvb3JkaW5hdGUgZGlzYWdyZWVtZW50IG9yIG91dCBvZiBib3VuZHMnKQogICAgICAgICAgICAgICAgcmVxdWlyZSh1c2VkW3pdJmNvZGVbbWFza109PTAsJ292ZXJsYXBwaW5nIGZsYWdzJykKICAgICAgICAgICAgICAgIHVzZWRbel18PWNvZGVbbWFza10KICAgICAgICByZXF1aXJlKGFsbCh2PT02MyBmb3IgdiBpbiB1c2VkLnZhbHVlcygpKSwnbWlzc2luZyByYW5rcycpCiAgICAgICAgcHJpbnQoZidQQVNTIHNlZWQge2l9OiB7c2l6ZX0gcmFuayByZWdpb25zID0ge2ZsYWdzfSBmbGFncywgbXVsdGlwbGllZCBieSA1JykKICAgICMgRXZlcnkgYml0IG9jY3VycmluZyBpbiBvbmUgc2VlZCBjYW4gYmUgcmVsYWJlbGxlZCB0byBldmVyeSByYW5rLgogICAgIyBSYW5rIHJlbGFiZWxsaW5nIGNvbW11dGVzIHdpdGggdGhlIGNvb3JkaW5hdGUgYWN0aW9ucyBhbmQgaXMgdHJhbnNpdGl2ZS4KICAgIGZvciBqIGluIFJBTktTOgogICAgICAgIHJlcXVpcmUoe3R1cGxlKGhbeF0gZm9yIHggaW4gaikgZm9yIGggaW4gUkFOS1N9PT1zZXQoUkFOS1MpLCd0cmFuc2l0aXZpdHknKQogICAgZm9yIHAsdCxzLHNpZ21hLG9mZixjb2RlIGluIGdyb3VwOgogICAgICAgIGZvciBqLGggaW4gcHJvZHVjdChSQU5LUyxyZXBlYXQ9Mik6CiAgICAgICAgICAgIHAwID0gdHVwbGUobWFwKGFicyxwKSkKICAgICAgICAgICAgcmVxdWlyZShzaWduZWQocDAsdHVwbGUoaFt4XSBmb3IgeCBpbiBqKSk9PXR1cGxlKGhbeF0gZm9yIHggaW4gc2lnbmVkKHAwLGopKSwKICAgICAgICAgICAgICAgICAgICAncmFuayByZWxhYmVsbGluZycpCiAgICBwcmludChmJ1BBU1Mgc3VwcG9ydDoge2Nvbm5lY3RlZChCKX0gZmFjZS1jb25uZWN0ZWQgd2hvbGUgY2VsbHMuICcKICAgICAgICAgIGYnVXNlIHs2KmxlbihyZWNvcmRzKX0gYmFuZHMsIGF0IG1vc3QgezIqNipsZW4ocmVjb3JkcykqZmxhZ3N9IGNvbnZleCBibG9ja3MgcGVyIHBhcnQuJykKICAgIHJldHVybiBCCmlmIF9fbmFtZV9fPT0nX19tYWluX18nOgogICAgdmVyaWZ5KCkK",
+  "masks": "//////A////AA/+AA/////ACAAgA////AABvAAAAbiACAAAiAA/////AQAA8AeAfvADA////AA/AAAAATaAAAAAAIAA/QAAAQpuuAAGIAA////TACAAQAAApAAAAj8AAvQAQA//2KAAgNAAAAeAAAAAAAA/AAAAAAAAYHA2AAAAAAth7fAAAA765/AAyAAA////BAAAg0AAAAAIAA8AAh+AufAAAQjAA5sAAA9/EgAASOAAgAAvAAAAAA/AAAIAAAAAAvAAAYAQAAAA3HAOAAwsaxAASx//AAAAAAGIvhBAAAbLt0GAtAAAvv//FAtAAgAAApAtAAAOQAABhBMDCUA+/AAHABfAICgfgAfiAhs//EBAAoCAAa7BEAAAAAALBAAPbAAAAeAACAjQAUAAgACgQkFgia/AKgAvcghAAgRAmAQAACo//AABBAgAAAA42ACAAIAFA7eABAA+iN0AANw1J////AARgoWAEADAwAASCADGABAQAwCA+ABAAwAADtAGADASTAQpgBvDAQU9AAtCAB8+/KAAADoAAKAWAABAlAAAiAACPAAAAMnQQANIOYAAAwoANKABArOAAAAEIAAAiAGAA/6ADAAAgAxAAAxIAAbQAAAPIPKgAAAFAACHARQ+1AIIpS9AAb0//AAAAGIrm/+AEAA5+rTAAjRPrtP//FADAclIAALAZoAlAiAMBeAcAcDAkQsgGoACqCACGAQcAV9EAcAgAAvILAgQBXAIaBQ9ACgLeAAi8A86H/IRspDdABQPRQAEAIEAoKAAn8AkAAgHAAgIQQAAAAAoAAAAAAbAgCABCAAACB1lCIxAAgAwhihggwhDAAQKYCAYhAb8wsoA0AAAAAAkULAAYpdZAAAgAAAAUAEACkvowQAAJAQAAACBmYFAAIOkAAMoHdQiSAAAVAfwAAAA//7vFg7u+7b+//DANIkTEAACQaAAFAACAosAAGBBAQgxQCJgAEAwAhRAAgA0BgAAAAAAgDEACAABAgvAAAQAAo4GAEAAJfACCAc9BAAs/AA6VAH+X/wbAAGCgAAArKAgGuIYCIAQGlAAAA4RAIxxAAABAYqMAAIMFAQGAAAADcAIkkAEAERxBUAgDCAAEBhCEJEQIEAAAAQAYAAFABkJAI/AAzgAAAwQCIAQAAAAWAAgAaAAAAADiIgAIAkOAAsAIcAANUSVAAwAAEISoAAA2o/zoHAIgWQAAA9Ir+AEBAkJAAc09+CAIIAA7ynbIgAAfmpDAARQtF72//QAVIOACEJIAkAAMAMGgBEAEc4QA1ABAA8CALAEAQA5AEGAAQQ3MEAA1UCAQIJgBAAk0FAMBoAIAULSkFAEQACjgAA4UAATAQ5AAh5AAHAOrIBB+vgArvElCV/tFAISQAAnB1QABAFAAgVAAAEQCAAMCAACgAEAQAAikAAGACgAQCAAASNyCASAUIADCAiAApmA2AgQAEgkBIQhEAABSAIDIogIBnggUDAADAAi1IAACAISALAxYTACRAAIAbeGdCAAMMilBcDEAJIgAAA5GfwSAABAAUAASIAAYcA3AuIEEVBSAQAAICAABKzOTAgAQiAyAwACA6CXRQgEACAEACAEX7GAIASMTAA+Z7zBAAEAAJXX/IgAC8/8/QCcnK21t//7ArASKAAkrAdEACAFDAIAAAIBAAQBIXQQBARCEAAURFAKDsAAChQEAmApCBBIBAAESVAkAgQFABAASlwCoABEhOAT7BAABkAAgPChDFAijATyARABggGvAIEBBP/CmAAw/RkgiXAAXnBUU7/7+AAcGAAI16zQAAAAA2aAAESBMAA7mgAARQjARAAJmAAAAAAIQAEAAZiAA2RCuUgjFAAAAPeAAUcAICIAAgMAoAArmAC8EAAQgAEARMFCCAAFQAANUWCQZXAACAAAAAEAABkFA5EACAA5FAcwoAAQwBAAAlchTkBAFPlgAABQSAOG2ERAAA/kDUFgBDgEAYUACgVgQAA7UP5QoAABBIBIQKTAAAAh+0CeOACqcCBAUuCAAMPZ3wAAAIiAAAAgI8g0PEAAAhUAAUAs5++CoABMCAAhQOEAkAYJiQw/JQEAAeH2SAAUogG////6AEAMIEAAoAAAAxIAggg1IAigBAQIMCASAEwAUgFlIAAhAhVQmEoAABAERBEAEMKAYAAjINhkQAQACIYEAFQ8BAFAABXAAIkWAQAUAYWBA3EYBQAgrvgAEqAIgUQfkOEIQCAewgAAAGAK3EkgAgYcABAAjwAAE08AAdeAGF//18AAlKAANEmICQSAAAGAABWqFCAAhDCAHQAAAAQCBVCAIAAAAHACAApAAAlTABACskQAASFQAAPsoEABAACAI4AMRrAAHaDAgLoAEIAKAWMAA1AAvkHBhAYB4UAQLUQAADR/AAYsMaQMQgAACQABMgIBAAQCAAEBAQPIYHCAQVDIGEhJAQAAFUAXBAEAAgQEIAIRIAAAQkAUAAIyr2OACgDKEAAsgzBgDEAEEAdA+fFAAAABAgIkwgakACAGAPPtDIOAUQAgAgEgAiAADAfnAAaGQMgQJJBgAAFGJjAAAArQFAgAAAm6/zEAAIQDICABYbwtACQBRGoQrmCMABAAAE46f/AAAA3Ap/AFoQwA99//rAMATAAQAUAUQAhESCgAIAXARAIBBwAgyAARACEAAEQgSAvAhwAYBAdAERAKSAyeB+A4AIBBAKBAETAsBAEALxpEAAAAgAhAoDSBI5gAk2SECgMEAMJgAAxNAAAZCAEBAiXEADggAIDAAtAgUEACEJS7wARj0CQb6AAGVEAKyAAIJFNfCQRQF4AAg07IA/9AtAv/PkAAtAAABN6QAAAAQA4ZAAEhCgAAhoIFI9QAAUAwHgAIBCIjYACAQAKQIAAQADQABAAAgAh1AgQhACAJAgAIQCSAUAAEBWBxWAjQgigAAQAAsgAAULQQQgBEALYEsaQACAEAAAIIEBKJM+KAYgkpEggAAAiAAA2QHDAAZBSEYAAAIaACAhAACwBAHlAAkABEBeAMJFRKQYAqAAAAgABrxBAGooCAKxCYABAEBCApCAAAAgfcAgYAxhglIAkIBIQAJAAEAADA/LAIgAGQCp0woAAAgagSAAh+OogBESl7AACgAAQE5ABAtI2bAABCgRIAQCwAgAhUm84mAAAECYBEyQBAAA17a1AAAQABC8ZIAAel+8AjACCEAAAA9p//AARgZBgAIVwZAEAAAAAY//AAAAE3OXAASxBE////pAAArjAACDAlAACQHliQkAYlAAAAIcAAUgISBFSSggAACAEAMYAgQAAAIQKBBBMABKAhIAYhRwgAAAAGAWMARkDBEAAArMMoAACAEAIAEgIAVJAggKAKGiAAhAAGBBABA0DAAlcAM0AgQLAQAAbHAggwhSEpAAx1AwTAMQoAAn1AABhIEAAN+CAJcAECe4ABAIeAPeEARhA5/AEAAPvAAAU/AA7nAAF//AAAAaAAAd3A0AAAAgAFAAAqvAAAA2LCCQEgkgEAAQEAAKzB0gUoAEAbgAB3kCIiANKAAAFAACAEAEEAEWjCOBwQAM7AAIAAFDiAYBAABLBAAA1AgYEIAAEKJIlgAEQAQAAI7AACcCEIApIAAAEABBBABIAAAAARQAAwoBiAAXa0gAEQoAAgAAAAAPoQ4AQABsNgBFDIYCAUAFAUAA1AAARAUHxBiIYUQELIpdgcAAhAAAAxAAeAAAEARJQhAAyBFBihIRAIFKQAAAAN3AAAARJACIUVoNDODQwiECAQAfA9/AAQg35hAMAAAAJAsCCEAAAAAb7qIDkWgDABCl4AA2QEAAAxAVBwAAAWJAwIgAAkQALAKAPpaDMADioQCAgMAAcAA8blFIQEQACgIACRSAAtZImgIgABAQhghAIWjDhAAAACShhIAGq7vAAAAEtAAhdC9AAAgIA2E//AABAr/v/AAIlBI////AACAECAgQIAWAAEAwCMAEADSSAQoCtAAoCCAEBApEBAQlAAKFaAhQB0EiAgGAADBAIApKAAATAAAA0AWAgAgihGAAAAAmAlEAAQJgpBAAA4AQQVgQCSCjoAIAoAKAAZAAAQAQgAA/AA6JAQAABIEAAA7AAAAjFOIQAgEAXAEiAIICAYGAAxIAgAgDAKjg/JAEuCBAsKAEw0BQABDUA8yACCAhyI2xAQEAGACkAAsiAzPAI7AS4IQAstAAv/AQE//AAAARgAA//AIAAAAAARgAA0fAAAAAAAApXFAAQAAEAAAAMrCYIDADAQJIAwogQAw4/AAAABDAAVHQAxAAAEiAAAAEABAIOKAAWgBEIEQIAAAOCAAgIEoAAABAAAYgRCAAAmAAAnACAAMAAAAMAAICIAAIFEAAAoEoIBRADAABATQmxRhAAAAXAAAeK0QCCVkBABgywAqwIBggAAEAAAA5EAAAELlkA0iIQiAYHAJkAABAAAQAAABACABMAhjSAABRBBKABCAHMACAAEAA7QAAAFRAYAAU5AwAoACIg2AANABAAAAl/AAlAKxAA9QiAAAGgAQC4MCQGAAAABHAQECsgo42AADSBTAAFUpAoAgAA3tAAAgMBgAhKySwMIsEJIAAAYAR+AABBGXAAwMKFAGITIkA0G/qXAUIAhCAAIBAAGMSLAIlDshAJAACBFAAAiDQxAUE3ZDAAAJSAEBgoUAxzUYY/AAAAAC0YKAAEQAwtCCAATJiAQgKo//AAVw+7AFzA/UgBAAAA/A//AAEAzE//AR/Abw////AAUA/pAAACAWAAEA5MAACAYBUoAAASQAKEAAEMCAgQgADCxAACAMASAAREIqoCQBAgAAEIACIgBAEAAVGAiAAgCEAgMAAyAkIgrGMCAAAAQBEAgAAESBOAYAAZhIBACAQAgEIDAEAAASwYAQCQgoCIAAAfAIIIAAEAB0QQiAA4AQAEBtBCgoJyAAjABgCBIkMQAFAAeAECAAECAEHBWMAAqASoBJpAi+UIhAIIARBbGDAAAwAAI1HAMKAEFEB3AjqCRIJAQAFBBE/Es6AA/AAUA/AIS/ACW//AACAAYNA//CkAAcAAAtMCAKpAAAASOtAAOAYABAAAoSAAOAJKCAAAAQggABkAJBAdJAAAAis1ABpCGSAgAJSAQAAAUwAIhBYBAAECArAAAEJORAAT1EioIAkCCUoRQAMQAAsuAZACACIgQhAAQgcGJACCAAaEE4ZCaBgAIQKTFEARRA8iAMAAIgAVAAAAApCAAAgAwAAAEFBUAAAAAAAAAAsgSCACNFgAIAQgEiAAlAAEAAAAAAGAAACIWMIAAAIABMQAEIDkAAAAAAAAAAfAJCAARCRUAAAIqACAEDIBAABARAAAAAAAAAACCAUgIAAAAAAAEhKAAYQBAAAAAAA/MAAkAyMkAgIICQQIWgCgAClIAMAAAAC/AAAAAAAAAwEEgAAAAqKAACAFAAAAv/MIAIC1DBABbAQUAAQKIIZSPCAVO/6CAALwwJAEgAAABQEpYIGAAC/rfAAACTYAAAAKAsAABopAAUJ/XRgUgpyAKBqIBwAQUAF//b3AAAAa0AgAggBCCoAi1e1EAAABBAAOQGOABM482AhAACgEAAAAAByAbAQAECEQAAIA9//AAgA81gAA///AAAAQAA///ACAEW///AAE///////AAIU/3TIAcUMAA5xQtDAKEAAAAAUEAQBChAFWAEAAAUAIQECAAgEABJIIAADHRBARSjVgE4iAQFCiEeAJgBABEwuAAJiAAAIIMBQQQAAAITAAgkFxAIgQAEAAACeIAHUAKIAAAIAAABCATgAICjJCAAAAAAAECqGoAsAwWAABAA+AAGgUAWQBGAAAAAB+AAiA4EIgByAcoAo/AY0BAAEtEAAgAj/JIACAVVMAAIA+3AAzhlGIABjAz5AERAQgAAABe9IACEwgBAEfVIAEJGAEA+YBAJABIQ8uAAAIwA/WzAA1A9/IgrA//AAA//zA//AQ///AAAA7/AA/2Y/AfQ/AAA/Ad//AAAAV/AgiAAAAAAAVFACFAAIAMkAAAhCAgYAAAAAi/AAAAIQAIKAAIAEAAQwiAAEjAAAlIBAgFIAAVawAAgIAYAJRQACBksIAA8ACoEABGzdAixgQCAkEIBAMIAAKAIAABAwAAflABAigAAA4wmBAAWKAhAADvAXPAQBAAEgBBgSAAAigBygCAAAArAA/CAACEQEgICJBQgQYFAAwqwCIAAiAAGAAAMgAJIgAwAxgV4MgxicprJACAAAAA3A4gQBQSMBIINoAQYIIAoAgAEBAAAAAAAAAAAACABAEiEBIoAB7/EBYolEAABEAAAAAAA3AAAAAwEAQGQBCggAAIEJABBIAAY0gTAAAAAWAAAAIDAGgCVAVgAAGGAGwMQAUgAAAABAA/AAAAEC9WEKQoDgOhQAEIABBeADAAOAA/AARAQhgAGgCjAAAUGmAQCIFAAA/AA/ACAABIOCUxQloHQgAAmEBCAAfDB9AAFAAgACgBgJIgBIHImiAAvjOzgBABA0CA8MsKUAQAqSAx/zL+iAAAFIQAHiBBAUADECaCFbMrAAMwQAAAiAIAAS+rA3AAAAA5AAlLAAAAgI5+IABFAAwVIQAA/jCXAVAAACAQAI/Vy/AAAAkPAA/Vg/AAAAAA/A+/AAAA2Y//AA/7//////AA/AQ/A/I/A/AA/AiAAAcACAvAMQADAAAAQwApARAuAQAAOIsAArAAwABCCyQJgADUA9AARABA/AAIAyYgkAAAAaEAfApEBCBFKEgyAAPA8AgAQAkHJAYAAXA+AEAJYeEQQMIQATAuIAFASQEAABgFAAAAAAYAABSAEUCAioAAAAAACggEAgJhSAQAqAAAfAAIBoBAARAEoMgAAAAAIAwSRGATACACAAAAAAgCgEAAAQwwIAAAAABgEAQCEmsIA7BAgUJZEKEFBAAEADAlBARBAUkQTDDCAAgSAAKAJWJABDAAoYIIQQAAYEhDBHaAAAAKEBUMEEAiBB7SAAA7A5sAApAcrA7A39AAI/A////AAAAAAAAA//AAAAEAA/AAAA//WgA/AAAAE/AAAAA/AAAA2/AAAAAAAuAAAAA/AAG/IAAAAgAAAAw+AAIRANAAAAAgAAAAQ3IgQXOBSVkAIAAFAAAANlUABd1FAAB9oAAATBAAAAdloAAAG0AAQCgAAAYPAKAAAAlPZAAmOUBQgAAgACwBAABzAAAA6qAyG1SAgAQCAFqAEHAQAAAfAAAAbzRAQCkACADTEAgCICETI4AAA6AAAA1/AAQCFgIAgIgBgCAAABQ7CEAAA1AAAAu7AACBUAEAJqCCQBBUoEJgQgAAAAAAAAAAA/AAARAZgAABAAAAgEABYAIABvAAAAAAAAAAfAgAAEKCACBBBKAKiwgIJBCFACAFLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIGAAeCKiAAgEkAkBAAAAIAACIKABuAkAAAAAbAAADAfEDiG0iEBArEJAAAgMDgUQAAAAAA/AAAUKAEBZIAARgECAGDCAgAIRRAACIAVAAAGAkgAGCCZkBEagAMCkPABgAAbAVAAAEIqAAkBAAEiwGwCQBozCAA/EsvARnEAABBCgEAAgBkpIoFAAVA7CAACAKRgAAFAAAE5gEgEAUMo6AKAoABABSDEMRgMCAAsR+AAAKAgAIAARwAAACAgQMgAIEAHAAAAAYPAYoKs1AARA0AgyOgAAOA8QAACABAEoAAMI/yAA/i/uAAsA/9AAQAAAYA//AAAS/A//A9/A//AA//AAAAAAAAAAAACAAAA/AAAAA/AAAAAA/AWAAAAAcAjAAAAAA7AjUYAAAAA/AOgBAAAAAAFACCqAEQAAAAwAAIAGEgAAAAA0AngIIkBQAAAAA4AIOEEUEAAEAAAAfCBwgSBwIiUAAAAA/A4ACDKNBIBAAAAAAXAJIAgoAQBFIAAAAAAzA/EAERAogEAEhAAAAA7AhEACShIQRABMAAAAAAA4AAAAIEAkBIIQAAA7A8EAzMAjCBNwQAAAAEAEjQxIGwAAiIAABATAIyBSAAAiAgAAAAJATVAgoQAQ9DUAIIAIkAoCEoAFGAAXADAAArCFADAg0AQNAECIAJAH7AhUIliIQAD5ABDBDQYALeA7KABQAQ3AzKAwCA5AjQUAE/A9cAA/AAsA/AjA/AA/A/AAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAA//yAAAAAAAAA/QAA/AAAAAAAAA/2QAbwzAAAAAAAAAVqAg6gGJKgAAAAAAAAD8AA0ANAEAQAAAAAAAAAZZACvE2CKQAIUQQjAAAAAAQUAAjIg1gAcAABEAAAAAAAAAZFAAgADYAAgEghCAAAAAAAAAAAdsEicIgCAiAAgMGBAAGIAAAAAAAA4pAAoLBpQAKAEIAQgAABQAAAAAAAAA/lAAqAAcAADCDIgRCgRJEIAAAAAAAAAA7yAEgaBiIA0I4K2gAAAIwHKSAAAAAAAAAA6yAYYVCIRAlFAAAAISImEQcAEwAAAAAAAAAATpAA1sshMgAKiO5OhYiAIzsohPRAAAAEAAAAAA/AQAAATMQMkoaaaSATEVEAQBwhAAIAAAAAA/AAA/AAAAQNgiiDq+AAAkAAYRi2ARAAAAAAb+AAEeJAAED0BCwA/ElABXCACCAAGA3AAAjhAA3gAAAAEAYBkGFCAQBMIBEQAAUAAAzeAAAbtAABJnNgkgKPCgNMGVDAnAAAyIAABQYEAGwuFghCyEBkICAJ/AAErFAAjIwMBAgUHCQQJgA0jAfAAAvMAAAMDAAAo7iAJLAAAQtAAFj2AAkEUYAUCFAQAAgBQAAgXiAAUAEAAfgAEAUQOCAid3AA+3/i0CAAUMAAIMAPAA3/4/AAQQRAAAa9AA+z/yYK+5CI7fAAA5CFRAAA/iAAAA/iAA/gAA/gAA//AAAA//AA//AAAAAAAAAAAAQAAAAMLAAAAJAsAAAAGAUSAAAAME7ATCAAAVAUEACAAAA8AgLYkkBAAAVABAJjBwBAAAFRhwBIAAAAAAAxBilBAy6GaAAAAegAAChCIkIAAAAASghEICAAAwSAAAAAJBAEgIIQC8IEAAAAAWEAIAZTAmAiARAAAAA/ABQgqokCQAAjAWoAAAAAIAQDkASAAE6AAAXAWARgIUhAIGAAAAABApAgvAKCQAGgE2A2AmzASQAAlDAAaAVAjEAQAiGrhp+AAAEBgvEIBAI/AcAUQAJIlAUVAzA5AEAGAQoAsA8wkZAAkAAASAGEAEAqADoAYIC7AcKAuAAACACxrAA/AsA/AjAA/A/AAAAAAAAAAAAAAAAAAAAAAAAIlAAAAAAAA/dA5AAAAAAAAJdAAkEAAAAAAAAQ1AADKBdAAAAAAAArqAANAEQAgQAAAAAAAkSAABBKyzAUjgAAAAAAAD/AAAAYQwhgwsYCCAAAAAA77QBgDAJABAgAEQZQAAAAAAAESBDAEgRABiwBhhAAKAAAAAAAAL0AAIEABgUBAAg9sQABAIAAAAAAA1rAAABEiAIhAJOEAQg0AAAAAAAAAAAhzAAAEiMAAAEDC7AEEwEAQVAAAAAAAAAHUAAEE+RAACAAKAoAAEatbIHAAAAAAAAAA/QAAAjCpZgwsgEAAANAEoQHExAAYAxAAAAAA/AAZEAoIiEKBJICAACAQAmAGAAAPA9AAAdAAAEABAAAgAIYQSAMEigEhCgAKAIAAAAvCAAP8ABQgDEDgMAkEAggpHQAAAAAAAAKdAA/AAhIAVyAYLgYDAJMiQAAAI/AAP/AAo3EDAAiBQGkJrg2ICAKAA1AA7yAAsgQAAAEAAKBCgiQAUFA/AAQfAA8iJBAAAAAAAAAAAl4/AA5lAARFAAQAAABRiAQALrAAMQAA8AKEDIAJAgIAQ2gAKCAA5AJgCI2hQI2LAAckAAIAAAAAtHFAAAtXAA9E10QE20lASEAAuBAiaAQA9/AAAA//AA//AA//AAS3AAAA9/AA//AAAAAAAAAAAAAAAAArAAAAAJAAAAAAiAFNAAAAGAwOoBAAApAAUIDgAAAmCECiACEAAA8ABECsEEAAAApAOIgiAEkgAAAhARkADgUEQAAAA8gIRESYAgAIAAAAHQBYAQIACUCBAAAAWAgiACAgIAAIAAAAAvAgAECghsBjgIXcAAzAEAEIABKZQBDgAA+ASAAAQACUAiAQAAiiU5EIAUYJgAEGA7AEsKgKAAgUAAA3A5MUYEAhCADA3CQWgFFAEAaArAwhAQJACIAdArhMRAAsUBBBsAiECADAIVACDIbEirA3AGAhWAQ/AA/A/A/ArAA/A/AAAAAAAAAAAAAAAAAAAAAAAASgAAAAAAAA//ABAAAAAAAAQMAAAYAAAAAAAAdrAEBEIQAAAAAAAA8dQAEmUqABAAAAAAAAbDAAAAICABCgIAAAAAAA7XACAIYEAEAAAAAAAAAAAA3kAABUwAwAB4BAGoAIAAAAAAErAASg4OAgIAACAApAQEAAAAAA6ngUAgQ9AgEABAEkAAAAAAAAAAAAfMAAAgAIAABAJggCIEgEBAAAAAAAAAqnAABKABAwWcBAAQhYBAACAAAAAAAAAA/gCAECtIAAIbAAgJBAYEzYlAA8AAAAAAAB/AgICABBsAEEAAR4gABAimSBA6A5AAAaAAAsUggYEYAgggAQABIgEEAhAAAAAA/GAB2qoIAIDGIAkANDlATAAApADAAAH1BABIAEgKuKIKAIAEDGgACLghAA/GAAVl4ihALBgUAABMIIAACAAA4fAAJYKRkYIiAgCDkQEBlyAA3YUARSBUCAJKEDAAEZgRAAqPAAUdhBWAKWgAAAWqQASzAAJuGkABxJAChobAA/IALlMEAABgBZgAFzFAU5A3AAIYAAI/AAALRgFACC//AAAA//AA//AAQ/AABNAAAA//AA//AAAAAAAAAAAAtAAAA7BAAAAgA0AAAAyDEFAAAAtwQABIAAAzAAiQCAAAA3AwCMAAAAAABQE5AACSAAAATBRoIoAhAAAAATAITBEUlEAAAAAgAADiQJEgIAAAAAlAKQAAAiBNMAAAAA/EEAElwEgQig1oAAACghQAJTiAAFAAA/AOCIAAMEJpAAAgEAMAhF4ICJAahA8AACJNZAQAEAA+AxBYGsiQgXAjATKACgAGQA/AU4AdCGIASANGAAAAQ8AViQAQA/ApFRhAyEsAAA/AAMA/AIATAA/A/AAAAAAAAAAAAAAAAAAAAAAAAoQAAAAAAAA0NSAEAAAAAAAGlAAgwIAAAAAAAxNagqSqGAAAAAAAAXrAAkAQCQJBAAAAAAAdwAAiCnMAImQAAAAAAAAFGAAAYIFUwAAECAAAAAAAA8hgQIFEEpAAREDDAAAAAAAAANfAAAAQAiIABQIaAAFwAAAAAAAA2AAAFgEQAAAICAAgoZAEAAAAAAA3BAIICQASCJIgiYAFAAIACAAAAAAAA/tAAEAIRSAqUQEBADAAZBEE9AEAAAAAA/AQaC0KAEQBYAAICgIGiSAA3ACAAAhAAAq4IIAgCCICAgAABAGBQABAAAA/IAAHCsFAABAQEoAAAIABAAAKAAIbDAAbAIGGB6UAgCAFAAEgoFNAAZtAAVZUAABQBDAQsAoBQ3AAArAAACCahAC0AJEoCKC6bAAvKAAXAkIAAAIBIQcBVAAdtAAorkaAAoxgACJAAFWAAdGAoAABAFAQa/hAAEBSCAFgAAAtwAAMCDChAAA/uAAAAtxAA/0AAcAAANAAIAA/vAA//AAAAAAAAAAAAGlAAAvJEAAAjAQAAAAJiAhAAAAzQmAAAAAAgAIAAAAAAA4AACJIEBAAANCSAADQAgAAAUEAigoGELIAAAWBBIAABGEIAAAAXgJiUAAABIBAAAAfCIIMMQACEQ3aAAAAAAUQRAAAIBAAzAACCOEkgAUAAYhIrBQNIAAABhAHAXIAUgIQQAAsAIAAAIwAGAzA9hADUE1AcAAgJcIxAEAFAgRwEeACvjYABgAQMAAAo/AcAMAIEACAWAAAAAAAAAAAAAAAAAAAAAAAAUoIAAAAAAA39GCxIAAAAAAb5AAQgAAAAAAAAgDACAEBQAAAAAAAA0ESMUyBAkIAAAAAAAAwaQAAQlDAAoAACAAAAAAECQAFAMgBAQWADAEAAAAAA7cABEAAeARFAKQAqBBAAAAAAU+CAAAMwAA1CCTAAwQAEAAAAAAWXAApoIACADaWYZgCFAoAAAAAAAAeKEAAIKIwBCxIjgAyMEQAKAzAAAAAA8hgWAQiBIABCwABAJUCEWeAEAAAlAAAVADEAUAAACAEEAgYAEgAAXA6iAho4ngCWAoDECKgAZkyQrABBI0FAqQxQAAQjEJQAhAAQEfAA/sAAqICAAAtgAgBAAAJ/IA45AAKEAgQIEFEDOEgIBAUIAAGBKAAAFCBoJmAAz1AApohEYi5QGYAAdRAEVQCAMQAAAAg6wAMWAgcGgAFdAAJE//AAAfAABwEAAE6yAAXGAAwbAAAAAAAAQAAAUAAAATSAAAAbgAAAAA1kEAAAAAlA2EKAAAAXAAAAEBAAADAgQAICAAAA/EIgEgCEAAAArAAQBgzAAAAAAyAxWAFFAkCAAAAtAAGBAIzgAggAAAAKgDABAAGFAA3ACYCDEAEJkAzbBZQAgQAgRiApAOhAATAAQBNAeABCgAHAFADRABhIAOBgRAQRgGADGAQAhEoBAA9AoTCbAIgSII9AEAAAAAAAAAAAAAAAACCAAAAAAUiAAAAAAAABn0AAAAAAAAAx2AAIDBAAAAAAADUhEAAGJEAAAAAAAT3ECgoAAEGAAAAAAAAGSAAUAA1AGwCAEAAAAAA/ZAAKDFgiAQAAAAAAAAAAA83AhKAILBYKOgABAQAAAAAAAydAAMEAQEBEIFQAkxAAAAAAAAAgeAAERrcAAaAQIgzABanAMAAAAAAvAERBAxHAQCEoAINRWAwACAAATAAAAQAAAcNKCAAAQQAEDAAAA2AAQQhkhBICQINDYgSAQAAA5ACAAQWCQjCAASHgAoASIAAaIAAc9FgAAiQAUFAC0AAmpASAahQAAkAAAMCIAiZSAGKPEAAEAjNAAIwAABQCYAACJAAAoAASAFAgAAAGwAQAktQCAVsABAABAnBwQAATAAAIBAAAAAAAAAAAAlIAAA/ACAAAgAYAAAACAgCQAAAyCaEABAAALAAyAAQAAALAhgoBABAAARApABUEAEAAAQQAgFQIEEAAAAnAEIAlJECDgAAAB0AABABAgAAoAYHAUApRIAcKAsAQgowBWAIAIPAyFwAA6AQIIEQEEmA0cJALEHAdAYwgEgJEUAoEYMACgABMAAWAFAAAAAAAAAAAAAAAAAAAAAAAARQCAAAAAAANAHAAAAAAAAAkSMASQuOAAAAAA9RIwBEIUAAAAAAAAxvAASDhzBIAAAAAAAAGeAACRRQEAWACBAAAAAAAwUARCI64AAEEUAAAAAAAAvGAAQAgAkAUEBEADABAAAAAAryACINgIgA6EMINAAiACAAAAAA0FCQAACJAKEPwYAAOEABAAACEAEkA0AACgAEIpBAeaAAYAJEACBAKCAAQQbElMYgTAAAZlAAriCQoBDIDAAwBkAEUzACKkxQYTEQADRAAQ+uAIwABBEiUACAAgGMAAULFIAAnZAQRhAAOAQAKAAIm9AAwyK2AAAAigEAIAAABKEAS0AAEBAAAAAAAAEAAAGAAAAWQAAAAmAIEAAA1RIMAAAAdA5CIAAAA3CZgAIQAAASAYTJQAgAAAmAcgAEgAgAAABABAAgABKsAAARLQICAABAAVAEACBAAAAgASAJIQAAkQZAaXBGCABSgIFAACglgXCCyAFAMIFgYARvAwkQQEBgnAAAAAAAAAAAAAAAAAAKSAAAAAACAAAAAAAAAnfAEBAAAAAAA2xIARAEAAAAAAAn1xAwAEoAAAAAAAArHABJpAgABgAAAAAAAIROAAgAEAAAkAEAAAAAAyJAAEIHiQAACYAAAAAAAAAklcAAhAACIgcAAAAA6AAAAA1iGQQAQCAADJCAAoFAAAAA2RAA3gQAAAAgABIQAAAkA+gABUIB4AABCYAiENAAKAIAAj8QRAACuACQHAAIBJAQBACA4gQImEAZgACdELDcgSEgAjcACD4CgAFAQT8AIhEGLAAuaAAhDEAwOYSAIf0spAwAAAAAAAAqAAA4AAAAdgUAAAHACAAAANhYAAAAA+ACiBAAAAeBDFAAAAAAIAg0JMBEAAA6AA+U8AAIAAEUIESSwwAAxEBJIAQUACUAcCJASwB4AgoCIKQ1AhANiAiAIUSBfAAIA1JiAAhgvAFAAAAAAAAAAAAAAAAEJAAAAAAjRAAAAAAAAlLZAAAAAAAAA8PlAqmAAAAAAAA/5ACICJEAAAAAAAAHQFAZhIABACAAAAAAAk7AE6wkEAKCIAQAAAAAAfDAACwefB9iAgCAKAAAAAQrCIIAAUlZzEABIARAAAsgAAgKAiAAlQMAMAAAARMAASNSAAIDDxQIAAPViAACA+iCACIACAgKvABAvDJLEVAAA0VIATAACzgFgLuAAQX8rEA/NAA2AACKIAFAADpAAGgAAAAAAAAoAAABAAAA+AAAAAiEUAAAATAQAAAAAohKAQgAAAZAAIQDAAAA7AEAxAKBAAAAQACogAA8ATCAaBATEAkQACDA4AoiQuAFCRNQCCACfAjAxBgSAVAUAAAAAAAAAAAAAAAAkBAAAAAAIQAAAAAAAA//6CAAAAAAAAqMAAFAAAAAAAAA6/BEBAAAAAAAAAAAOhAAAlAAAoAAAAAAAA/wABAhELAAIQAAAAAAAQkAAISFxBKAgIAGAAAcFAAYCAGAAAgAAAgArQAAACAAAAkAoAAI//AU//A6Q4JYAAuzAAsrAMgCQQkPAAIQYmAArzAAJHCQa6AAAADSgA2KAAAAAAAA4AAAhAAAA8cAAAAfAAAAAA/FAAAAAAHA2QgAAAATwDcECWAACAJBPAAANAEAACABAA6AEsA8AtAgAeAEXA1A9AAAA8ACAAAAAAAAAAAAAAAASwAAAAAAtAAAAAAAAAn7ALAAAAAAAA/1AAAAAAAAAAAAwkgEAAChAAAAAAAAfYFAI4YAAFgnAAAAAA7AAAAEkAA5AAAAArAAAAAEAAAAAAIA+wAA+tQggAxAASAIAAyAAFCOAA9SAAAA1uAA/+AC//AAgAAlAATrAAFtAAAAAAAABAAAAAAAAhQAAAAcAAAAAAhAAIAAAA+AcAjtAACAAABAAhAgAAABAAEgtApEAQA/QvAAUACA+AAAAAAAAAAAAAAAAAAAAAAAAyAAAAAAAAA/+AgAAAAAAAA7ZAAlhAAAAAAAA//KGAAH/AgAAAAAA/AAjRAC/A8AAAOAAAdAAgAAAQAyBAAkNqAhAAtAAAAAAY/AA//AI24AAAAEAAA0NAA7+AAAAAAAAAAAAQAAAAfsAAAA7AhAAAA/BA/GAAhA9AAAxACtAOBAA/A/CJAAcAiA6AAAAAAAAAAAAAAAAQQAAAAAAAIAAAAAAAA+/AJAAAAAAAA//AAA/ACAAAAAA/AAAA/AAAAAvAAAtACAAIAxSAAAAOAAQ9/AAI/AAAABCAA0tAArPAAAAAAAACAAADAAAA/BAAAA/A/BAAAAAAA+AAADeAfAAAAsA8AAAAAAAAAAAAAAAAAAAAAAAAAiAAAAAAAA/bi/AAAAAAAA/AA/AAAAAAAAAAAAnA/cAA2AAAAAf7AA/pAAJ1AAAAAAAAAAAAgAAAAC/AAAAAAAfAAWA8AQAsAAAAAAAAAAAAAAAAAAAAAAAA+/AAAAAAAI//AAAAA9AAAA3AAY/AAluuAAAAAAAAAAAAAAAA/AAAgAA+ADvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+};
+</script>
+<script>
+// Interior-connected partition. Only integer coordinates, ranks and cell
+// incidences enter the coverage proof. Rendering uses the derived lookup tables.
+const bands=(()=>{
+  const {poses,add,sub,mul,dot,cross,scale}=geometry;
+  const boundaries=[0,296,298,300,302,304,600]; // denominator 600
+  const strides=[8000,400,20,1];
+  const index4=b=>b[0]*8000+b[1]*400+b[2]*20+b[3];
+  const permutations=a=>a.length===0?[[]]:a.flatMap(x=>
+    permutations(a.filter(y=>y!==x)).map(p=>[x,...p]));
+  const ranks=permutations([0,1,2]);
+  const rankIndex=r=>ranks.findIndex(q=>q.every((n,i)=>n===r[i]));
+  // In band j the labels of a seed rank r are replaced by h_j composed with r.
+  const relabel=ranks.map(h=>ranks.map(r=>rankIndex(r.map(v=>h[v]))));
+  const rankMap=poses.map(({matrix})=>ranks.map(r=>rankIndex(mul(matrix,r).map(Math.abs))));
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+  function coordinates(u) {
+    const s=(40+u[0]+u[1]+u[2])%4;
+    const i=(40+u[0]+u[1]+u[2]-s)/4;
+    return [i,...u.map(x=>(x-s)/2+20-i)];
+  }
+  function enumerate() {
+    const centers=[];
+    for (let i=-39;i<=39;++i) for (let j=-39;j<=39;++j) {
+      if ((i^j)&1) continue;
+      const m=39-Math.abs(i)-Math.abs(j);
+      for (let k=-m;k<=m;k++) {
+        if ((i^k)&1) continue;
+        if ((i&1) || ((i+j+k)&3)===2) centers.push([i,j,k]);
+      }
+    }
+    return centers;
+  }
+
+  function verify(encoded) {
+    const centers=enumerate();
+    if (encoded.length!==centers.length) throw Error('种子数据长度不符');
+    const support=new Set(), valid=new Set(), target=[];
+    const owners=new Uint32Array(20**4*6);
+    const checked=(test,message)=>{if (!test) throw Error(message);};
+    for (const u of centers) {
+      const b=coordinates(u), id=index4(b);
+      checked(!valid.has(id) && b.every(x=>Number.isInteger(x)&&x>=0&&x<20),'整数部错误');
+      valid.add(id);
+      target.push(id);
+    }
+    let regions=0,flags=0,tetra=0,octa=0;
+    for (let index=0;index<centers.length;index++) {
+      const mask=alphabet.indexOf(encoded[index]);
+      checked(mask>=0,'无效掩码');
+      if (!mask) continue;
+      const u=centers[index], cell=target[index], isTetra=u[0]&1;
+      support.add(cell);
+      if (isTetra) tetra++; else octa++;
+      const destinations=poses.map(({matrix,shift})=>{
+        const q=add(mul(matrix,u),scale(shift,2));
+        checked(q.reduce((s,x)=>s+Math.abs(x),0)<40,'放置越界');
+        const id=index4(coordinates(q));
+        checked(valid.has(id),'胞体坐标错误');
+        return id;
+      });
+      for (let r=0;r<6;r++) if (mask&(1<<r)) {
+        regions++;
+        flags+=isTetra?4:8;
+        // Three bits per band store its owner (1..5). Upper bits give all
+        // owners present in this rank, used only for skipping empty rays.
+        for (let i=0;i<5;i++) for (let j=0;j<6;j++) {
+          const rank=rankMap[i][relabel[j][r]], k=destinations[i]*6+rank;
+          checked(rank===relabel[j][rankMap[i][r]],'重编号不交换');
+          checked(!(owners[k] & (7<<(3*j))),'带重复覆盖');
+          owners[k]|=((i+1)<<(3*j))|(1<<(18+i));
+        }
+      }
+    }
+    for (const id of valid) for (let r=0;r<6;r++) {
+      const code=owners[id*6+r];
+      for (let j=0;j<6;j++) checked((code>>(3*j))&7,'缺少带');
+      checked(!!((code>>18)&1)===support.has(id),'重编号未遍历该胞体的全部旗');
+    }
+    const seen=new Set(),queue=[];
+    let components=0;
+    for (const id of support) {
+      if (seen.has(id)) continue;
+      components++;
+      queue.push(id); seen.add(id);
+      while (queue.length) {
+        const u=queue.pop();
+        for (const stride of strides) {
+          const digit=Math.floor(u/stride)%20;
+          for (const step of [-1,1]) {
+            if (digit+step<0 || digit+step>=20) continue;
+            const v=u+step*stride;
+            if (support.has(v) && !seen.has(v)) { queue.push(v); seen.add(v); }
+          }
+        }
+      }
+    }
+    checked(components===1,'支撑胞体未按公共面连通');
+    return {owners,regions,flags,components,tetra,octa,support:support.size,
+      supportFlags:tetra*24+octa*48,blocks:2*6*flags,targets:centers.length*6*6};
+  }
+
+  // Key of a strict fractional-coordinate ordering. Ties on a cutting plane
+  // go to the increasing coordinate index.
+  function order(a,b,c,d) {
+    return (a>b) | ((a>c)<<1) | ((a>d)<<2) | ((b>c)<<3) | ((b>d)<<4) | ((c>d)<<5);
+  }
+  const project=([a,b,c,d])=>[(a+b-c-d)/2,(a-b+c-d)/2,(a-b-c+d)/2];
+  const diagram=[
+    [[0,0,0,12],[0,0,6,6],[0,4,4,4],[3,3,3,3]],
+    [[0,0,12,12],[0,6,6,12],[0,8,8,8],[6,6,6,6]]
+  ];
+  // All 96 flag shapes (24+48+24), translated to their cell centre.
+  // The four vertices are the lattice vertex, midpoint, face and cell centres.
+  function makeFlags() {
+    const byKey=[], list=[];
+    for (const p of permutations([0,1,2,3])) {
+      const idx=[0,1,2,3].map(i=>p.indexOf(i));
+      const rank=rankIndex([1,2,3].map(i=>[1,2,3].filter(j=>
+        i!==j && (idx[i]-idx[j])*(idx[0]-idx[6-i-j])<0).length));
+      for (const [r,flip] of [[1,0],[2,0],[2,1],[3,1]]) {
+        const key=128*r+64*flip+order(...idx);
+        const vv=diagram[(flip?4-r:r)-1].map(v=>
+          project(idx.map(i=>flip?12-v[3-i]:v[i])));
+        const det=dot(sub(vv[1],vv[0]),cross(sub(vv[2],vv[0]),sub(vv[3],vv[0])));
+        if (Math.abs(det)!==(r===2?288:144)) throw Error('旗体积不符');
+        // Negative orientation uses pairs (0,2),(1,3) instead of (0,1),(2,3).
+        if (det<0) [vv[1],vv[2]]=[vv[2],vv[1]];
+        const [a,b,c]=vv;
+        const k=12/dot(a,cross(b,c));
+        const grad=[scale(cross(b,c),k),scale(cross(c,a),k),scale(cross(a,b),k)];
+        grad.push(scale(grad.reduce(add),-1));
+        const flag={rank,r,p,flip,key,negative:det<0,vv,grad};
+        byKey[key]=flag;
+        list.push(flag);
+      }
+    }
+    return {list,byKey};
+  }
+  const flags=makeFlags();
+  return {verify,order,flags,boundaries,coordinates,index4,ranks,rankMap,relabel,enumerate};
+})();
+</script>
+<script>
+// Orthographic intersection with the actual half-bands, without materialising
+// six million polyhedra. In a flag all four barycentric coordinates vary
+// linearly along a ray. Each candidate half-band adds just three inequalities.
+function createTracer(geometry,bands) {
+  const {dot,scale,add,sub}=geometry;
+  const {flags,order,boundaries}=bands;
+  const knots=boundaries.map(x=>x/600);
+  const diagonal=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(n=>scale(n,.5));
+  const eps=1e-9, infinity=1e30;
+  function unit(v) { return scale(v,1/Math.hypot(...v)); }
+  // Inward normals of the four flag faces and of the three extra half-spaces.
+  const shapes=flags.list.map(flag=>{
+    const normals=flag.grad.map(unit);
+    for (const a of [0,2]) {
+      const g=flag.grad[a], sum=add(g,flag.grad[a+1]);
+      normals.push(unit(sum));
+      for (const t of knots) normals.push(unit(sub(g,scale(sum,t))));
+    }
+    return {...flag,normals};
+  });
+
+  function prepare(owners,basis,visible,cut) {
+    const [right,up,eye]=basis, dir=scale(eye,-1);
+    const sun=add(add(scale(right,-.606),scale(up,.722)),scale(eye,.337));
+    const rate=diagonal.map(n=>dot(n,dir));
+    const reciprocal=rate.map(x=>Math.abs(x)<1e-14?0:1/x);
+    const light=diagonal.map(n=>dot(unit(n),sun));
+    const lookup=[];
+    for (const shape of shapes) {
+      lookup[shape.key]={rank:shape.rank,negative:shape.negative,grad:shape.grad,
+        speed:shape.grad.map(n=>dot(n,dir)),lit:shape.normals.map(n=>-dot(n,sun))};
+    }
+    const X=new Float64Array(4), lambda=new Float64Array(4);
+    // Results use one reusable record shared by consecutive rays.
+    const hit={t:0,owner:0,shade:0,edge:0,band:0,rank:0,cell:0};
+    function trace(x,y,z,near=-infinity,far=infinity) {
+      // The octahedron is 0 <= X_i <= 20 in the hyperplane sum X_i=40.
+      X[0]=10+.5*(x+y+z); X[1]=10+.5*(x-y-z);
+      X[2]=10+.5*(y-x-z); X[3]=10+.5*(z-x-y);
+      let normal=0;
+      for (let i=0;i<4;i++) {
+        const inv=reciprocal[i];
+        if (inv===0) { if (X[i]<0 || X[i]>20) return null; continue; }
+        const t=((inv>0?0:20)-X[i])*inv;
+        if (t>near) { near=t; normal=inv>0?-light[i]:light[i]; }
+        far=Math.min(far,t+20*Math.abs(inv));
+      }
+      if (cut!==null) {
+        if (Math.abs(dir[2])<1e-14) { if (z>cut) return null; }
+        else if (dir[2]>0) far=Math.min(far,(cut-z)/dir[2]);
+        else {
+          const t=(cut-z)/dir[2];
+          if (t>near) { near=t; normal=sun[2]; }
+        }
+      }
+      let t=near+eps;
+      // A line crosses at most 80 integer walls across the four coordinates.
+      // Each resulting cell contains at most 48 convex flags. Bound grazing
+      // cases as well, even if a nearly parallel ray loses floating precision.
+      for (let steps=0;t<far && steps<81*48;steps++) {
+        const a=X[0]+rate[0]*t, b=X[1]+rate[1]*t, c=X[2]+rate[2]*t, d=X[3]+rate[3]*t;
+        const i=Math.floor(a), j=Math.floor(b), k=Math.floor(c), l=Math.floor(d);
+        const cell=8000*i+400*j+20*k+l, r=40-i-j-k-l;
+        // Relabelling is transitive, so the union of owners is the same
+        // for every rank. Skip the entire cell if none is being drawn.
+        if (!((owners[cell*6]>>>18)&visible)) {
+          let exit=far;
+          for (let s=0;s<4;s++) {
+            const inv=reciprocal[s];
+            if (!inv) continue;
+            const base=s===0?i:s===1?j:s===2?k:l;
+            exit=Math.min(exit,(base+(inv>0?1:0)-X[s])*inv);
+          }
+          t=Math.max(exit,t)+eps;
+          continue;
+        }
+        const f=a-i,g=b-j,h=c-k,u=d-l;
+        const flipped=r===3 || (r===2 && Math.min(f,g,h,u)+Math.max(f,g,h,u)>1);
+        const shape=lookup[128*r+64*flipped+order(f,g,h,u)];
+        if (!shape) return null; // tangent at a lattice vertex
+        const code=owners[cell*6+shape.rank];
+        const px=f+g-r*.5, py=f+h-r*.5, pz=f+u-r*.5;
+        let exit=far-t, wall=0;
+        for (let s=0;s<4;s++) {
+          const n=shape.grad[s];
+          const v=n[0]*px+n[1]*py+n[2]*pz+(s===3?1:0);
+          lambda[s]=v;
+          if (v<lambda[wall]) wall=s;
+          if (shape.speed[s]<-1e-13) exit=Math.min(exit,-v/shape.speed[s]);
+        }
+        const p=lambda[0]+lambda[1]>=.5?0:2;
+        const ratio=lambda[p]/(lambda[p]+lambda[p+1]);
+        let band=0;
+        while (band<5 && ratio>=knots[band+1]) band++;
+        const owner=(code>>>(3*band))&7;
+        if (visible&(1<<(owner-1))) {
+          hit.t=t-eps;
+          hit.shade=t===near+eps ? normal : shape.lit[wall];
+          hit.edge=lambda[shape.negative?1:2]*.40824829;
+          hit.owner=owner-1; hit.band=band; hit.rank=shape.rank; hit.cell=cell;
+          return hit;
+        }
+        // The ray starts in another piece. Intersect the remaining segment
+        // with all selected half-bands and take the first nonempty interval.
+        let best=exit;
+        for (let m=0;m<6;m++) {
+          const piece=(code>>>(3*m))&7;
+          if (!(visible&(1<<(piece-1)))) continue;
+          for (let q=0;q<=2;q+=2) {
+            const sum=lambda[q]+lambda[q+1], ds=shape.speed[q]+shape.speed[q+1];
+            let lo=0,hi=best,side=0;
+            for (let plane=0;plane<3;plane++) {
+              let v=sum-.5,w=ds;
+              if (plane===1) {v=lambda[q]-knots[m]*sum; w=shape.speed[q]-knots[m]*ds;}
+              if (plane===2) {v=knots[m+1]*sum-lambda[q]; w=knots[m+1]*ds-shape.speed[q];}
+              if (w>1e-13) {
+                if (-v/w>lo) {lo=-v/w;side=plane;}
+              } else if (w<-1e-13) hi=Math.min(hi,-v/w);
+              else if (v<0) hi=-1;
+              if (lo>=hi) break;
+            }
+            if (lo<hi) {
+              best=lo;
+              const start=4+4*q;
+              hit.shade=side===0?shape.lit[start]:
+                side===1?shape.lit[start+1+m]:-shape.lit[start+2+m];
+              hit.t=t+lo; hit.edge=1;
+              hit.owner=piece-1; hit.band=m; hit.rank=shape.rank; hit.cell=cell;
+            }
+          }
+        }
+        if (best<exit) return hit;
+        // Always advance past the limiting face, even for a grazing ray.
+        t+=Math.max(0,exit)+eps;
+      }
+      return null;
+    }
+    return trace;
+  }
+  return {prepare};
+}
+const bandRay=createTracer(geometry,bands);
+
+// The orientation and the owner mask are constant for an entire view.
+// Interleaved scanlines balance the cost of tracing through the middle.
+function paintLines(tracer,owners,palette,job,first,step) {
+  const {width,height,ratio,items,cut,mask,together}=job;
+  const rows=Math.ceil((height-first)/step);
+  const pixels=new Uint8ClampedArray(rows*width*4);
+  const depth=items.length>1?new Float32Array(rows*width).fill(-100):null;
+  for (const item of items) {
+    const {basis,shift,size}=item;
+    const right=basis[0],up=basis[1];
+    const trace=tracer.prepare(owners,basis,together?mask:1,cut);
+    const scale=ratio*size, cx=ratio*item.x+scale*shift[0], cy=ratio*item.y-scale*shift[1];
+    const xmin=Math.max(0,Math.floor(cx-scale*20));
+    const xmax=Math.min(width,Math.ceil(cx+scale*20));
+    for (let y=first,row=0;y<height;y+=step,row++) {
+      const v=(cy-y-.5)/scale;
+      if (Math.abs(v)>20) continue;
+      for (let x=xmin;x<xmax;x++) {
+        const u=(x+.5-cx)/scale, n=row*width+x;
+        const hit=trace(right[0]*u+up[0]*v,right[1]*u+up[1]*v,right[2]*u+up[2]*v,
+          -25,depth?shift[2]-depth[n]:25);
+        if (!hit) continue;
+        const z=shift[2]-hit.t;
+        if (depth) depth[n]=z;
+        const rgb=palette[together?hit.owner:item.index];
+        const relief=mask===31 && together ? 1 : .70+.30*Math.min(1,Math.max(0,(z+6)/19));
+        const value=(.86+.33*hit.shade+.0042*v)*relief;
+        const dim=Math.min(value,1), cool=Math.max(0,1-value);
+        const edge=cut===null && mask===31 && together ? .5*Math.max(0,1-hit.edge*size*1.55) : 0;
+        const highlight=Math.max(0,value-.96)*.88;
+        const white=highlight+edge*(1-highlight);
+        const light=dim*(1-white);
+        const out=4*n;
+        pixels[out]=rgb[0]*light*(1-cool*.29)+255*white;
+        pixels[out+1]=rgb[1]*light*(1-cool*.24)+255*white;
+        pixels[out+2]=rgb[2]*light+255*white;
+        pixels[out+3]=255;
+      }
+    }
+  }
+  return pixels;
+}
+
+function makeBandRenderer(canvas,owners,colors) {
+  const ctx=canvas.getContext('2d');
+  const palette=colors.map(s=>s.slice(1).match(/../g).map(x=>parseInt(x,16)));
+  const workers=[];
+  let active=null,pending=null,settle=0;
+  // Keep everything inside the HTML for file:// and offline use. A restricted
+  // browser can use exactly the same intersection code on the main thread.
+  function workerMain() {
+    let tracer,owners,palette;
+    self.onmessage=({data})=>{
+      if (data.init) {
+        tracer=createTracer(math,{flags:data.flags,boundaries:data.knots,order});
+        owners=data.owners;
+        palette=data.palette;
+        return;
+      }
+      const pixels=paintLines(tracer,owners,palette,data.job,data.first,data.step);
+      self.postMessage(pixels,[pixels.buffer]);
+    };
+  }
+  function received(lines,i,step) {
+    const {job,image}=active, bytes=4*job.width;
+    for (let j=i,k=0;j<job.height;j+=step,k+=bytes) {
+      image.data.set(lines.subarray(k,k+bytes),j*bytes);
+    }
+    if (--active.left) return;
+    if (canvas.width!==job.width || canvas.height!==job.height) {
+      canvas.width=job.width; canvas.height=job.height;
+    }
+    ctx.putImageData(image,0,0);
+    active=null;
+    if (pending) schedule(pending);
+  }
+  function fallback() {
+    for (const worker of workers) worker.terminate();
+    workers.length=0;
+    const last=pending || active?.job;
+    active=null;
+    if (last) schedule(last);
+  }
+  function schedule(job) {
+    if (active) {pending=job;return;}
+    pending=null;
+    const image=ctx.createImageData(job.width,job.height);
+    const step=workers.length || 1;
+    active={job,image,left:step};
+    if (workers.length) workers.forEach((worker,first)=>worker.postMessage({job,first,step}));
+    else received(paintLines(bandRay,owners,palette,job,0,1),0,1);
+  }
+
+  const concurrency=Math.min(5,Math.max(1,(navigator.hardwareConcurrency||4)-1));
+  const source=[
+    'const math={'+['dot','scale','add','sub'].map(k=>k+':'+geometry[k]).join(',')+'};',
+    bands.order.toString(),createTracer.toString(),paintLines.toString(),
+    '('+workerMain.toString()+')();'
+  ].join('\n');
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  try {
+    for (let i=0;i<concurrency;i++) {
+      const worker=new Worker(url);
+      worker.onmessage=e=>{if(workers[i]===worker)received(e.data,i,concurrency);};
+      worker.onerror=e=>{e.preventDefault();if(workers.length)fallback();};
+      worker.postMessage({init:true,owners,palette,flags:{list:bands.flags.list},knots:bands.boundaries});
+      workers.push(worker);
+    }
+  } catch { fallback(); }
+  finally { URL.revokeObjectURL(url); }
+
+  return (w,h,items,cut,together,camera,mask)=>{
+    const objects=together ? [{...items[0],basis:camera,shift:[0,0,0]}] : items;
+    const area=objects.reduce((sum,obj)=>sum+Math.min(w*h,(40*obj.size)**2),0);
+    const solid=together && mask===31;
+    function frame(detail) {
+      const budget=detail?(solid?2600000:1350000):(solid?165000:62000)*(workers.length||1);
+      const ratio=Math.min(detail?Math.max(2,Math.min(2.5,window.devicePixelRatio||1)):1.15,
+        Math.sqrt(budget/area),Math.sqrt(6000000/(w*h)));
+      const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio));
+      schedule({width,height,ratio,items:objects,cut,mask,together});
+    }
+    clearTimeout(settle);
+    frame(false);
+    settle=setTimeout(()=>frame(true),115);
+  };
+}
+</script>
+<script>
+'use strict';
+
+(() => {
+  const $ = id=>document.getElementById(id);
+  const {poses,poseAt,matmul,mul,makeModel,verify}=geometry;
+  const canvas=$('model'), stage=$('stage'), proof=$('proof');
+  const clamp=(x,min=0,max=1)=>Math.min(max,Math.max(min,x));
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const smooth=t=>t*t*(3-2*t);
+  const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+  const colors=['#396ef8','#15bda4','#ffb634','#fb6354','#9064ee'];
+  const expressions=['x, y, z','y, z, x','z, x, y','−x − 1, 1 − y, z','x + 1, −z, y − 1'];
+  const gem=`<svg class="gem" viewBox="0 0 32 36" aria-hidden="true">
+    <path fill="currentColor" d="M16 1 31 16 16 35 1 16Z"/>
+    <path fill="white" opacity=".29" d="M16 1 1 16l12 5Z"/>
+    <path fill="#061941" opacity=".26" d="m1 16 12 5 3 14Z"/>
+    <path fill="#0b1956" opacity=".12" d="m13 21 18-5-15 19Z"/>
+    <path fill="none" stroke="white" opacity=".9" stroke-width=".85" d="M16 1 13 21l3 14M1 16l12 5 18-5"/>
+  </svg>`;
+  const model=makeModel(prototypeCenters);
+  const report=verify(prototypeCenters);
+  const interior=bands.verify(interiorData.masks);
+  const drawBands=makeBandRenderer($('band-model'),interior.owners,colors);
+  let usingBands=true;
+  let draw;
+  canvas.addEventListener('webglcontextlost',event=>event.preventDefault());
+  canvas.addEventListener('webglcontextrestored',()=>{
+    draw=makeRenderer(canvas,model,colors);
+    invalidate();
+  });
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const all=31;
+  const defaultYaw=.285, defaultPitch=.24, cutPitch=.525;
+  let w=0,h=0,frameId=0,previous=0,animation=null,demo=null;
+  let mask=all, mode='whole', spinning=false, cut=0, isTop=false, aligned=false;
+  let detail=false, baseSize=1;
+  let lastAngle, gestures=new Map(), pinchStart;
+  const view={yaw:defaultYaw,pitch:defaultPitch,zoom:1,panX:0,panY:0,spread:0,placement:1};
+  const rows=[],labels=[],shadows=[],axes=[];
+  const duration=12500;
+
+  // Populate both views from the same table of transforms.
+  poses.forEach(({name},i)=>{
+    const row=document.createElement('div');
+    const contents=gem+'<span class="math">'+name+'</span><span class="expr">('+
+      expressions[i].replace(/[xyz]/g,s=>'<i>'+s+'</i>')+')</span>';
+    row.className='part';
+    row.style.setProperty('--part',colors[i]);
+    row.innerHTML='<button class="pick">'+contents+'</button><button class="visibility"></button>';
+    const [pick,eye]=row.children;
+    pick.addEventListener('click',()=>show(mask===(1<<i)?all:1<<i));
+    eye.addEventListener('click',()=>show(mask^(1<<i)));
+    $('parts').append(row);
+    rows.push({row,pick,eye});
+    const formula=document.createElement('div');
+    formula.style.setProperty('--part',colors[i]);
+    formula.innerHTML=contents;
+    $('transforms').append(formula);
+    const label=document.createElement('span');
+    label.textContent=name;
+    $('captions').append(label);
+    labels.push(label);
+    const shadow=document.createElement('i');
+    $('shadows').append(shadow);
+    shadows.push(shadow);
+  });
+
+  function downloadLink(id,base64,type) {
+    const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+    $(id).href=URL.createObjectURL(new Blob([bytes],{type}));
+  }
+  downloadLink('seed-download',interiorData.seed,'application/octet-stream');
+  downloadLink('checker-download',interiorData.checker,'text/x-python');
+  const data=new Blob([JSON.stringify(prototypeCenters)],{type:'application/json'});
+  $('proof-download').href=URL.createObjectURL(data);
+  $('download-data').addEventListener('click',()=>$(usingBands?'seed-download':'proof-download').click());
+  const validation=$('band-verification');
+  validation.className='verification';
+  validation.innerHTML=icon('check')+'<span>逐带核验通过 · '+interior.targets.toLocaleString('en-US')+' 个排名与带号组合，0 遗漏，0 重复，0 越界</span>';
+  $('support-count').textContent=interior.support.toLocaleString('en-US');
+  $('face-components').textContent=interior.components;
+  function setEdition() {
+    usingBands=$('edition').value==='inside';
+    document.body.classList.toggle('legacy',!usingBands);
+    if (!usingBands && (detail || view.zoom>5)) {
+      finishAnimation();
+      detail=false;
+      Object.assign(view,{panX:0,panY:0,zoom:1});
+    }
+    $('download-data').title=usingBands?'下载内部连通版的原始证书 seed5.z':'下载整胞体版的双倍中心坐标（JSON）';
+    $('proof-edition').textContent=$('edition').selectedOptions[0].textContent;
+    $('status').textContent='当前构造为'+$('proof-edition').textContent;
+    if (!usingBands && !draw) draw=makeRenderer(canvas,model,colors);
+    invalidate();
+  }
+  $('edition').onchange=setEdition;
+  for (const key of ['x','y']) {
+    const slider=$('band-'+key);
+    slider.oninput=()=>{
+      const value=slider.valueAsNumber;
+      $('band-'+key+'-value').textContent=value;
+      $('cross-section').style.setProperty('--'+key,(value-1)*100/6+'%');
+    };
+    slider.oninput();
+  }
+  const verification=$('verification');
+  verification.className='verification'+(report.ok?'':' error');
+  verification.innerHTML=report.ok ? icon('check')+'<span>当前数据验证通过 · '+report.total.toLocaleString('en-US')+' 个中心，0 遗漏，0 重复，0 越界</span>' : '当前数据未通过验证，请检查原型清单。';
+  $('components').textContent='页面用整数顶点核对，得到 '+report.components+' 个连通分量。';
+  $('proof-open').onclick=()=>{
+    proof.showModal();
+    proof.querySelector('article').scrollTop=0;
+  };
+  proof.addEventListener('click',e=>{
+    if (e.target!==proof) return;
+    const r=proof.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) proof.close();
+  });
+  proof.onclose=()=>invalidate();
+
+  function updateRows() {
+    $('show-all').disabled=mask===all;
+    rows.forEach(({row,pick,eye},i)=>{
+      const name=poses[i].name;
+      const on=!!(mask&(1<<i)), solo=mask===(1<<i);
+      row.classList.toggle('off',!on);
+      row.classList.toggle('solo',solo);
+      pick.setAttribute('aria-pressed',solo);
+      pick.title=solo?'恢复全部分块':'单独查看 '+name;
+      pick.setAttribute('aria-label',pick.title+'，坐标变换 ('+expressions[i]+')');
+      eye.setAttribute('aria-pressed',on);
+      eye.disabled=solo;
+      eye.title=solo?'至少保留一个分块':(on?'隐藏 ':'显示 ')+name;
+      eye.setAttribute('aria-label',eye.title);
+      eye.innerHTML=icon(on?'eye':'closed');
+    });
+  }
+
+  function show(newMask) {
+    if (!newMask) return;
+    if (demo) endDemo();
+    mask=newMask;
+    updateRows();
+    const names=poses.filter((_,i)=>mask&(1<<i)).map(x=>x.name);
+    $('status').textContent=mask===all?'显示全部五个分块':'当前显示 '+names.join('、');
+    if (names.length===1 && mode==='apart') setMode('whole');
+    invalidate();
+  }
+  $('show-all').onclick=()=>show(all);
+
+  function updateControls() {
+    for (const tab of $('modes').children) tab.setAttribute('aria-pressed',!demo && mode===tab.dataset.mode);
+    $('apart-bar').hidden=!!demo || mode!=='apart';
+    $('cut-bar').hidden=!!demo || mode!=='slice';
+    $('demo-bar').hidden=!demo;
+    stage.classList.toggle('adjusting',!!demo || mode!=='whole');
+    $('align-parts').setAttribute('aria-pressed',aligned);
+    $('top-view').setAttribute('aria-pressed',isTop);
+    $('spin').setAttribute('aria-pressed',spinning);
+    $('spin').title=spinning?'停止旋转':'自动旋转';
+    $('demo').innerHTML=icon(demo?'close':'play')+'<span>'+(demo?'结束演示':'播放全等演示')+'</span>';
+    $('height-text').textContent='z = '+cut;
+    $('distance-text').textContent=$('distance').value+'%';
+  }
+
+  function animate(values,ms=650) {
+    animation={from:{...view},values,start:performance.now(),ms};
+    if (reduced.matches) finishAnimation();
+    invalidate();
+  }
+  function finishAnimation() {
+    if (!animation) return;
+    Object.assign(view,animation.values);
+    animation=null;
+  }
+  function setMode(next) {
+    if (demo) endDemo();
+    if (next===mode) return;
+    finishAnimation();
+    const wasSlice=mode==='slice';
+    mode=next; aligned=false; isTop=false; detail=false;
+    const target={spread:mode==='apart'?1:0,placement:1,zoom:1,panX:0,panY:0};
+    if (mode==='apart') {
+      if (!(mask&(mask-1))) { mask=all; updateRows(); }
+      $('distance').value=100;
+    }
+    if (mode==='slice') {
+      cut=0; $('height').value=0;
+      target.pitch=cutPitch;
+      view.spread=0;
+    } else if (wasSlice) target.pitch=defaultPitch;
+    animate(target);
+    updateControls();
+  }
+  for (const tab of $('modes').children) tab.onclick=()=>setMode(tab.dataset.mode);
+  $('distance').oninput=e=>{
+    finishAnimation();
+    const spread=Number(e.target.value)/100;
+    if (aligned && spread<1) { aligned=false; view.placement=1; }
+    view.spread=spread;
+    updateControls();
+    invalidate();
+  };
+  $('align-parts').onclick=()=>{
+    finishAnimation();
+    aligned=!aligned;
+    $('distance').value=100;
+    animate({spread:1,placement:aligned?0:1},950);
+    updateControls();
+  };
+  $('height').oninput=e=>{
+    cut=Number(e.target.value);
+    $('height-text').textContent='z = '+cut;
+    invalidate();
+  };
+  $('top-view').onclick=()=>{
+    finishAnimation();
+    spinning=false;
+    isTop=!isTop;
+    if (isTop) lastAngle={yaw:view.yaw,pitch:view.pitch};
+    animate(isTop?{yaw:Math.round(view.yaw/(2*Math.PI))*2*Math.PI,pitch:Math.PI/2}:lastAngle,500);
+    updateControls();
+  };
+  $('spin').onclick=()=>{
+    finishAnimation();
+    if (view.zoom>5) { resetView(); finishAnimation(); }
+    spinning=!spinning;
+    if (spinning) isTop=false;
+    updateControls();
+    invalidate();
+  };
+  function maxZoom() {
+    return usingBands && !demo && mode!=='apart' ? 256 : 5;
+  }
+  function zoomTo(value,pointer=null) {
+    finishAnimation();
+    detail=false;
+    const zoom=clamp(value,.45,maxZoom());
+    const ratio=zoom/view.zoom;
+    const box=canvas.getBoundingClientRect();
+    const x=pointer ? pointer.x-box.left-w/2+(w<=560?7:0) : 0;
+    const y=pointer ? pointer.y-box.top-h/2-(mode==='whole'?3:0) : 0;
+    view.panX=ratio*view.panX+(1-ratio)*x;
+    view.panY=ratio*view.panY+(1-ratio)*y;
+    view.zoom=zoom;
+    panBy(0,0);
+  }
+  // In the outward flag with fractional order (2,1,3,0) the barycentric
+  // point (3/8,3/8,1/4,0) lies on the boundary between bands 3 and 4.
+  const detailPoint=[6.875,6.375,6.75];
+  function focusDetail() {
+    if (view.zoom>5 || detail) { resetView(); return; }
+    finishAnimation();
+    show(all);
+    spinning=false;
+    detail=true;
+    view.yaw=Math.PI/4;
+    view.pitch=Math.asin(1/Math.sqrt(3));
+    view.panX=view.panY=0;
+    animate({zoom:clamp(3*Math.min(w,h)/baseSize,60,220)},780);
+    updateControls();
+  }
+  $('detail').onclick=focusDetail;
+  function resetView() {
+    finishAnimation();
+    spinning=isTop=detail=false;
+    view.yaw-=Math.round((view.yaw-defaultYaw)/(2*Math.PI))*2*Math.PI;
+    animate({yaw:defaultYaw,pitch:mode==='slice' ? cutPitch : defaultPitch,zoom:1,panX:0,panY:0},440);
+    updateControls();
+  }
+  $('zoom-in').onclick=()=>zoomTo(view.zoom*1.2);
+  $('zoom-out').onclick=()=>zoomTo(view.zoom/1.2);
+  $('reset-view').onclick=resetView;
+
+  // Timeline positions the five copies side by side, then applies the inverse
+  // motions. Sliding a separated copy is a visual aid, not a physical cut.
+  function sampleDemo() {
+    const seconds=demo.t/1000;
+    const phase=(start,end)=>smooth(clamp((seconds-start)/(end-start)));
+    view.spread=phase(.35,2.45)-phase(9.4,11.6);
+    view.placement=1-phase(3.05,5.4)+phase(6.95,9.05);
+    const text=seconds<3.05?'将五个分块移开，保留各自的朝向':
+      seconds<5.4?'逆向旋转和平移，逐一对齐原型':
+      seconds<6.95?'五份形状和大小完全相同':
+      seconds<9.4?'分别施加五个刚体变换':
+      seconds<11.6?'把五个分块放回原位':'五份恰好拼成正八面体';
+    if ($('demo-caption').textContent!==text) $('demo-caption').textContent=text;
+    $('time').value=Math.round(demo.t/duration*1000);
+  }
+  function startDemo() {
+    finishAnimation();
+    mode='whole';
+    spinning=aligned=isTop=detail=false;
+    mask=all;
+    demo={t:0,paused:false};
+    Object.assign(view,{zoom:1,panX:0,panY:0,yaw:defaultYaw,pitch:defaultPitch});
+    updateRows();
+    updateControls();
+    sampleDemo();
+    pauseDemo(false);
+    if (window.matchMedia('(max-width: 900px)').matches) stage.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    invalidate();
+  }
+  function pauseDemo(paused) {
+    demo.paused=paused;
+    const btn=$('pause-demo');
+    btn.setAttribute('aria-label',paused?'继续':'暂停');
+    btn.innerHTML=icon(paused?'play':'pause');
+    invalidate();
+  }
+  function endDemo() {
+    demo=null;
+    view.spread=0;
+    view.placement=1;
+    updateControls();
+    invalidate();
+  }
+  $('demo').onclick=()=>demo?endDemo():startDemo();
+  $('pause-demo').onclick=()=>pauseDemo(!demo.paused);
+  $('close-demo').onclick=endDemo;
+  $('time').oninput=e=>{
+    pauseDemo(true);
+    demo.t=duration*Number(e.target.value)/1000;
+    sampleDemo();
+    invalidate();
+  };
+
+  // Focus mode also works from a local file in browsers where the native
+  // fullscreen API isn't provided. Keep the controls inside the same element.
+  function focusMode(on) {
+    stage.classList.toggle('maximized',on);
+    document.body.classList.toggle('maximized',on);
+    const button=$('fullscreen');
+    button.innerHTML=icon(on?'shrink':'expand');
+    button.title=on?'退出全屏':'全屏';
+    button.setAttribute('aria-label',button.title);
+    document.querySelector('.site-header').inert=on;
+    document.querySelector('.panel').inert=on;
+    invalidate();
+  }
+  $('fullscreen').onclick=async()=>{
+    if (document.fullscreenElement===stage) await document.exitFullscreen();
+    else if (stage.classList.contains('maximized')) focusMode(false);
+    else {
+      if (stage.requestFullscreen) {
+        try { await stage.requestFullscreen(); return; } catch { /* use CSS focus mode */ }
+      }
+      focusMode(true);
+    }
+  };
+  document.addEventListener('fullscreenchange',()=>focusMode(document.fullscreenElement===stage));
+  document.addEventListener('keydown',e=>{
+    if (proof.open || e.key!=='Escape') return;
+    if (stage.classList.contains('maximized') && !document.fullscreenElement) focusMode(false);
+    else if (demo) endDemo();
+  });
+  function rotate(dx,dy) {
+    finishAnimation();
+    if (spinning || isTop) {
+      spinning=isTop=false;
+      updateControls();
+    }
+    detail=false;
+    view.yaw-=dx;
+    view.pitch=clamp(view.pitch+dy,-Math.PI/2,Math.PI/2);
+    invalidate();
+  }
+  canvas.onkeydown=e=>{
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const keyActions={
+      ArrowRight:()=>rotate(.12,0),ArrowLeft:()=>rotate(-.12,0),
+      ArrowUp:()=>rotate(0,-.12),ArrowDown:()=>rotate(0,.12),
+      '0':resetView,'+':$('zoom-in').onclick,'=':$('zoom-in').onclick,'-':$('zoom-out').onclick,
+      ' ':()=>demo?pauseDemo(!demo.paused):$('spin').click()
+    };
+    if (Object.hasOwn(keyActions,e.key)) { e.preventDefault(); keyActions[e.key](); }
+  };
+  canvas.onwheel=e=>{
+    if (e.metaKey) return;
+    e.preventDefault();
+    const dy=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?200:1);
+    zoomTo(view.zoom*Math.exp(-clamp(dy,-120,120)*.0018),e);
+  };
+  canvas.oncontextmenu=e=>e.preventDefault();
+  const pinch=()=>{
+    const [a,b]=gestures.values();
+    return {d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+  };
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    gestures.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if (gestures.size===2) pinchStart=pinch();
+    canvas.classList.add('dragging');
+  };
+  function panBy(dx,dy) {
+    detail=false;
+    view.panX=clamp(view.panX+dx,-w*view.zoom*.46,w*view.zoom*.46);
+    view.panY=clamp(view.panY+dy,-h*view.zoom*.46,h*view.zoom*.46);
+    invalidate();
+  }
+  canvas.onpointermove=e=>{
+    const p=gestures.get(e.pointerId);
+    if (!p) return;
+    const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    p.x=e.clientX; p.y=e.clientY;
+    if (gestures.size===2) {
+      const now=pinch();
+      if (pinchStart.d>0) zoomTo(view.zoom*now.d/pinchStart.d,pinchStart);
+      panBy(now.x-pinchStart.x,now.y-pinchStart.y);
+      pinchStart=now;
+    } else if (view.zoom>5 || e.shiftKey || (e.buttons&2)) panBy(dx,dy);
+    else if (gestures.size===1) rotate(dx*.008,dy*.008);
+  };
+  canvas.onlostpointercapture=e=>{
+    gestures.delete(e.pointerId);
+    if (!gestures.size) canvas.classList.remove('dragging');
+    if (gestures.size===2) pinchStart=pinch();
+  };
+
+  // The rows of this matrix are the camera's right, up and eye vectors.
+  function camera(yaw,pitch) {
+    const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch);
+    return [[-s,c,0],[-c*v,-s*v,u],[c*u,s*u,v]];
+  }
+  const palette=['#e56563','#12a782','#4577e9'];
+  palette.forEach((color,i)=>{
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('color',color);
+    g.innerHTML='<path stroke="currentColor" stroke-width="1.8"/><circle r="3.2" fill="currentColor"/><text fill="currentColor">'+'XYZ'[i]+'</text>';
+    $('axes').append(g);
+    axes.push(g);
+  });
+  $('axes').insertAdjacentHTML('beforeend','<circle cx="47" cy="47" r="3.4" fill="#72819a"/>');
+  function updateAxes(camera) {
+    axes.forEach((group,i)=>{
+      const [line,point,letter]=group.children;
+      const dx=31*camera[0][i],dy=-31*camera[1][i],r=Math.hypot(dx,dy);
+      group.style.visibility=r<2?'hidden':'visible';
+      line.setAttribute('d','M47 47l'+dx+' '+dy);
+      point.setAttribute('cx',47+dx);
+      point.setAttribute('cy',47+dy);
+      letter.setAttribute('x',47+dx*(1+12/(r||1)));
+      letter.setAttribute('y',47+dy*(1+12/(r||1)));
+    });
+  }
+
+  function render() {
+    if (!w || !h) return;
+    const cameraBasis=camera(view.yaw,view.pitch);
+    updateAxes(cameraBasis);
+    const visible=[0,1,2,3,4].filter(i=>mask&(1<<i));
+    const count=visible.length;
+    const small=w<=560, short=h<435, tiled=view.spread;
+    const rowSize=count===5 && h<w+142 ? 3 : 2;
+    const rows=Math.ceil(count/rowSize);
+    const bottom=tiled>0 || mode==='slice' || demo;
+    // Leave the right-hand zoom controls clear on narrow phone screens.
+    const inset=small ? lerp(7,short?21:5,tiled) : 0;
+    const big=Math.max(45,Math.min(h*.735,small?Math.min(w*.77,w-100):w*.83,
+      h-(short ? 123 : small ? 138 : 171)));
+    baseSize=big/40;
+    if (detail) {
+      view.panX=-geometry.dot(cameraBasis[0],detailPoint)*baseSize*view.zoom+inset;
+      view.panY=geometry.dot(cameraBasis[1],detailPoint)*baseSize*view.zoom-3;
+    }
+    const centerX=w/2+view.panX-inset;
+    const centerY=h/2+view.panY+(bottom?0:3);
+    const availableWidth=w-(small && short ? 102 : 84);
+    const availableHeight=h-(short ? 143 : small ? 154 : 190);
+    const smallD=Math.max(14,Math.min(availableWidth/rowSize,availableHeight/rows-24));
+    const diameter=lerp(big,smallD,tiled)*view.zoom;
+    const outerOnly=mask===all && tiled===0 && view.placement===1;
+    const items=[];
+    const showLabels=tiled>.88;
+    shadows.forEach((s,i)=>{
+      s.hidden=true;
+      labels[i].hidden=true;
+    });
+    visible.forEach((index,k)=>{
+      const row=Math.floor(k/rowSize), cols=Math.min(rowSize,count-row*rowSize);
+      const col=k%rowSize-(cols-1)/2;
+      const x=centerX+col*(smallD+10)*tiled*view.zoom;
+      const y=centerY+((row-(rows-1)/2)*(smallD+28)-13)*tiled*view.zoom;
+      const pose=poseAt(index,view.placement);
+      const basis=matmul(cameraBasis,pose.matrix), shift=mul(cameraBasis,pose.shift);
+      items.push({index,basis,shift,x,y,size:diameter/40,relief:outerOnly?0:.93,
+        outline:outerOnly ? .54 : clamp(diameter/1300,.045,.33)});
+      if (showLabels) {
+        const label=labels[index];
+        label.hidden=false;
+        label.style.left=x+'px';
+        label.style.top=y+diameter*.48+10+'px';
+        label.style.opacity=clamp((tiled-.88)/.12);
+      }
+      if (view.zoom<2 && mode!=='slice' && (k===0 || tiled>0)) {
+        const shadow=shadows[index];
+        const lowest=Math.max(...cameraBasis[1].map(Math.abs));
+        shadow.hidden=false;
+        shadow.style.left=x+'px';
+        shadow.style.top=y+diameter*(lowest/2+.032)+'px';
+        shadow.style.width=diameter*.64+'px';
+        shadow.style.height=diameter*.08+'px';
+        shadow.style.opacity=(1-.65*tiled)*(k===0?1:tiled);
+      }
+    });
+    const height=mode==='slice'?cut:null;
+    if (usingBands) drawBands(w,h,items,height,tiled===0 && view.placement===1,cameraBasis,mask);
+    else draw(w,h,items,height,outerOnly);
+    const deep=view.zoom>5;
+    $('detail').hidden=!!demo || mode!=='whole';
+    const action=deep || detail?'返回全貌':'放大分带';
+    if ($('detail').getAttribute('aria-label')!==action) {
+      $('detail').innerHTML=icon(deep || detail?'reset':'lens')+'<span>'+action+'</span>';
+      $('detail').setAttribute('aria-label',action);
+      $('detail').title=action;
+    }
+    $('guide').hidden=!!demo || mode!=='whole' || deep;
+    $('zoom-guide').hidden=mode!=='whole' || !deep;
+    if (deep) $('zoom-label').textContent=Math.round(view.zoom)+' ×';
+    stage.classList.toggle('enlarged',view.zoom>1.6);
+    $('zoom-in').disabled=view.zoom>=maxZoom();
+    $('zoom-out').disabled=view.zoom<=.45;
+  }
+
+  function invalidate() {
+    if (!frameId) frameId=requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    frameId=0;
+    const dt=previous?clamp(now-previous,0,70):0;
+    previous=now;
+    if (animation) {
+      const t=smooth(clamp((now-animation.start)/animation.ms));
+      for (const [key,value] of Object.entries(animation.values)) view[key]=lerp(animation.from[key],value,t);
+      if (t>=1) finishAnimation();
+    }
+    if (!proof.open) {
+      if (spinning) view.yaw+=dt*.00031;
+      if (demo && !demo.paused) {
+        demo.t+=dt;
+        if (demo.t>=duration) endDemo(); else sampleDemo();
+      }
+    }
+    render();
+    if (!proof.open && (spinning || animation || (demo && !demo.paused))) invalidate();
+    else previous=0;
+  }
+  new ResizeObserver(([entry])=>{
+    w=entry.contentRect.width;
+    h=entry.contentRect.height;
+    invalidate();
+  }).observe(stage);
+  updateRows();
+  updateControls();
+  setEdition();
+})();
+</script>
+</body>
+</html>

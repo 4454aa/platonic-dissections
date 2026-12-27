@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>正八面体五等分 · 几何实验室</title>
+  <meta name="description" content="旋转、分解和剖切一个由五份全等形拼成的实心正八面体，比较内部路径连通版与整胞体版，查看构造和整数验证。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/prototype.js"></script>
+  <script defer src="js/geometry.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/seed.js"></script>
+  <script defer src="js/bands.js"></script>
+  <script defer src="js/ray.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.2Q8 3 2 4.7v14q6-1.7 10 1.3 4-3 10-1.3v-14Q16 3 12 6.2ZM12 6v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15.5v3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="whole" viewBox="0 0 24 24"><path d="m12 1.8 9.4 9L12 22.2l-9.4-11.4Z"/><path d="m2.6 10.8 8 2.6 10.8-2.6M12 1.8l-1.4 11.6 1.4 8.8"/></symbol>
+    <symbol id="apart" viewBox="0 0 24 24"><path d="m12 2 8.6 4.5L12 11 3.4 6.5Z M3.4 12l8.6 4.5 8.6-4.5 M3.4 17.5 12 22l8.6-4.5"/></symbol>
+    <symbol id="slice" viewBox="0 0 24 24"><path d="m6.8 9.3 5.2-7 5.2 7M2 12l10-3 10 3-10 3ZM6.8 15.5l5.2 6.3 5.2-6.3"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M15 5.8C19.4 6.4 22 8.4 22 11c0 3.5-4.4 5.8-10 5.8S2 14.5 2 11c0-2.6 2.6-4.6 7-5.2"/><path d="M8.3 13.2 12 16.8l-3.7 3.6M12 3v8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4.5v5h5M4 9.2a8.4 8.4 0 1 1 .4 6.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="closed" viewBox="0 0 24 24"><path d="M3 3l18 18M5.4 7.4A17 17 0 0 0 2 12s3.6 7 10 7q2.3 0 4.3-1M9 5.5q1.4-.5 3-.5c6.4 0 10 7 10 7q-1 2-2.5 3.5M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5a2 2 0 0 1 3-1.73l12 7a2 2 0 0 1 0 3.46l-12 7A2 2 0 0 1 6 19Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14m9-14v14"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="align" viewBox="0 0 24 24"><path d="M12 2v20M3 5h5v14H3zM16 5h5v14h-5z"/></symbol>
+    <symbol id="top" viewBox="0 0 24 24"><path d="m12 2 10 10-10 10L2 12zM12 8v8m-4-4h8"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" style="color:inherit;text-decoration:none" title="查看研究目录及在先工作" href="https://github.com/yingqi-z20/platonic-dissections"><img src="mark.svg" alt="" width="32" height="36">几何实验室</a>
+    <nav aria-label="构造资料">
+      <button id="proof-open" aria-haspopup="dialog"><svg class="icon"><use href="#book"/></svg>构造与证明</button>
+      <button id="download-data" title="下载内部连通版的原始证书 seed5.z"><svg class="icon"><use href="#download"/></svg>下载数据</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="三维交互模型">
+      <div class="shadows" id="shadows"></div>
+      <canvas id="band-model" aria-hidden="true"></canvas>
+      <canvas id="model" tabindex="0" aria-label="正八面体三维模型。拖动或用方向键旋转，滚轮或加减键缩放，按 0 复位。"></canvas>
+      <div class="captions" id="captions" aria-hidden="true"></div>
+      <div id="modes" class="modes glass" role="group" aria-label="模型视图">
+        <button data-mode="whole" aria-pressed="true"><svg class="icon"><use href="#whole"/></svg>拼合</button>
+        <button data-mode="apart" aria-pressed="false"><svg class="icon"><use href="#apart"/></svg>分解</button>
+        <button data-mode="slice" aria-pressed="false"><svg class="icon"><use href="#slice"/></svg>剖切</button>
+      </div>
+      <button id="detail" class="new-only spin glass" aria-label="放大分带" title="放大模型表面的一组真实分带"><svg class="icon"><use href="#lens"/></svg><span>放大分带</span></button>
+      <button id="spin" class="spin glass" aria-pressed="false" aria-label="自动旋转" title="自动旋转"><svg class="icon"><use href="#orbit"/></svg><span>自动旋转</span></button>
+      <div class="tools">
+        <div class="glass">
+          <button id="zoom-in" title="放大 (+)" aria-label="放大"><svg class="icon"><use href="#plus"/></svg></button>
+          <button id="zoom-out" title="缩小 (−)" aria-label="缩小"><svg class="icon"><use href="#minus"/></svg></button>
+          <button id="reset-view" title="重置视角 (0)" aria-label="重置视角"><svg class="icon"><use href="#reset"/></svg></button>
+        </div>
+        <button class="glass" id="fullscreen" title="全屏" aria-label="全屏"><svg class="icon"><use href="#expand"/></svg></button>
+      </div>
+      <svg id="axes" viewBox="0 0 94 94" aria-hidden="true"></svg>
+      <div class="guide" id="guide">
+        <span><svg class="icon"><use href="#drag"/></svg>拖动旋转</span>
+        <i></i>
+        <span><svg class="icon"><use href="#mouse"/></svg><span class="wheel">滚轮缩放</span><span class="pinch">双指缩放</span></span>
+      </div>
+      <div class="guide glass" id="zoom-guide" hidden><strong id="zoom-label"></strong><i></i>拖动平移</div>
+      <div class="control-strip glass" id="apart-bar" hidden>
+        <label for="distance">分离程度</label>
+        <input id="distance" type="range" min="0" max="100" value="100">
+        <output id="distance-text" for="distance">100%</output>
+        <button id="align-parts" aria-pressed="false"><svg class="icon"><use href="#align"/></svg>对齐原型</button>
+      </div>
+      <div class="control-strip glass" id="cut-bar" hidden>
+        <label for="height">剖切高度</label>
+        <input id="height" type="range" min="-19.5" max="19.5" value="0" step="0.5">
+        <output id="height-text" for="height">z = 0</output>
+        <button id="top-view" aria-pressed="false"><svg class="icon"><use href="#top"/></svg>俯视</button>
+      </div>
+      <div class="control-strip glass" id="demo-bar" hidden>
+        <button class="pause" id="pause-demo" aria-label="暂停"><svg class="icon"><use href="#pause"/></svg></button>
+        <div class="demo-info">
+          <div id="demo-caption" aria-live="polite"></div>
+          <input id="time" type="range" min="0" max="1000" value="0" aria-label="演示进度">
+        </div>
+        <button class="end" id="close-demo" title="结束演示" aria-label="结束演示"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <noscript>请开启 JavaScript，查看五个分块的交互模型。</noscript>
+    </section>
+
+    <aside class="panel" aria-labelledby="title">
+      <div class="panel-inner">
+        <div class="intro">
+          <div class="intro-heading">
+            <div class="eyebrow" lang="en">Regular Octahedron</div>
+            <label class="edition">
+              <select id="edition" aria-label="选择五等分构造">
+                <option value="inside">内部连通版</option>
+                <option value="whole">整胞体版</option>
+              </select>
+            </label>
+          </div>
+          <h1 id="title">正八面体五等分</h1>
+          <p class="new-only">五份仅靠旋转和平移即可重合。每份内部的任意两点，都能沿完全位于内部的路径相连。</p>
+          <p class="old-only">实心正八面体可以分成五个全等的部分。只需旋转和平移，就能让它们完全重合。</p>
+        </div>
+        <dl class="metrics">
+          <div><dt class="new-only" title="原型与这些胞体的内部都有交集">每份涉及胞体</dt><dd class="new-only">8,649</dd><dt class="old-only">胞体总数</dt><dd class="old-only">15,980</dd></div>
+          <div><dt class="new-only">分带数</dt><dd class="new-only">6</dd><dt class="old-only">每份胞体</dt><dd class="old-only">3,196</dd></div>
+          <div><dt>每份体积占比</dt><dd>1<span>/</span>5</dd></div>
+        </dl>
+        <div class="pieces">
+          <div class="section-heading">
+            <h2>五个全等分块</h2>
+            <button id="show-all"><svg class="icon"><use href="#eye"/></svg>全部显示</button>
+          </div>
+          <div id="parts" aria-label="分块及其坐标变换"></div>
+          <p class="hint">点击分块可单独查看，点击眼睛切换显隐。</p>
+        </div>
+        <button class="primary" id="demo"><svg class="icon"><use href="#play"/></svg><span>播放全等演示</span></button>
+        <div id="status" class="sr-only" role="status"></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="proof" aria-labelledby="proof-title">
+    <div class="proof-header">
+      <h2 id="proof-title"><svg class="icon"><use href="#book"/></svg>构造与证明 <small id="proof-edition">内部连通版</small></h2>
+      <form method="dialog"><button class="end" aria-label="关闭" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <article tabindex="0">
+      <p class="theorem new-only">实心正八面体可以分成五份全等形。每份都是有限个闭凸多面体的并，内部路径连通，且不同份的内部互不相交。</p>
+      <p class="new-only">整胞体版允许路径经过单个公共顶点。这个版本把胞体进一步细分，在相邻区域之间留下有正面积的通道，路径从头到尾都能留在内部。动画用来对照形状，未求解无碰撞的拆卸路径。</p>
+      <p class="theorem old-only">实心正八面体可以分成五份全等的闭多面体并。每份作为闭集都道路连通，任意两份的内部互不相交。</p>
+      <p class="old-only">这里允许两个胞体只在一个顶点接触。这个构造没有要求每一份的内部连通，动画中的分离也不代表实际拆卸路径。</p>
+      <h3>01 <span>用两种胞体铺满正八面体</span></h3>
+      <p>取正八面体 <i>B</i>，它的六个顶点分别位于三条坐标轴的 ±20 处。</p>
+      <div class="formula">B = { (x, y, z) &nbsp;|&nbsp; |x| + |y| + |z| ≤ 20 }</div>
+      <p>把空间划分成单位立方体。每个立方体中，四个坐标和为偶数的顶点组成一个正四面体。余下四个角各是一个体积为 1/6 的角锥。围绕同一奇和顶点的八个角锥合在一起，组成一个正八面体。这两种小多面体称为胞体。</p>
+      <div class="cell-pair">
+        <figure>
+          <svg viewBox="0 0 140 122" role="img" aria-label="单位立方体中的四个偶和顶点组成一个正四面体">
+            <path stroke="#8594ad" stroke-width="1.3" fill="none" d="M28 84V32l48-18 36 24v52l-48 18zM28 32l36 24 48-18M64 56v52"/>
+            <path fill="#cfddff" d="M28 84 76 14 64 56Z"/>
+            <path fill="#93b3ff" d="M76 14 112 90 64 56Z"/>
+            <path fill="#5c86f5" d="M28 84 64 56 112 90Z"/>
+            <path fill="none" stroke="#596b8b" stroke-dasharray="3.5 3.5" d="M28 84l48-18 36 24M76 66V14"/>
+            <g stroke="#345ff4" fill="#345ff4" stroke-linejoin="round">
+              <path stroke-width="1.4" fill="none" d="M28 84 76 14 112 90ZM28 84 64 56 112 90M64 56 76 14"/>
+              <circle cx="28" cy="84" r="2.6"/><circle cx="76" cy="14" r="2.6"/>
+              <circle cx="112" cy="90" r="2.6"/><circle cx="64" cy="56" r="2.6"/>
+            </g>
+          </svg>
+          <figcaption>正四面体 <span>体积 1/3</span></figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 140 122" role="img" aria-label="以奇和格点为中心，向六个坐标方向各伸一单位得到正八面体">
+            <path fill="#acf0e3" d="M70 5 12 67 87 81Z"/>
+            <path fill="#69dcc7" d="M70 5 87 81 128 55Z"/>
+            <path fill="#56cdb8" d="M12 67 87 81 70 117Z"/>
+            <path fill="#21b79d" d="M87 81 128 55 70 117Z"/>
+            <path stroke="#347f80" fill="none" stroke-dasharray="3.5 3.5" d="M70 5 53 41 70 117M12 67 53 41 128 55M53 41 87 81M12 67 128 55M70 5v112"/>
+            <path stroke="#008771" stroke-width="1.4" stroke-linejoin="round" fill="none" d="M70 5 12 67 70 117 128 55ZM70 5 87 81 70 117M12 67 87 81 128 55"/>
+            <circle cx="70" cy="61" r="3.4" fill="#056756" stroke="white"/>
+          </svg>
+          <figcaption>正八面体 <span>体积 4/3</span></figcaption>
+        </figure>
+      </div>
+      <p>对任一符号组合 <i>s</i> ∈ {−1, 1}³，每个胞体的各顶点 <i>v</i> 都使 <i>s</i> · <i>v</i> 取偶整数值，且同一胞体内的极差不超过 2。因此边界平面 <i>s</i> · <i>v</i> = 20 不会穿过胞体内部。只取中心在 <i>B</i> 内部的胞体，就能恰好铺满 <i>B</i>。</p>
+      <h3>02 <span>从一个原型得到五份全等形</span></h3>
+      <p>用双倍中心 <i>u</i> = 2<i>c</i> = (<i>i</i>, <i>j</i>, <i>k</i>) 标记胞体，因而只需记录整数。目标清单满足 |<i>i</i>| + |<i>j</i>| + |<i>k</i>| &lt; 40，并且符合以下两条之一。</p>
+      <ul>
+        <li>三项全奇，取中心为 <i>c</i> 的单位立方体内的正四面体。</li>
+        <li>三项全偶且 <i>i</i> + <i>j</i> + <i>k</i> ≡ 2 (mod 4)，取中心为 <i>c</i>、顶点距中心 1 的正八面体。</li>
+      </ul>
+      <p class="new-only">两种构造都使用下面五个放置。表中写的是实际坐标。计算双倍中心的像时，平移量也要乘 2。</p>
+      <p class="old-only">原型 <i>P</i> 由<a id="proof-download" download="octa5connected.json">坐标清单中的 3,196 个胞体</a>组成。对整份原型分别施加以下变换，表中坐标是实际坐标，作用在双倍中心时平移量也要加倍。</p>
+      <div class="transforms" id="transforms"></div>
+      <p>其中 <i>U</i>(<i>x</i>, <i>y</i>, <i>z</i>) = (−<i>x</i>, −<i>z</i>, −<i>y</i>)，<i>UT</i> 表示先做 <i>T</i> 再做 <i>U</i>。这些变换的线性部分都是行列式为 +1 的正交矩阵，只需旋转和平移。它们保持整数格点及坐标和的奇偶性，因此也保持胞体划分。</p>
+      <section class="new-only">
+        <h3>03 <span>从一张六位表得到六套铺法</span></h3>
+        <p>以胞心为原点，按三个坐标偏移量的绝对值从大到小排名，最大记为 0，最小记为 2。每个胞体由此分成六种排名区域。平局只发生在切面上，各区统一取闭包。</p>
+        <p>按双倍中心的字典序排列全部 15,980 个胞体。解压 <a id="seed-download" download="seed5.z">seed5.z</a> 后，每个胞体对应一个字节。低六位依次对应 012、021、102、120、201、210。取所有标为 1 的区域，得到基础原型。</p>
+        <p>在每个胞体内，依次选一个顶点、一条经过它的棱、一个含这条棱的面。顶点、棱中点、面心和胞心围成一个小四面体，称为一面<strong>旗</strong>。正四面体有 24 面旗，正八面体有 48 面旗，每种排名分别占 4 面和 8 面旗。</p>
+        <table>
+          <thead><tr><th>计数对象</th><th>基础原型</th><th>五个像</th><th>母体</th></tr></thead>
+          <tbody>
+            <tr><td>排名区域</td><td>19,176</td><td>95,880</td><td>95,880</td></tr>
+            <tr><td>旗四面体</td><td>102,336</td><td>511,680</td><td>511,680</td></tr>
+          </tbody>
+        </table>
+        <p>把排名值 0、1、2 按六种排列统一重编号，就得到六套基础原型。放置只会置换排名所在的坐标，重编号只改变排名值，两种操作可以交换顺序。因此，每套原型各自都能用相同的五个放置铺满母体。</p>
+        <details>
+          <summary>如何用整数坐标核对排名和相邻关系</summary>
+          <p>令 <i>a</i>₀、<i>a</i>₁、<i>a</i>₂、<i>a</i>₃ 依次为 (1,1,1)、(1,−1,−1)、(−1,1,−1)、(−1,−1,1)。对空间点 <i>y</i>，取 <i>X</i>ᵢ = (20 + <i>a</i>ᵢ · <i>y</i>)/2。四个坐标之和为 40，各坐标都在 [0,20] 内。</p>
+          <p>避开切面，写成 <i>X</i> = <i>b</i> + <i>f</i>，其中 <i>b</i> 是整数部，<i>f</i> 是小数部。令 <i>s</i> 为四个小数之和。<i>s</i> 为 1 或 3 时得到正四面体，为 2 时得到正八面体。第 <i>i</i> 个双倍中心坐标为 2(<i>b</i>₀ + <i>b</i>ᵢ − 20) + <i>s</i>。</p>
+          <p>偏移量 <i>d</i>ᵢ = <i>f</i>₀ + <i>f</i>ᵢ − <i>s</i>/2。对互不相同的下标 <i>i</i>、<i>j</i>、<i>k</i> ∈ {1,2,3}，有 <i>d</i>ᵢ² − <i>d</i>ⱼ² = (<i>f</i>ᵢ − <i>f</i>ⱼ)(<i>f</i>₀ − <i>f</i>ₖ)。因此小数的次序就能决定排名。两个有效整数部仅有一个坐标相差 1，其余相同时，所对应的胞体共用一整张三角面。</p>
+        </details>
+        <h3>04 <span>每套取一带，拼出一个原型</span></h3>
+        <p>按顶点、棱中点、面心、胞心的顺序给旗的四个顶点编号 0 到 3。依有向体积的正负，正向旗把端点配成 (0,1)、(2,3)，负向旗配成 (0,2)、(1,3)。用重心坐标 λ 表示旗内的点。</p>
+        <p>对每对端点 (<i>a</i>, <i>b</i>)，在 λ<sub>a</sub> + λ<sub>b</sub> ≥ 1/2 的那一半中，按比例 λ<sub>a</sub> / (λ<sub>a</sub> + λ<sub>b</sub>) 切出六个区间。七个分界值依次为</p>
+        <div class="formula">0, &nbsp;296/600, &nbsp;298/600, &nbsp;300/600, &nbsp;302/600, &nbsp;304/600, &nbsp;1</div>
+        <p>六种重编号按字典序排列，第 <i>j</i> 套只保留各旗的第 <i>j</i> 带。两半中同号的区域合成一带，所有保留的带合成最终原型 <i>P</i>。五个放置都保持顶点编号和定向，因而保持带号。每套铺法恰好填满对应的带，合起来逐点覆盖，只有边界可以相交。</p>
+        <p>在拼合视图中点击“放大分带”，可以直接查看双倍中心 (13, 13, 13) 所在胞体的一个外表面。画面中心的四条细带分别来自中间四个宽度仅为 1/300 的比例区间。</p>
+        <div id="band-verification" role="status"></div>
+        <p>每带由两个闭凸块组成，故每份至多用 <strong>2 × 6 × 102,336 = 1,228,032</strong> 个闭凸块表示。五份全等，体积各为 (4/3) × 20³ ÷ 5 = 6,400/3。</p>
+        <h3>05 <span>路径怎样穿过公共面</span></h3>
+        <p><strong>在同一面旗内</strong>，两对端点的坐标和都等于 1/2 的位置形成一个中截面。两个比例可以独立变化。任取两侧各一个半带，都会在中截面交出一块有正面积的矩形。</p>
+        <div class="crossing">
+          <div id="cross-section" aria-hidden="true"><i></i><i></i><b></b></div>
+          <div class="band-inputs">
+            <strong>中截面局部放大</strong>
+            <label>横坐标取第 <output for="band-x" id="band-x-value">3</output> 带
+              <input type="range" id="band-x" min="1" max="6" value="3" aria-label="横坐标带号">
+            </label>
+            <label>纵坐标取第 <output for="band-y" id="band-y-value">4</output> 带
+              <input type="range" id="band-y" min="1" max="6" value="4" aria-label="纵坐标带号">
+            </label>
+          </div>
+          <p>两轴都只显示 49% 到 51% 的范围。移动滑块，深色方格标出两半相接的区域。</p>
+        </div>
+        <p><strong>在相邻两面旗之间</strong>，定向相反，所以公共三角面上保留下来的两条配对边不同，且共用一个端点。给这个端点权重 1，另外两点的权重可分别调到 49/51 与 51/49 之间，让两个比值都落入各自指定带的内部。归一化后，两条边的端点权重和仍分别大于 1/2。严格不等式在附近依然成立，路径就能从一侧穿到另一侧。</p>
+        <p>六套基础原型合起来用到了 <strong id="support-count">8,649</strong> 个胞体。每个被用到的胞体都出现过全部六种排名，因而其中每面旗都保留了至少一带。胞内各旗按公共面连通，胞间的旗在公共面上剖分一致。页面核验得到 <strong id="face-components">1</strong> 个共面连通分量，所以每份的内部路径连通。</p>
+        <p class="audit">可将上面的证书与 <a id="checker-download" download="check.py">整数验证器 check.py</a> 保存到同一目录，运行 <code>python3 -B check.py</code> 独立复核。图像按屏幕分辨率采样，放大可见更细的带。</p>
+      </section>
+      <section class="old-only">
+      <h3>03 <span>逐个核对覆盖与体积</span></h3>
+      <p>页面根据上面的整数条件独立枚举目标中心，再对原型施加五个变换，逐项核对每个目标中心的出现次数。</p>
+      <div id="verification" role="status"></div>
+      <table>
+        <thead><tr><th>胞体</th><th>每份</th><th>五份合计</th><th>母体</th></tr></thead>
+        <tbody>
+          <tr><td>正八面体</td><td>1,068</td><td>5,340</td><td>5,340</td></tr>
+          <tr><td>正四面体</td><td>2,128</td><td>10,640</td><td>10,640</td></tr>
+          <tr><td>合计</td><td>3,196</td><td>15,980</td><td>15,980</td></tr>
+        </tbody>
+      </table>
+      <p>每个目标中心恰好出现一次，也没有多余中心。胞体只能在边界处相交。若两份的内部相交，交集中就含有一个开球，其中必有一点避开全部胞体的边界，与恰好覆盖一次矛盾。</p>
+      <p>小正八面体和小正四面体的体积分别为 4/3 和 1/3，因此每份的体积为</p>
+      <div class="formula">1,068 × 4/3 + 2,128 × 1/3 = 6,400/3 = <i>V</i>(B)/5</div>
+      <p>外表面上的颜色面积并不相等。前三份各露出 800 个小三角面，后两份各露出 400 个。切开模型，就能看到每份在内部的分布。</p>
+      <h3>04 <span>沿公共顶点连接各胞体</span></h3>
+      <p>将原型的 3,196 个胞体作为图的顶点，两个胞体只要共用一个几何顶点就连边。<span id="components"></span>每个胞体都是凸集，沿图中的路径依次连接公共顶点，就能用原型内的一条折线连起任意两点。</p>
+      <p>若改为至少共用两个或三个顶点才连边，原型会分别有 287 和 1,027 个连通分量。这里的道路连通特指整个闭集。</p>
+      </section>
+      <details class="templates">
+        <summary>补充进展 · 五种放置是怎样选出的</summary>
+        <p>若限定各放置的线性部分为带符号的坐标置换，允许任意实数平移，经整体缩放和对称归并，候选可缩减到 16 个模板。第 9、13、15 行已排除。第 13 行的 15 个探测点给出 25 个非负变量之间的矛盾，连分数覆盖也不成立。</p>
+        <p>剩余模板中，除第 1、11 行外，另 11 行都要求归一化尺度 <i>N</i> 是 30 的倍数。本页采用第 11 行，<i>N</i> = 20。这些是特定取向假设下的必要条件，不能据此断言一般情形中构造唯一。</p>
+      </details>
+      <p class="audit">本页演示 AI 辅助研究稿中的两套构造。可查阅<a href="https://github.com/yingqi-z20/platonic-dissections/tree/main/five">完整证明</a>、<a href="https://github.com/yingqi-z20/platonic-dissections/blob/main/PRIOR-ART.md">在先工作与优先权说明</a>。演示中的运动只说明全等关系。</p>
+    </article>
+  </dialog>
+</body>
+</html>

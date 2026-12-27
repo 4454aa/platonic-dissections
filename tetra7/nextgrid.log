@@ -1,0 +1,8 @@
+d=3 shifts=89 coverable=89 aggregate=6 labelled=0
+d=4 shifts=404 coverable=404 aggregate=0 labelled=0
+d=5 shifts=1447 coverable=1447 aggregate=0 labelled=0
+d=6 shifts=4636 coverable=4517 aggregate=0 labelled=0
+d=7 shifts=12950 coverable=303 aggregate=0 labelled=0
+d=8 shifts=33007 coverable=0 aggregate=0 labelled=0
+d=9 shifts=76936 coverable=0 aggregate=0 labelled=0
+PASS

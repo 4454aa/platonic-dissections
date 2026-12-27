@@ -1,0 +1,16 @@
+Checking check
+Checking orientation
+Checking vertices
+Checking shared
+Checking movers
+Checking support
+Checking double
+Checking high
+Checking half
+Checking edge-large
+Checking edge-small
+Checking corner
+Checking gap
+Checking twist
+Checking twistext
+PASS 15 finite checks. See INDEX.md for hypotheses and scope.

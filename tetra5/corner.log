@@ -1,0 +1,5 @@
+placements=216 normalized=44 orientation_cases=252
+roots=22006 exceptional=12 mixed=589
+systems=4290 nodes=15490 max_depth=7
+propagation_conflicts=8604 volume_conflicts=1160
+PASS

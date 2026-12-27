@@ -1,0 +1,13 @@
+Optimized with assertions
+C4a checked 2048 initial 544 nodes 34525 conflicts 135638 depth 21 bound 20
+C4b checked 2048 initial 544 nodes 29826 conflicts 119669 depth 21 bound 20
+0 2048 zero 840 left 792 dirs 6880
+1 2048 zero 528 left 528 dirs 2320
+Six by six determinant: 19 terms, 13 subspaces, 2 zero subspaces, common space excluded.
+First derivatives: {1: 5, 0: 2} dimensions, all excluded.
+arc 1 pairs 524 leaves 1998 deepest 7 tests 3627 rational conflicts 50333 cofactor conflicts 20034 PASS
+arc 0 pairs 790 leaves 3243 deepest 7 tests 5915 rational conflicts 62156 cofactor conflicts 29766 PASS
+arc 2 pairs 720 leaves 6284 deepest 8 tests 12488 rational conflicts 102242 cofactor conflicts 38646 PASS
+arc 4 pairs 4752 leaves 12404 deepest 7 tests 21371 rational conflicts 153728 cofactor conflicts 54511 PASS
+arc 3 pairs 4752 leaves 22019 deepest 7 tests 41818 rational conflicts 375091 cofactor conflicts 92656 PASS
+All five angular intervals and two 45-degree boundary lists passed.

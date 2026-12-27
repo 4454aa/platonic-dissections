@@ -40,7 +40,8 @@ $$
                                 MY=N_K.                         \tag{1}
 $$
 逐项检验时，$ha_i=\alpha$，有
-$(a_i,d_i)(\alpha^{-1},\sigma(\alpha)t)=(h^{-1},\sigma(h)(t+\sigma(h)d_i))$。因为 $-1$ 不在这一组高度内，右侧仅余 $N_K$。取系数总和得
+$(a_i,d_i)(\alpha^{-1},\sigma(\alpha)t)
+=(h^{-1},\sigma(h)(t+\sigma(h)d_i))$。因为 $-1$ 不在这一组高度内，右侧仅余 $N_K$。取系数总和得
 $$
                               \operatorname{aug}Y=1 .           \tag{2}
 $$

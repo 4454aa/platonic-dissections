@@ -1,0 +1,43 @@
+p 0123 visits 37
+p 0132 visits 16
+p 0213 visits 17
+p 0231 visits 43
+p 0312 visits 268
+p 0321 visits 17
+s 2013 visits 398 dual 4566 extra 375 fix 0 bad 0 open 0
+p 0123 visits 19
+p 0132 visits 98
+p 0213 visits 15
+p 0231 visits 13
+p 0312 visits 534
+p 0321 visits 13
+s 2031 visits 1090 dual 12754 extra 1015 fix 0 bad 0 open 0
+p 0123 visits 42
+p 0132 visits 16
+p 0213 visits 17
+p 0231 visits 13
+p 0312 visits 16
+p 0321 visits 61
+s 2103 visits 1255 dual 14872 extra 1152 fix 0 bad 0 open 0
+p 0123 visits 12
+p 0132 visits 67
+p 0213 visits 581
+p 0231 visits 14
+p 0312 visits 17
+p 0321 visits 67
+s 2130 visits 2013 dual 22762 extra 1885 fix 0 bad 0 open 0
+p 0123 visits 14
+p 0132 visits 17
+p 0213 visits 15
+p 0231 visits 13
+p 0312 visits 14
+p 0321 visits 14
+s 2301 visits 2100 dual 24168 extra 1957 fix 0 bad 0 open 0
+p 0123 visits 13
+p 0132 visits 15
+p 0213 visits 414
+p 0231 visits 71
+p 0312 visits 13
+p 0321 visits 18
+s 2310 visits 2644 dual 30275 extra 2470 fix 0 bad 0 open 0
+All 36 local pairs excluded.

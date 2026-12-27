@@ -1,0 +1,85 @@
+
+== check_bounded.py ==
+T verified six times volume (16, 0) cells 4 assertions 145
+C verified six times volume (48, 0) cells 12 assertions 953
+O verified six times volume (8, 0) cells 8 assertions 557
+D verified six times volume (48, 24) cells 36 assertions 7603
+I verified six times volume (40, 40) cells 20 assertions 3427
+T two copies with one tetrahedron, rotation and mirror, assertions 145
+
+== check_discrete.py ==
+cube-half.json yes 24
+cube-two-thirds.json no obstruction
+dodeca-mirror.json yes 24
+icosa-five.json yes 10
+icosa-mirror.json yes 16
+octa-half.json yes 12
+tetra-cycle.json yes 1
+Discrete placement tests: 28
+
+== certify.py examples/icosa-five.json checks/certificates/icosa-five.json ==
+Verified yes tetrahedra 50
+
+== certify.py examples/cube-two-thirds.json checks/certificates/cube-two-thirds.json ==
+Verified no targets 3
+
+== check_flags.py ==
+O vertices 6 edges 12 faces 8 normal triples 4 deletions 6 Q-rank 3
+D vertices 20 edges 30 faces 12 normal triples 20 deletions 15 Q-rank 6
+   triples with rational mutual cosines 15 quadruples 0
+I vertices 12 edges 30 faces 20 normal triples 120 deletions 45 Q-rank 6
+   triples with rational mutual cosines 15 quadruples 0
+
+== check_parity.py ==
+F2[S3]: 64 sums, 32 odd, 20 odd singular
+pairs 4096 with common left kernel 1576 odd sum / transposition cases 96
+
+== check_stabilizers.py ==
+T symmetries 24
+C symmetries 48
+O symmetries 48
+D 120 symmetries, (all,proper) by axis {(12, 6): 20, (8, 4): 30, (20, 10): 12}
+I 120 symmetries, (all,proper) by axis {(20, 10): 12, (8, 4): 30, (12, 6): 20}
+
+== check_axes.py --check ==
+cross-checked 5
+cross-checked 7
+cross-checked 9
+cross-checked 11
+
+== check_octa_axis.py ==
+dual identities: zero polynomial remainders for both rotations
+finite dual checks: 158 negative numerator cases by lambda: {1: [5], 3: [5, 59, 593]}
+Pell cutoffs for odd k = 5, 7, 9, 19, 97, 99 passed
+
+== check_octa_seven.py ==
+Positive and negative level counts with nonzero heights
+((1, 1), (1, 0), (1, 1)) {'residues': 8, 'forms': 25, 'single': 3, 'strata': 6, 'higher': 0, 'triangle': 320}
+((1, 0), (1, 1), (1, 1)) {'residues': 8, 'forms': 25, 'single': 3, 'strata': 5, 'higher': 1, 'triangle': 230, 'triangular': 8, 'angles': 256}
+((1, 0), (0, 1), (2, 1)) {'residues': 0}
+((1, 0), (1, 0), (2, 1)) {'residues': 0}
+((1, 0), (0, 1), (1, 0), (1, 1)) {'residues': 32, 'forms': 46, 'single': 20, 'strata': 4, 'higher': 0, 'triangle': 170}
+((1, 0), (1, 0), (1, 0), (1, 1)) {'residues': 26, 'forms': 51, 'single': 18, 'strata': 6, 'higher': 0, 'triangle': 242}
+No surviving stratum or angle assignment.
+
+== check_octa_plane.py ==
+N 4 source labels by level [3, 5, 6, 6, 5, 3]
+N 8 source labels by level [42, 54, 63, 69, 72, 72, 69, 63, 54, 42]
+All levels and labels passed for k = 4,6,8,12,24
+
+== check_cube.py ==
+42 background repairs, every remaining site covered once
+All 8 variable templates, equation star, length corrections and bends
+W = 6q^40 < 10^-7, both gate displacements verified over Z[q]
+16 switches, 1152 pairings, all 12 placements connected, mixed pair checked
+
+== check_board.py ==
+board checks: 6 local covers, two chains, mixed centers, 21 replication sizes, residues and corners
+
+== check_matrix.py ==
+matrix forcing: 45 tables checked, exact coverage and full column rank mod 2
+
+== check_fractional.py ==
+fractional forcing: 18 tables, signed endpoint measures match identically in d
+
+Finite checks passed. These tests do not formalize the general proofs.

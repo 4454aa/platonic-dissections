@@ -20,7 +20,11 @@ def run(*args, output=None):
 
 
 def positive(tmp):
+    run(*PY, "check_o27.py", "--full")
+    for script in ("check_grid", "check_grid_box", "check_grid_family"):
+        run(*PY, script + ".py")
     names = [BASE / 'proofs' / (entry + '.json') for entry in CONNECTED]
+    names.extend(sorted((BASE / "mixed").glob("*.json")))
     run(*PY, 'check.py', '--full', *names)
     run(*PY, 'export.py', '--audit', *names)
     for name in ('T15', 'O96'):
@@ -35,6 +39,14 @@ def positive(tmp):
         if json.loads(regenerated.read_text()) != json.loads(
                 (BASE / 'examples' / (name + '.json')).read_text()):
             raise ValueError(f'Inconsistent 3D file for {name}')
+    for file in sorted((BASE / "mixed").glob("*.json")):
+        original = BASE / "examples" / file.name
+        if original.is_file():
+            regenerated = tmp / (file.stem + "-3d.json")
+            with regenerated.open("w") as stream:
+                run(*PY, "export.py", file, output=stream)
+            if json.loads(regenerated.read_text()) != json.loads(original.read_text()):
+                raise ValueError(f'Inconsistent 3D file for {file.stem}')
     extra = [BASE / 'doubled' / (name[0] + str(2*int(name[1:])) + '.json')
              for name in CONNECTED]
     run(*PY, '../verify.py', *extra, *sorted((BASE / 'candidates').glob('*.json')))
@@ -43,7 +55,9 @@ def positive(tmp):
 def negative(tmp):
     for name in ('tetrahedron14_corner', 'octahedron11_three', 'octahedron21'):
         run(*PY, name + '.py')
-    for name in ('anchor_obstruction', 'tetrahedron_two_groups', 'octahedron7',
+    for name in ('anchor_obstruction', 'tetrahedron_vertex_mixed',
+                 'tetrahedron_two_groups', 'tetrahedron_two_mixed', 'octahedron7', 'octahedron11_mixed',
+                 'octahedron7_unique', 'octahedron7_edge',
                  'octahedron21_axes', 'octahedron21_all'):
         executable = tmp / name
         run(os.environ.get('CXX', 'c++'), '-O3', '-std=c++17', '-Wall', '-Wextra',

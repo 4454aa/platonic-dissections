@@ -1,0 +1,22 @@
+# 2026-12-27 UTC 08:28 - 09:55. python3 -B verify.py --ubsan
+# Original 22-check list. Transcript excerpt before the requested interruption.
+Checking check
+Checking orientation
+Checking vertices
+Checking shared
+Checking movers
+Checking support
+Checking double
+Checking high
+Checking half
+Checking edge-large
+Checking edge-small
+Checking mixed
+Checking near-edge
+Checking near
+Checking mirror
+Checking pyramid
+Checking wide
+Checking annulus
+# KeyboardInterrupt on request, exit 130. The first 17 checks completed.
+# The additional sanitized annulus replay was interrupted. No running process remains.

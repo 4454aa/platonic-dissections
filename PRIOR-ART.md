@@ -8,7 +8,23 @@
 
 这条线索使优先权仍有疑问。既不能把它记成对 5、7 或某个特定份数的在先证明，也不能因未找到三维文件便推断两项工作无重合。特别欢迎提供带日期的构造或正文。[同帖第 15 楼](https://chaoli.club/index.php/12478)的正多面体链接指向本仓库，不算独立来源。
 
-## 哪些主张值得进一步核查
+## v0.2.0 增量核查
+
+核查截至 2026 年 12 月 27 日（UTC+8）。先以 [v0.1.0](https://github.com/yingqi-z20/platonic-dissections/tree/v0.1.0) 作为项目内基线，再比对外部材料。项目内首次公开、可复查的计算增量、文献优先权是三个问题。网站和论坛对本仓库的转引不构成独立复现。
+
+| 结果 | 与旧版的关系 | 外部比对和可支持的判断 |
+|---|---|---|
+| [T16 内部路径连通](connected/T16.md) | [原 T16](https://github.com/yingqi-z20/platonic-dissections/blob/v0.1.0/certificates/T16.json) 已经给出允许反射的解。本次改用三套旗铺法，另附坐标和有向边界检查 | [MathOverflow 的提问](https://mathoverflow.net/questions/471611/on-cutting-tetrahedrons-into-mutually-congruent-pieces)明确提及 16、20。该页[回答](https://mathoverflow.net/questions/471611/on-cutting-tetrahedrons-into-mutually-congruent-pieces/472053)讨论非正四面体的八等分迭代和 Hill 单纯形。这里同时要求正四面体与内部路径连通。不能把 T16 存在性再计一次 |
+| [T32、T64 和八倍数族](connected/grid-family.md) | 原来的八倍数族已有存在性。此处加强连通性。120 份直接沿用六倍数证明 | [三连杆文献](https://imi.pmf.kg.ac.rs/kjm/pub/kjom493/kjm_49_3-9.pdf)的有符号铺法和常规的有限傅里叶分析属于背景。这里的具体问题是把整数关系转成正四面体内实际、无重叠的铺法，再保证连通。未找到同一保证的外部证明 |
+| [O27](connected/O27.md)、[O51](octa5/正八面体五十一等分.md)和[两组奇数分类](octa5/两组奇数排除.md) | [旧稿](https://github.com/yingqi-z20/platonic-dissections/blob/v0.1.0/octa5/两组奇数排除.md)已把 13、27、51 列为候选。本次增加两张正例、O27 的内部连通加强和 [O13 的限定排除](octa5/pairs13/README.md) | [论坛第 6 楼](https://chaoli.club/index.php/12478)是可能重合的直接线索。重查所链接仓库的分支与当前提交，未见能对比星心表、平移和连通性的三维数据。无法断定独立性。O13 的结论以两个中心原像及母体对称朝向为前提 |
+| [D32](golden/d32.md)、[D50](smallgold/D50.md)、[I14](golden/i14.md)、[I 的六倍数族](smallgold/I6.md) | 跨板校正延续本项目的 [I32](golden/i32.md)。原来 I 的十二倍数、十五倍数和 18 份已有构造。新稿覆盖的 [I42](smallgold/I42.md) 同时有第二条路线 | 核查了下列两项平面多边形工作及 [Akiyama 等人的对称分割](https://doi.org/10.1007/s10711-009-9415-9)。未定位到具有相同母体、份数和假设的外部构造。黄金坐标下的具体局部表可比较，整体论证仍需独立审读 |
+| [T5 顶角、法线系与直径条件](orientation.md)和 [T7 有限朝向限制](tetra7/INDEX.md) | T5 的群稠密性已在上版。新增原像数、同向分支和非同向子情形的限制。T7 纯保向仍未解 | [Babanskyy 的主张范围](https://github.com/aconsciousfractal/Congruent-Dissections-of-the-Regular-Tetrahedron/blob/9d29adff0ea51ecf90636515c504f55ef2811d32/PUBLIC_CLAIM_BOUNDARY.md)依赖凸性和 BRH。本项允许非凸与不连通，得到必要条件。两者不能合并成一般无解 |
+| [实际对称](decidability/motion-kernel.md)、[有限商](decidability/finite-quotient.md)、[离散放置](decidability/discrete.md) | 新稿把只看朝向的条件加强到完整运动，同时增加给定运动的精确核验程序 | 旗量与等分解可对照 [Lev–Liu](https://arxiv.org/abs/1804.09920)。有限商的归一化秩极限有 [Lück 的逼近定理](https://www.math.uni-bonn.de/people/lueck/data/r.pdf)等背景。这里需要另审几何到卷积算子的转化。未核定各推论的独立优先权 |
+| [正方体固定 12 份的限域归约](decidability/cube.md) | 延续本项目固定 D、I 的 180 份限域归约，改变母体和份数。允许区域仍作为输入 | [Demaine 与 Langerman 的三维预印本](https://arxiv.org/abs/2610.12392)输入一个多立方体，问能否用其平移铺满整个空间。本文的母体有界，原型未知，另有允许区域。两种命题的输入和量词有别。没有据此宣称普通等分问题不可判定 |
+
+增量检索使用中英文、俄语的立体名与 16、27、32、50、51、14、6n 等份数，结合 connected、nonconvex、congruent dissection、monohedral、symmetry、tiling group algebra、undecidability 等词。另查 GitHub 公开仓库、arXiv 题录与全文检索、数学问答和上述讨论串。下方四个比对仓库的最新提交均与原抽样版本一致。没有以手稿的生成时间、Git 提交时间或搜索排名证明发现日期。
+
+## 首版结果与方法来源
 
 | 本版结果 | 最接近的公开材料 | 本次判断 |
 |---|---|---|
@@ -23,7 +39,7 @@
 | [平移秩](decidability/translation-rank.md)、[有限抵消](decidability/cancellation.md)、[公共不动点](decidability/common-point.md) | [Lev 与 Liu](https://arxiv.org/abs/1804.09920)研究格平移多重铺砌与等分解，提供旗量背景 | 旗量方法有来源。本版给出正多面体、可变取向与具体群条件下的推论。当前检索不足以判定各个引理的优先权 |
 | [原型限域的不可判定性](decidability/free-motions.md)和[移动切面](decidability/single-cut.md) | [Demaine 与 Langerman，SoCG 2025](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SoCG.2025.39)考虑三个给定多边形能否铺平面 | 母体、输入和量词均不同。本版把限制区域作为输入，固定正十二或二十面体和 180 份。只称归约稿，尚需独立核查。一般问题的可判定性仍未解决 |
 
-本版最后补入的[奇数份共同轴](decidability/odd-axis.md)、[近棱方向](tetra5/near-edge.md)、[两对顶点的直径上界](pairs/aligned-gap.md)、[转过 45° 的立方体旋转群](tetra7/twist_pair.md)等是有额外前提的排除或必要条件。已纳入下方的文字和代码抽查，未逐条判定其数学优先权。
+首版最后补入的[奇数份共同轴](decidability/odd-axis.md)、[近棱方向](tetra5/near-edge.md)、[两对顶点的直径上界](pairs/aligned-gap.md)、[转过 45° 的立方体旋转群](tetra7/twist_pair.md)等是有额外前提的排除或必要条件。已纳入下方的文字和代码抽查，未逐条判定其数学优先权。
 
 ### 如何逐项比对
 
@@ -57,13 +73,13 @@
 | `brh` | [9d29adff](https://github.com/aconsciousfractal/Congruent-Dissections-of-the-Regular-Tetrahedron/tree/9d29adff0ea51ecf90636515c504f55ef2811d32) | `scripts/independent_verifier.py`、`scripts/n5_brh_conditional_certificate.py` |
 | `coxeter` | [378d57f1](https://github.com/aconsciousfractal/Congruent-Coxeter-pure-partitions-of-the-regular-tetrahedron/tree/378d57f14091a624bc192629c7ed021346ad6dc8) | `src/tile_cover.py` |
 
-将以上目录放在同一参考目录下，运行 `python3 -B audit/compare.py /path/to/references`。脚本只读取本地文件。本次结果如下。
+将以上目录放在同一参考目录下，运行 `python3 -B audit/compare.py /path/to/references`。脚本只读取本地文件。v0.2.0 的[命中清单](audit/overlap.txt)包括所有层级的研究目录与根目录两篇专题、三个入口脚本。未计网页、演示、编辑导读或审查工具。
 
 | 本版样本 | 外部样本 | 连续非空白字符 | 至少命中一次的文件对 |
 |---|---:|---:|---:|
-| 146 篇研究正文 | 3 篇 | 30 | 0 |
-| 148 份计算源码 | 6 份 Python | 64 | 10 |
+| 289 篇研究正文 | 3 篇 | 30 | 0 |
+| 290 份计算源码 | 6 份 Python | 64 | 13 |
 
-10 对命中均集中在常规导入语句、主程序入口和禁止关闭断言的提示一带。检查中未见完整算法段落的直接重合。这里的阈值是便于复算的抽查参数。该测试发现不了改写、翻译、相同数学思想或未纳入的来源，也没有验证原始发现过程。**未检出相同段落不能证明原创性。**
+[命中清单](audit/overlap.txt)按最大匹配段给出两边文件的行号，行号从 1 开始。13 对命中（最长 77 个非空白字符）均集中在常规导入语句、主程序入口和禁止关闭断言的提示一带。检查中未见完整算法段落的直接重合。这里的阈值是便于复算的抽查参数。该测试发现不了改写、翻译、相同数学思想或未纳入的来源，也没有验证原始发现过程。**未检出相同段落不能证明原创性。**
 
 [回到研究目录](README.md) · [提交更早来源或更正](https://github.com/yingqi-z20/platonic-dissections/issues)

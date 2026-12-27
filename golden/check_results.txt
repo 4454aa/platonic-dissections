@@ -1,0 +1,136 @@
+2026-12-27 UTC, Python standard library
+python3 -B golden/check_all.py --joins
+
+[verify.py]
+D: 20 vertices, 12 facets. Incidences, nonempty subsets, directional tests = (60, 140, 720)
+I: 12 vertices, 20 facets. Incidences, nonempty subsets, directional tests = (60, 372, 2880)
+All golden-coordinate checks passed.
+
+[check_paths.py]
+O initial cap: 19
+O pair: 63
+O punctured pair: 2268
+O row tip: 21
+O small: 243
+O terminal: 1701
+R initial cap: 79
+R pair: 27
+R punctured pair: 972
+R row tip: 31
+R small: 1365
+R terminal: 891
+All 7680 path checks passed.
+
+[check_bars.py]
+Six-dimensional determinants (D,I): -16 -16
+462 segment moves and 10 interface checks passed.
+
+[check_star80.py]
+Geometry and all star certificates passed.
+{'left': 1, 'middle': 1, 'right': 4, 'cap': 12, 'slab': 64, 'box': 144, 'punctured': 128} Total: 354 cases, 58009 stars.
+
+[check_star160.py]
+Groups, geometry and all additional star certificates passed.
+{'middle': 1, 'left': 4, 'right': 16, 'cap': 81, 'recipient': 53, 'donor': 19, 'slab': 256, 'punctured': 512} Total: 942 cases, 230170 ordinary stars.
+
+[check_d80.py]
+D80 groups, geometry and certificates passed.
+{'upper': 110, 'lower': 4, 'zcap': 347, 'top': 396, 'relay': 16, 'bottom': 128, 'turn': 1024, 'puncture': 816} Total: 2841 cases, 260761 ordinary stars.
+
+[check_proper.py]
+2-leaf stars: 66 direction sets, 90 proper copies.
+3-leaf stars: 220 direction sets, 80 proper copies.
+Odd arms: 22 external steps, 104 directed pairs. Connected, spanning.
+Even loop: labels, closure, sum step and 4 infinite-ray arrangements passed.
+Odd arms: 24 external steps, 120 directed pairs. Connected, spanning.
+Even loop: labels, closure, sum step and 4 infinite-ray arrangements passed.
+
+[check15.py]
+All labels for the square and straight bars passed.
+D projected roots: [[0, -1, 0], [0, 0, 1], [-1, 0, 0]] determinant: 1
+I projected roots: [[0, -1, 1], [0, 1, 0], [-1, 0, 0]] determinant: 1
+
+[check_d12.py]
+Wedge, vertices and volume passed.
+core M (8, 48, (4, 5, 10, 11), 8)
+core N (8, 48, (4, 5, 10, 11), 8)
+middle (8, 52, (0, 1, 2, 3), 8)
+upper (8, 52, (0, 1, 2, 3), 8)
+wing M (9, 62, (0, 2, 5, 11), 8)
+wing N (9, 62, (0, 1, 8, 9), 8)
+wing side (9, 66, (4, 5, 10, 11), 16)
+All even-cycle and straight-arm labels passed.
+
+[check_i12.py]
+30 tetrahedra, 435 separated pairs, sixfold octant volume Z(a=8640, b=8640)
+1 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+2 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+3 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+4 ([0, 1, 2, 3, 4, 5, 6, 7], 24, None, (0, 1))
+5 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+6 ([4, 5, 6, 7, 8, 9, 10, 11], 24, None, (4, 6))
+7 ([0, 1, 3, 4, 6, 7, 9, 11], 26, 5, (0, 1))
+8 ([1, 3, 4, 6, 7, 9, 10, 11], 26, 5, (4, 6))
+9 ([0, 1, 3, 4, 7, 9, 10, 11], 26, 2, (0, 1))
+10 ([0, 1, 3, 4, 7, 9, 10, 11], 26, 2, (0, 1))
+All charts, labels, lattices and auxiliary steps passed.
+
+[check_i32.py]
+Positive triples, signed direction sets, F labels and dual coordinates: 10 80
+117 finite templates, 13948 tripods, 55792 sites passed.
+
+[d32/check.py]
+signed slides: 4 templates, 96 tripods
+base: 113 templates, 4216 tripods, 0 signed ports
+upper: 448 templates, 83884 tripods, 3658 signed ports
+lower: 448 templates, 129978 tripods, 3536 signed ports
+transition: 1091 templates, 303086 tripods, 13873 signed ports
+double6: 138 templates, 50639 tripods, 1120 signed ports
+tricore: 593 templates, 304223 tripods, 19548 signed ports
+triarm4: 574 templates, 431196 tripods, 12221 signed ports
+minor: 62 templates, 7748 tripods, 196 signed ports
+arms: 626 templates, 312761 tripods, 5370 signed ports
+central interval pairs: 8139
+refit: 368 templates, 232272 tripods, 7014 signed ports
+elbow: 5095 templates, 2671817 tripods, 85301 signed ports
+gate: 25 templates, 4069 tripods, 351 signed ports
+low: 2323 templates, 2148120 tripods, 157752 signed ports
+pure: 3294 templates, 324624 tripods, 9231 signed ports
+end: 426 templates, 39072 tripods, 4935 signed ports
+all checks passed: 15628 templates, 7047801 tripods, 324106 signed ports
+
+[fourteen/check.py]
+Proper group, 12+2 placements, cone and integral directions passed.
+Seven-site library: 600 A, 214 E. Directly checked all 341880 group labels.
+pillar: 65 templates, 408 seven-site tiles, 2856 points.
+ico: 7 templates, 157 seven-site tiles, 1099 points.
+
+[check_d80_join.py]
+N=173, k=11: 1977 templates, 3 punctures, 81927 stars, 327711 cells. Exact coverage passed.
+N=176, k=10: 2091 templates, 3 punctures, 86205 stars, 344823 cells. Exact coverage passed.
+N=191, k=10: 2764 templates, 3 punctures, 109838 stars, 439355 cells. Exact coverage passed.
+N=193, k=10: 2937 templates, 2 punctures, 113282 stars, 453130 cells. Exact coverage passed.
+
+[d32/joins.py]
+mixed 117111 solid sites, 11412 default boxes
+middle 594296 solid sites, 60406 default boxes
+point 155544 solid sites, 12804 default boxes
+triple 261937 solid sites, 21496 default boxes
+mixed 114931 solid sites, 11144 default boxes
+middle 581792 solid sites, 58738 default boxes
+point 149310 solid sites, 12220 default boxes
+triple 257414 solid sites, 21475 default boxes
+mixed 118800 solid sites, 11619 default boxes
+middle 599796 solid sites, 60818 default boxes
+point 158367 solid sites, 12978 default boxes
+triple 267104 solid sites, 21895 default boxes
+All 15 finite checking scripts passed.
+
+Optional local experiments only
+
+python3 -B golden/small/check_local14.py
+Seven-site library: 600 A, 214 E. Directly checked all 341880 group labels.
+D14 finite experiments only: 383 templates, 2564 tiles, 17948 points.
+
+python3 -B golden/small/check_sixaxis.py
+Interior only: six directions, 17+21 levels, three finite colour tables, 1536 signed transfers passed.

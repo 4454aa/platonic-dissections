@@ -1,0 +1,65 @@
+inside PASS
+check PASS
+three PASS
+profile PASS
+near PASS
+same PASS
+forced PASS
+layout 17 chart 0 cumulative certificates 508069
+layout 17 chart 1 cumulative certificates 1079814
+layout 17 chart 2 cumulative certificates 1576898
+layout 17 chart 3 cumulative certificates 2152427
+layout 17 chart 4 cumulative certificates 5053549
+layout 17 chart 5 cumulative certificates 6591496
+layout 17 chart 6 cumulative certificates 8874315
+layout 17 chart 7 cumulative certificates 10357310
+depth cells split rejected-by-neighborhood open-set-clauses
+0 8 8 0 0
+1 64 64 0 0
+2 512 512 0 0
+3 4096 4096 0 0
+4 32768 4479 0 310085
+5 35832 2549 0 89487
+6 20392 1643 0 84964
+7 13144 844 0 91689
+8 6752 248 0 73686
+9 1984 188 0 32169
+10 1504 186 0 24718
+11 1488 188 0 23374
+12 1504 188 0 23620
+13 1504 188 0 23946
+14 1504 185 0 24361
+15 1480 156 128 22515
+16 1248 10 612 19673
+17 80 0 18 2896
+layout 17 cells 125864 leaves 110132 near 758 cuts 847183 certificates 10357310 open 0
+layout 29 chart 0 cumulative certificates 4718573
+layout 29 chart 1 cumulative certificates 8630004
+layout 29 chart 2 cumulative certificates 10408399
+layout 29 chart 3 cumulative certificates 12217123
+layout 29 chart 4 cumulative certificates 13844206
+layout 29 chart 5 cumulative certificates 15398166
+layout 29 chart 6 cumulative certificates 18539624
+layout 29 chart 7 cumulative certificates 21375997
+depth cells split rejected-by-neighborhood open-set-clauses
+0 8 8 0 0
+1 64 64 0 0
+2 512 512 0 0
+3 4096 4096 0 0
+4 32768 6139 0 380276
+5 49112 5122 0 302124
+6 40976 4307 0 178464
+7 34456 3861 0 223610
+8 30888 1484 0 147892
+9 11872 737 0 92821
+10 5896 464 0 69453
+11 3712 353 0 62550
+12 2824 312 0 59753
+13 2496 293 0 59220
+14 2344 277 0 57446
+15 2216 241 128 54715
+16 1928 11 696 44402
+17 88 0 24 2412
+layout 29 cells 226256 leaves 197975 near 848 cuts 1735138 certificates 21375997 open 0
+Manual stop (SIGINT) during global before chart 0 of layout 41 completed.
+The global UBSan run and this combined replay did not finish.

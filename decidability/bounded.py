@@ -56,9 +56,8 @@ def scalar(v):
 def dot(a,b):
     return plus(*(times(x,y) for x,y in zip(a,b,strict=True)))
 
-def det(a,b,c):
-    m = [term('-', times(b[i-2],c[i-1]), times(b[i-1],c[i-2])) for i in range(3)]
-    return dot(a,m)
+def cross(b,c):
+    return [term('-', times(b[i-2],c[i-1]), times(b[i-1],c[i-2])) for i in range(3)]
 
 class Instance:
     def __init__(self, solid, k, t, proper=False):
@@ -77,7 +76,9 @@ class Instance:
         volumes = []
         for j,(a,*others) in enumerate(self.base):
             offsets = [[term('-',x,y) for x,y in zip(p,a)] for p in others]
-            v = self.define(f'v_{j}',det(*offsets))
+            a1,b1,c1 = offsets
+            prod1 = [self.define(f'area_{j}_{i}',value) for i,value in enumerate(cross(b1,c1))]
+            v = self.define(f'v_{j}',dot(a1,prod1))
             volumes.append(v)
             self.require('>',v,'0')
         self.require('=',times(str(k),plus(*volumes)),scalar(volume6))
@@ -91,7 +92,8 @@ class Instance:
                 for w in range(u+1):
                     self.require('=',dot(row,rows[w]),int(u==w))
             if proper:
-                self.require('=',det(*rows),'1')
+                for value,ref in zip(cross(rows[0],rows[1]),rows[2]):
+                    self.require('=',value,ref)
             def point(j,l,p):
                 return [self.define(f'y_{i}_{j}_{l}_{u}',plus(b,dot(a,p)))
                         for u,(a,b) in enumerate(zip(rows,shift))]
@@ -105,7 +107,10 @@ class Instance:
         # Every extreme point must literally occur. By relabelling copies,
         # tetrahedra and vertices we may put the first one at base[0][0].
         corners = [p for copy in self.copies for tet in copy for p in tet]
-        if len(corners) < len(vertices):
+        # Each tetrahedron in a nontrivial tiling has at most three
+        # exterior faces. A convex boundary with v vertices needs at
+        # least 2v-4 triangles, even without face-to-face compatibility.
+        if len(corners) < len(vertices) or (k*t>1 and 3*k*t < 2*len(vertices)-4):
             self.lines.append('(assert false)')
         for j,v in enumerate(sorted(vertices)):
             vec = tuple(map(scalar,v))
@@ -130,7 +135,9 @@ class Instance:
         return [self.var(f'{name}_{u}') for u in range(3)]
 
     def define(self,name,expr):
-        self.lines.append(f'(define-fun {name} () Real {expr})')
+        # Separate constrained reals keep the expanded polynomial degree <= 2.
+        self.var(name)
+        self.require('=',name,expr)
         return name
 
     def require(self,op,*args):
@@ -139,7 +146,7 @@ class Instance:
     def separate(self,name,A,B):
         n = self.vector('n_'+name)
         b = self.var('c_'+name)
-        self.require('=',dot(n,n),'1')
+        self.require('>',dot(n,n),'0')
         for p in A: self.require('<=',dot(n,p),b)
         for p in B: self.require('>=',dot(n,p),b)
 

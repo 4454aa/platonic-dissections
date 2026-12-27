@@ -43,12 +43,10 @@ def replay(group, tmp):
         for name in ("check", "check_even", "check_connected"):
             py("unbounded/" + name + ".py")
         py("golden/check_all.py", "--joins")
-        for name in ("check18", "check_i18", "check6"):
-            py("smallgold/" + name + ".py")
+        py("smallgold/check_all.py")
         py("fortyfive/check.py")
     elif group == "logic":
-        for name in ("flags", "reduction", "switches"):
-            py("decidability/check_" + name + ".py")
+        py("decidability/verify.py")
     elif group == "five":
         py("tetra5/verify.py", "--ubsan")
         py("pairs/verify.py", "--ubsan")

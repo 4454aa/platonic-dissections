@@ -67,6 +67,13 @@ const examples = {
   ],
   "T16": [
     {
+      "topology": 3,
+      "proper": false,
+      "proof": "connected/T16.md",
+      "data": "connected/mixed/T16.json",
+      "kind": "三套旗铺法"
+    },
+    {
       "topology": 2,
       "proper": false,
       "proof": "certificates/README.md",
@@ -410,6 +417,22 @@ const examples = {
       "kind": "正旗与中心反演"
     }
   ],
+  "O27": [
+    {
+      "topology": 3,
+      "proper": true,
+      "proof": "connected/O27.md",
+      "data": "connected/O27.json",
+      "kind": "九套分星与分带"
+    },
+    {
+      "topology": 0,
+      "proper": true,
+      "proof": "octa5/正八面体二十七等分.md",
+      "data": "octa5/octa27.json",
+      "kind": "分星"
+    }
+  ],
   "O28": [
     {
       "topology": 3,
@@ -509,6 +532,15 @@ const examples = {
       "proof": "connected/README.md",
       "data": "connected/doubled/O40.json",
       "kind": "翻倍"
+    }
+  ],
+  "O51": [
+    {
+      "topology": 0,
+      "proper": false,
+      "proof": "octa5/正八面体五十一等分.md",
+      "data": "octa5/octa51.json",
+      "kind": "分星"
     }
   ],
   "O56": [

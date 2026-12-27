@@ -36,6 +36,10 @@ def collect():
                                "candidates": (0, "基础原型")}[path.parent.name]
             add(key, level, proper, proof, path.relative_to(ROOT).as_posix(), kind)
 
+    add("T16", 3, False, "connected/T16.md", "connected/mixed/T16.json", "三套旗铺法")
+    add("O27", 3, True, "connected/O27.md", "connected/O27.json", "九套分星与分带")
+    add("O27", 0, True, "octa5/正八面体二十七等分.md", "octa5/octa27.json", "分星")
+    add("O51", 0, False, "octa5/正八面体五十一等分.md", "octa5/octa51.json", "分星")
     add("T7", 2, False, "tetra7/README.md", "tetra7/t7.hex", "三套原型分带")
     add("O5", 3, True, "five/README.md", "five/seed5.z", "六套原型分带")
     add("O11", 1, True, "eleven/README.md", "eleven/sets.z", "三张位表")
@@ -51,14 +55,16 @@ def collect():
 
 def build():
     entries = collect()
-    assert len(entries) == 41 and sum(k.startswith("T") for k in entries) == 16
+    assert len(entries) == 43 and sum(k.startswith("T") for k in entries) == 16
     levels = [sum(v[0]["topology"] == n for v in entries.values()) for n in range(4)]
     total = sum(map(len, entries.values()))
-    lines = ["# 可完整重建的 41 种等分", "",
+    assert total == 83 and levels == [8, 5, 8, 22]
+    assert sum(v[0]["topology"] == 3 and v[0]["proper"] for v in entries.values()) == 21
+    lines = ["# 可完整重建的 43 种等分", "",
              f"索引列出 {total} 条构造记录。按每行选用的有限构造分类，{levels[3]} 种内部路径连通，"
              f"{levels[2]} 种删去任意一维零测集仍路径连通，{levels[1]} 种保证闭集路径连通，"
              f"{levels[0]} 种未要求连通。这是对表中构造的分类，同一份数仍可能有更强的构造。", "",
-             "按母体与份数去重。每行展示一套构造能同时保证的连通性与取向，末列也列出同一份数下的其他数据。"
+             "按母体与份数去重。22 种内部路径连通的有限构造中，21 种可保向，另 1 种是允许镜像的 T16。每行展示一套构造能同时保证的连通性与取向，末列也列出同一份数下的其他数据。"
              "这些保证适用于按证明完成分带等步骤后的原型。表中的“允许反向”仅描述所选构造。"
              "用到的零测度指一维豪斯多夫测度。", "",
              "这张表只计有完整有限数据的两种母体。无穷族、其他母体及限制性证明见[研究目录](README.md)。"
@@ -92,4 +98,4 @@ if __name__ == "__main__":
                 sys.exit("Run python3 -B catalog.py to rebuild " + rel)
         else:
             path.write_text(contents, encoding="utf-8")
-    print("PASS catalog: T=16 O=25 distinct (solid, count) pairs")
+    print("PASS catalog: T=16 O=27 distinct (solid, count) pairs")

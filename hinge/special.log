@@ -1,0 +1,5 @@
+order (0, 3, 1, 2) depth 2 conflict at (2, (1, 2, 0, 0))
+order (3, 0, 1, 2) depth 2 conflict at (0, (0, 0, 2, 0))
+order (0, 3, 2, 1) depth 2 conflict at (2, (1, 2, 0, 0))
+order (3, 0, 2, 1) depth 2 conflict at (0, (0, 1, 1, 0))
+PASS special

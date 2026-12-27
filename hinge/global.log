@@ -1,0 +1,20 @@
+flip=0 cumulative counts by chart
+0 boxes=9953 LP=8709 base=927 leaves=8709 open=0 branches=107776 cuts=61938 local=64 visits=62481 dual=617711 pivots=1708745
+1 boxes=20834 LP=18230 base=1774 leaves=18230 open=0 branches=244890 cuts=144227 local=128 visits=145389 dual=1389776 pivots=3792123
+2 boxes=30595 LP=26771 base=2536 leaves=26771 open=0 branches=359243 cuts=216210 local=192 visits=217865 dual=2140357 pivots=5863051
+3 boxes=40276 LP=35242 base=3276 leaves=35242 open=0 branches=476068 cuts=291590 local=260 visits=293717 dual=2915390 pivots=8123242
+4 boxes=51069 LP=44686 base=4532 leaves=44686 open=0 branches=589966 cuts=362813 local=308 visits=365557 dual=3636932 pivots=10208128
+5 boxes=61262 LP=53605 base=5867 leaves=53605 open=0 branches=688585 cuts=423568 local=356 visits=426882 dual=4270998 pivots=12193465
+6 boxes=72775 LP=63679 base=7079 leaves=63679 open=0 branches=808807 cuts=490019 local=408 visits=494063 dual=4922267 pivots=14134875
+7 boxes=84256 LP=73725 base=8305 leaves=73725 open=0 branches=937405 cuts=563549 local=456 visits=568305 dual=5633134 pivots=16074910
+PASS flip 0 depths 8 64 512 4096 32768 22152 6760 2272 1440 1296 1280 1280 1280 1280 1280 1280 1296 1296 1304 1048 264 0 0
+flip=1 cumulative counts by chart
+0 boxes=9905 LP=8667 base=931 leaves=8667 open=0 branches=96188 cuts=54476 local=64 visits=55024 dual=525152 pivots=1518055
+1 boxes=21122 LP=18482 base=1799 leaves=18482 open=0 branches=243433 cuts=142550 local=128 visits=143741 dual=1336464 pivots=3704698
+2 boxes=32011 LP=28010 base=2544 leaves=28010 open=0 branches=483770 cuts=322760 local=196 visits=324460 dual=3454225 pivots=8566246
+3 boxes=42396 LP=37097 base=3290 leaves=37097 open=0 branches=680367 cuts=461833 local=261 visits=464022 dual=5095956 pivots=12747977
+4 boxes=55013 LP=48137 base=4554 leaves=48137 open=0 branches=967562 cuts=675185 local=309 visits=678059 dual=7570975 pivots=18839561
+5 boxes=65598 LP=57399 base=5873 leaves=57399 open=0 branches=1122529 cuts=787824 local=357 visits=791289 dual=8909416 pivots=22252696
+6 boxes=77055 LP=67424 base=7077 leaves=67424 open=0 branches=1245044 cuts=853955 local=405 visits=858153 dual=9534146 pivots=24056428
+7 boxes=88560 LP=77491 base=8313 leaves=77491 open=0 branches=1361319 cuts=917907 local=453 visits=922845 dual=10156477 pivots=25809498
+PASS flip 1 depths 8 64 512 4096 32768 22768 7008 3656 2776 1840 1408 1312 1288 1280 1288 1280 1280 1304 1296 1056 264 8 0

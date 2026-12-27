@@ -1,0 +1,6 @@
+tri 1 nodes 3321 depth 10 reasons 180 0 73 112 2126
+tri 2 nodes 641 depth 9 reasons 110 126 6 0 239
+low 1 nodes 273 depth 12 reasons 25 24 26 130 0
+low 2 nodes 805 depth 14 reasons 35 0 207 362 0
+common 2 nodes 1233 depth 9 reasons 0 428 26 226 245
+PASS

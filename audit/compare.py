@@ -20,14 +20,40 @@ def windows(path, size):
         yield text[i:i + size]
 
 
+def numbered_text(path):
+    chunks = []
+    numbers = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        cleaned = re.sub(r"\s+", "", line)
+        chunks.append(cleaned)
+        numbers.extend([number] * len(cleaned))
+    return "".join(chunks), numbers
+
+
+def matching_runs(local, external, size):
+    """Locate every maximal exact match of at least size non-whitespace characters."""
+    a, lines_a = numbered_text(local)
+    b, lines_b = numbered_text(external)
+    starts = defaultdict(list)
+    for j in range(len(b) - size + 1):
+        starts[b[j:j+size]].append(j)
+    for i in range(len(a) - size + 1):
+        for j in starts.get(a[i:i+size], ()):
+            if i and j and a[i-1] == b[j-1]:
+                continue
+            length = size
+            while i+length < len(a) and j+length < len(b) and a[i+length] == b[j+length]:
+                length += 1
+            yield (length, lines_a[i], lines_a[i+length-1], lines_b[j], lines_b[j+length-1])
+
+
 def compare(directory, code):
     size = 64 if code else 30
     suffixes = {".cpp", ".hpp", ".inc", ".py"} if code else {".md"}
-    corpus = [p for p in ROOT.glob("*/*") if p.suffix in suffixes and
-              p.parent.name not in {"demo", "docs", "audit"} and
-              p.relative_to(ROOT).as_posix() != "decidability/README.md"]
-    if code:
-        corpus.append(ROOT / "verify.py")
+    corpus = [p for p in ROOT.rglob("*") if p.is_file() and p.suffix in suffixes
+              and p.relative_to(ROOT).parts[0] not in {".git", "demo", "docs", "audit"}
+              and (p.parent != ROOT or p.name in {"verify.py", "lookup.py", "recheck.py",
+                                                 "orientation.md", "问题清单.md"})]
     index = defaultdict(set)
     external = 0
     for name, files in REFERENCES.items():
@@ -44,8 +70,11 @@ def compare(directory, code):
             for ref in index.get(token, ()):
                 pairs.add((path.relative_to(ROOT).as_posix(), *ref))
     print(f"window {size}, {len(corpus)} local files, {external} reference files, {len(pairs)} pairs")
-    for pair in sorted(pairs):
-        print(*pair)
+    for local, name, filename in sorted(pairs):
+        runs = list(matching_runs(ROOT / local, directory / name / filename, size))
+        assert runs
+        for n, start, end, left, right in runs:
+            print(f"{n} chars  {local}:{start}-{end}  {name}/{filename}:{left}-{right}")
 
 
 if __name__ == "__main__":

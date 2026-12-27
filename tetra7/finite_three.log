@@ -1,0 +1,10 @@
+group 24 mode 0 u 0 configurations 76 failed 0 intervals 328 depth 8 linear_certificates 178
+group 24 mode 1 u 0 configurations 96 failed 0 intervals 387 depth 8 linear_certificates 185
+group 24 mode 2 u 0 configurations 147 failed 0 intervals 506 depth 8 linear_certificates 203
+group 24 mode 2 u 1 configurations 295 failed 0 intervals 1292 depth 8 linear_certificates 604
+group 24 mode 2 u 2 configurations 733 failed 0 intervals 2874 depth 10 linear_certificates 1361
+group 60 mode 0 u 0 configurations 252 failed 0 intervals 1076 depth 14 linear_certificates 508
+group 60 mode 2 u 0 configurations 93 failed 0 intervals 321 depth 7 linear_certificates 111
+group 60 mode 2 u 1 configurations 557 failed 0 intervals 2988 depth 9 linear_certificates 1538
+group 60 mode 2 u 2 configurations 2801 failed 0 intervals 10425 depth 11 linear_certificates 3106
+TOTAL 5050 bad 0

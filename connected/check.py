@@ -142,10 +142,12 @@ def read(data):
     poly, n, k = data['poly'], data['N'], data['k']
     require(poly in ('T', 'O') and type(n) is int and n > 0 and type(k) is int, 'domain')
     total = n if poly == 'T' else 2 * n
+    common = data.get("mixing") == "cooccurrence"
     moves = []
     for s, u, t in data['maps']:
         u, t = perm(u), vector(t)
-        require(type(s) is int and s == parity(u) and sum(t) == 0, 'not a proper motion')
+        require(type(s) is int and abs(s) == 1 and sum(t) == 0, 'invalid isometry')
+        require(common or s == parity(u), 'not a proper motion')
         require(poly == 'O' or s == 1, 'inversion requires octahedron')
         moves.append((s, u, t))
     require(len(moves) == len(set(moves)) == k and (1, ID, ZERO) in moves, 'map count')
@@ -167,23 +169,33 @@ def verify(path, verbose=True, thorough=False):
 
     for seed in seeds:
         check_cover(seed)
+    common = data.get("mixing") == "cooccurrence"
     support = set()
-    for idx, rho, flip in data['bands']:
+    masks = defaultdict(int)
+    for j, (idx, rho, flip) in enumerate(data['bands']):
         require(type(idx) is int and 0 <= idx < len(seeds), 'bad seed index')
         require(type(flip) is int and abs(flip) == 1, 'bad flip')
         rho = perm(rho)
         layer = [rank_move(total, atom, rho, flip) for atom in seeds[idx]]
-        if thorough:
+        if thorough or common:
             check_cover(layer)
+        if common:
+            for atom in layer:
+                masks[atom] |= 1 << j
         support.update(layer)
     require(support <= wanted, 'a flag leaves the solid')
-    graph = neighbours(total, sorted(support))
-    require(connected(graph), 'disconnected union of the seed transforms')
+    ordered = sorted(support)
+    graph = neighbours(total, ordered)
+    if common:
+        bits = [masks[atom] for atom in ordered]
+        graph = [{j for j in row if bits[i] & bits[j]} for i, row in enumerate(graph)]
+    require(connected(graph), 'disconnected graph of seed transforms')
     m = len(data['bands'])
     if verbose:
         print(f"PASS {data['poly']}{len(moves)}   N={n}   seeds={len(seeds)}   "
               f"bands={m}   flags/seed={nf}   graph={len(graph)}   "
-              f"convex parts/copy={2*m*nf}")
+              f"convex parts/copy={2*m*nf}" +
+              (f"   cooccurrence edges={sum(map(len, graph))//2}" if common else ""))
     return n, len(moves), len(seeds), m, nf, len(graph)
 
 

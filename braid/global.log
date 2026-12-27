@@ -1,0 +1,40 @@
+layout=0 cumulative counts by chart
+0 boxes=10281 LP=8996 base=2429 leaves=8996 open=0 branches=58630 cuts=44816 local=64 visits=45351 dual=390107 pivots=958821
+1 boxes=20978 LP=18356 base=4653 leaves=18356 open=0 branches=150196 cuts=116608 local=136 visits=117670 dual=1067465 pivots=2726646
+2 boxes=40435 LP=35381 base=14972 leaves=35381 open=0 branches=188511 cuts=139372 local=209 visits=142211 dual=1343433 pivots=3760414
+3 boxes=68236 LP=59707 base=27264 leaves=59707 open=0 branches=249191 cuts=161222 local=273 visits=166882 dual=1644206 pivots=5015125
+4 boxes=89101 LP=77964 base=38538 leaves=77964 open=0 branches=288220 cuts=183533 local=329 visits=191140 dual=1883663 pivots=5950532
+5 boxes=113438 LP=99259 base=49161 leaves=99259 open=0 branches=346857 cuts=208631 local=377 visits=218616 dual=2204336 pivots=7142553
+6 boxes=124239 LP=108710 base=51649 leaves=108710 open=0 branches=395829 cuts=245298 local=425 visits=255919 dual=2530346 pivots=7869782
+7 boxes=134464 LP=117657 base=54046 leaves=117657 open=0 branches=435451 cuts=273118 local=473 visits=284353 dual=2785763 pivots=8534696
+PASS layout 0 depths 8 64 512 4096 32768 13288 10568 11952 14928 19824 9000 4208 2648 1792 1360 984 912 896 896 896 896 904 792 272 0 0 0
+layout=1 cumulative counts by chart
+0 boxes=10033 LP=8779 base=2358 leaves=8779 open=0 branches=53148 cuts=40552 local=64 visits=41070 dual=347592 pivots=857161
+1 boxes=20138 LP=17621 base=4506 leaves=17621 open=0 branches=117023 cuts=88619 local=128 visits=89669 dual=806014 pivots=1985476
+2 boxes=39267 LP=34359 base=14778 leaves=34359 open=0 branches=145582 cuts=103119 local=197 visits=105928 dual=968530 pivots=2735996
+3 boxes=66652 LP=58321 base=26966 leaves=58321 open=0 branches=202342 cuts=123035 local=261 visits=128618 dual=1246722 pivots=3934014
+4 boxes=87517 LP=76578 base=38307 leaves=76578 open=0 branches=235362 cuts=140069 local=313 visits=147620 dual=1431640 pivots=4765791
+5 boxes=112454 LP=98398 base=48901 leaves=98398 open=0 branches=341439 cuts=210188 local=369 visits=220117 dual=2184972 pivots=6838023
+6 boxes=123119 LP=107730 base=51314 leaves=107730 open=0 branches=386693 cuts=243768 local=417 visits=254339 dual=2481661 pivots=7570245
+7 boxes=140904 LP=123292 base=54618 leaves=123292 open=0 branches=1053952 cuts=813800 local=465 visits=825018 dual=8063150 pivots=24925594
+PASS layout 1 depths 8 64 512 4096 32768 13120 10200 11824 15024 20472 9720 5288 3968 4256 1640 1088 1000 976 952 952 944 944 816 272 0 0 0
+layout=2 cumulative counts by chart
+0 boxes=11017 LP=9640 base=2489 leaves=9640 open=0 branches=136142 cuts=117263 local=84 visits=117771 dual=1152515 pivots=2794004
+1 boxes=22866 LP=20008 base=5253 leaves=20008 open=0 branches=294708 cuts=256155 local=171 visits=257195 dual=2318067 pivots=5982825
+2 boxes=42099 LP=36837 base=15616 leaves=36837 open=0 branches=327134 cuts=275091 local=240 visits=277887 dual=2541699 pivots=6844669
+3 boxes=69444 LP=60764 base=30460 leaves=60764 open=0 branches=385894 cuts=299903 local=309 visits=305437 dual=2857402 pivots=8123511
+4 boxes=93709 LP=81996 base=42718 leaves=81996 open=0 branches=465120 cuts=350301 local=370 visits=358147 dual=3417606 pivots=10003113
+5 boxes=115374 LP=100953 base=53950 leaves=100953 open=0 branches=556296 cuts=422157 local=430 visits=431935 dual=4105181 pivots=12103308
+6 boxes=126663 LP=110831 base=56741 leaves=110831 open=0 branches=623770 cuts=478091 local=490 visits=488526 dual=4579467 pivots=13365621
+7 boxes=136720 LP=119631 base=59339 leaves=119631 open=0 branches=656080 cuts=500950 local=546 visits=511983 dual=4787570 pivots=13953045
+PASS layout 2 depths 8 64 512 4096 32768 12784 10672 12400 15456 20264 8944 4344 2936 2088 1592 1152 936 912 912 912 912 920 832 304 0 0 0
+layout=3 cumulative counts by chart
+0 boxes=11361 LP=9941 base=2433 leaves=9941 open=0 branches=164079 cuts=139692 local=94 visits=140200 dual=1336565 pivots=3162298
+1 boxes=22394 LP=19595 base=5166 leaves=19595 open=0 branches=278168 cuts=237992 local=164 visits=239028 dual=2147340 pivots=5121861
+2 boxes=41763 LP=36543 base=15482 leaves=36543 open=0 branches=313226 cuts=258370 local=233 visits=261165 dual=2398090 pivots=6015303
+3 boxes=68500 LP=59938 base=29879 leaves=59938 open=0 branches=364465 cuts=278256 local=297 visits=283744 dual=2663062 pivots=7112947
+4 boxes=92485 LP=80925 base=42208 leaves=80925 open=0 branches=416987 cuts=304439 local=350 visits=312260 dual=2979889 pivots=8277202
+5 boxes=114038 LP=99784 base=53431 leaves=99784 open=0 branches=504804 cuts=371771 local=413 visits=381524 dual=3611199 pivots=10175052
+6 boxes=125103 LP=109466 base=56390 leaves=109466 open=0 branches=560484 cuts=416742 local=469 visits=427148 dual=3990416 pivots=11088851
+7 boxes=135344 LP=118427 base=59004 leaves=118427 open=0 branches=597289 cuts=443737 local=521 visits=454749 dual=4230560 pivots=11722358
+PASS layout 3 depths 8 64 512 4096 32768 12728 10416 12208 15184 20224 8872 4136 2848 2032 1528 1080 944 912 912 912 912 920 808 304 8 8 0

@@ -15,7 +15,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 CASES = {5: (20, 'octa5connected'), 7: (14, 'octa7short'), 9: (9, 'octa9'),
-         11: (22, 'octa11'), 15: (5, 'octa15star'), 21: (7, 'octa21')}
+         11: (22, 'octa11'), 15: (5, 'octa15star'), 21: (7, 'octa21'),
+         27: (27, 'octa27'), 51: (34, 'octa51')}
 ID = (1, 2, 3)
 FLAGS = sorted(tuple(a*b for a,b in zip(f,s))
                for f in permutations(ID) for s in product([1,-1], repeat=3))
@@ -69,6 +70,18 @@ def maps(k):
                 for h in (ID, (-1,-2,3), (-1,2,-3)):
                     L = times(g,h)
                     yield L, times(L,(1,0,-1))
+    elif k == 27:
+        for g in FLAGS:
+            if orientation(g) == 1:
+                yield g, zero
+        for g in (ID, R, times(R,R)):
+            yield g, times(g,(3,0,-1))
+    elif k == 51:
+        for g in FLAGS:
+            yield g, zero
+        R = (-2,3,-1)
+        for g in (ID, R, times(R,R)):
+            yield g, times(g,(5,2,1))
     else:
         raise ValueError(k)
 
@@ -109,6 +122,33 @@ def records(k, data):
                 f = times(f,(3,-2,-1))
         for p,f in data:
             yield p, mask(group(p,tuple(f)))
+    elif k == 27:
+        rotations = [g for g in FLAGS if orientation(g) == 1]
+        blocks = sorted({tuple(sorted(times(r,g) for r in (ID,(2,3,1),(3,1,2))))
+                         for g in rotations})
+        check(len(blocks) == 8, 'O27 angular blocks')
+        for *q,code in data:
+            check(type(code) is int and 0 <= code < 3**8, 'O27 code')
+            check(len(q) == 3 and all(type(x) is int for x in q), 'O27 site')
+            for block in blocks:
+                h = block[code % 3]
+                code //= 3
+                # Prototype cell is at h(q/2) - (3,0,-1).
+                x,y,z = times(h,q)
+                yield (x-6,y,z+2), mask([h,times(h,(1,3,2))])
+    elif k == 51:
+        R = (-2,3,-1)
+        blocks = sorted({tuple(sorted(times(r,g) for r in (ID,R,times(R,R))))
+                         for g in FLAGS})
+        check(len(blocks) == 16, 'O51 angular blocks')
+        for *q,code in data:
+            check(type(code) is int and 0 <= code < 3**16, 'O51 code')
+            check(len(q) == 3 and all(type(x) is int for x in q), 'O51 site')
+            for block in blocks:
+                h = block[code % 3]
+                code //= 3
+                x,y,z = times(h,q)
+                yield (x-10,y-4,z-2), mask([h])
 
 
 def read(k, name):

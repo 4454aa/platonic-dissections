@@ -65,12 +65,14 @@ function show(){
     results.append(el("p","请输入不带前导零的正整数，最多 40 位。"));
     return;
   }
+  if(location.protocol==="https:"||location.protocol==="http:")
+    history.replaceState(null,"","#"+solid+raw);
   results.append(el("h2",solids[solid][0]+" · "+raw+" 份"));
   for(const {label,desc,path,data} of matches(solid,BigInt(raw))){
     const div=el("div",null,"hit");
     div.append(el("b",label,/未|限定/.test(label)?"note":""),el("span",desc));
-    div.append(link(/未收录|直接构造/.test(label)?"总览 ↗":"论证 ↗",path));
-    if(data)div.append(link("数据 ↗",data));
+    div.append(link(/未收录|直接构造/.test(label)?"总览":"论证",path));
+    if(data)div.append(link("数据",data));
     results.append(div);
   }
 }

@@ -1,12 +1,12 @@
 # 正多面体的全等分割
 
-[按立体和份数查询](https://yingqi-z20.github.io/platonic-dissections/) · [三维演示](https://yingqi-z20.github.io/platonic-dissections/octahedron.html) · [41 种完整实例](CATALOG.md) · [在先工作与原创性核查](PRIOR-ART.md) · [复核指南](REPRODUCE.md) · [English](ENGLISH.md)
+[按立体和份数查询](https://platonic-dissections.zhangyingqi-150.chatgpt.site/) · [三维演示](https://platonic-dissections.zhangyingqi-150.chatgpt.site/octahedron.html) · [41 种完整实例](CATALOG.md) · [在先工作与原创性核查](PRIOR-ART.md) · [复核指南](REPRODUCE.md) · [English](ENGLISH.md)
 
 **正四面体可以分成 7 个全等的路径连通部分。正八面体可以分成 5 个全等部分，每份的内部都路径连通，而且只需旋转和平移。** 两套构造都有小型数据表，分别见[正四面体七等分](tetra7/README.md)和[正八面体五等分](five/README.md)。正四面体的五等分仍未解决。
 
 本版汇编多次 Codex 研究与计算的成果，供独立审查。**未经同行评议，未作形式化证明，不主张优先权。** 已有作者在[超理论坛第 6 楼](https://chaoli.club/index.php/12478)提及这两种立体的非平凡等分，具体份数和构造尚无法比对。请连同[核查记录](PRIOR-ART.md)阅读。
 
-[![正八面体五等分的交互演示，五种颜色对应同一原型的五个位置](demo/preview.png)](https://yingqi-z20.github.io/platonic-dissections/octahedron.html)
+[![正八面体五等分的交互演示，五种颜色对应同一原型的五个位置](demo/preview.png)](https://platonic-dissections.zhangyingqi-150.chatgpt.site/octahedron.html)
 
 ## 问题与约定
 

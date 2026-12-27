@@ -1,6 +1,6 @@
 # Congruent dissections of solid Platonic polyhedra
 
-[中文](README.md) · [Index of 41 explicit cases](CATALOG.md) · [Prior work](PRIOR-ART.md) · [Reproduction](REPRODUCE.md) · [Octahedron viewer](https://yingqi-z20.github.io/platonic-dissections/octahedron.html)
+[中文](README.md) · [Index of 41 explicit cases](CATALOG.md) · [Prior work](PRIOR-ART.md) · [Reproduction](REPRODUCE.md) · [Look up a solid and a count](https://platonic-dissections.zhangyingqi-150.chatgpt.site/) · [Octahedron viewer](https://platonic-dissections.zhangyingqi-150.chatgpt.site/octahedron.html)
 
 This is a collection of AI-assisted research notes, data and checkers, released for review. The proofs have not been peer reviewed or formalized. No priority claim is made. Most of the technical notes are in Chinese.
 
